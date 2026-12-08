@@ -190,11 +190,13 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
         step("open-example", "loadExample('porphine'); 'started'", wait=4)
         step("atoms", "S.model ? S.model.natoms : null")
         step("menu", "document.querySelectorAll('#menubar .menu').length")
+        step("webgl", "!S.no3d")
         steps = {r["step"]: r for r in result["steps"]}
         result["ok"] = bool(
             steps["info"].get("value")
             and steps["bridge"].get("value")
             and (steps["atoms"].get("value") or 0) > 0
+            and (steps["menu"].get("value") or 0) > 0
         )
     except Exception as exc:
         result["ok"] = False
@@ -224,6 +226,11 @@ def main(argv: list[str] | None = None) -> None:
     except (AttributeError, ValueError, OSError):
         pass
 
+    if sys.platform.startswith("linux"):
+        # Let the Qt web view fall back to software 3D when the GPU is blocked.
+        os.environ.setdefault(
+            "QTWEBENGINE_CHROMIUM_FLAGS", "--ignore-gpu-blocklist --enable-unsafe-swiftshader"
+        )
     log = logging.getLogger("reticore_studio")
     log.setLevel(logging.INFO)
     log.info("Reticore Studio %s starting (%s)", __version__, sys.platform)

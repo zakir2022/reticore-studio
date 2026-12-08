@@ -158,3 +158,5 @@ pre.code { margin: 0; background: #0b0f14; border: 1px solid var(--line); border
 .help h4 { margin: 14px 0 6px; }
 .help td { padding: 3px 10px 3px 0; vertical-align: top; }
 .help td:first-child { color: var(--accent); white-space: nowrap; }
+.no3d { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); max-width: 420px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.no3d b { color: var(--accent-2); display: block; margin-bottom: 4px; }

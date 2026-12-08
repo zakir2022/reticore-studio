@@ -111,8 +111,31 @@ function edit(op, args = {}) {
 
 // ------------------------------------------------------------------ 3D viewer
 let V;
+// Stand-in viewer when WebGL is missing: every call is a harmless no-op.
+function noViewer() {
+  return new Proxy({}, {
+    get: (_t, name) => {
+      if (name === "getView") return () => [0, 0, 0, 0, 0, 0, 0, 1];
+      if (name === "pngURI") return () => "data:image/png;base64,";
+      return () => undefined;
+    },
+  });
+}
 function initViewer() {
-  V = $3Dmol.createViewer($("#viewer"), { backgroundColor: "#11161d", antialias: true });
+  const c = document.createElement("canvas");
+  const gl = c.getContext("webgl2") || c.getContext("webgl");
+  try {
+    if (!gl) throw new Error("no WebGL");
+    V = $3Dmol.createViewer($("#viewer"), { backgroundColor: "#11161d", antialias: true });
+  } catch (e) {
+    // No 3D graphics on this computer (old graphics driver, remote desktop):
+    // keep every panel working and say why the view is empty.
+    V = noViewer();
+    S.no3d = true;
+    $("#viewer").append(h("div", { class: "no3d" },
+      h("b", {}, "3D view unavailable"),
+      h("div", {}, "This computer's graphics driver does not offer WebGL. Every panel still works; update the graphics driver to see structures in 3D.")));
+  }
   window.addEventListener("resize", () => V.resize());
 }
 
@@ -133,6 +156,7 @@ function draw(fit = false) {
   V.clear();
   const m = S.model;
   $("#empty").style.display = m && m.natoms ? "none" : "flex";
+  if (S.no3d) return;
   if (!m || !m.natoms) { V.render(); return; }
   const atoms = m.symbols.map((el, i) => ({
     elem: el, x: m.positions[i][0], y: m.positions[i][1], z: m.positions[i][2],
@@ -192,7 +216,7 @@ function draw(fit = false) {
   });
   if (S.showCell && m.pbc.some(Boolean)) drawCell(m.cell);
   drawSites();
-  if (fit) V.zoomTo(); else V.setView(view);
+  if (fit || !view) V.zoomTo(); else V.setView(view);
   V.render();
 }
 
