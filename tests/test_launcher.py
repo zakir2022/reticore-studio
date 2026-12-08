@@ -109,3 +109,15 @@ def test_watchdog_quiet_when_all_good(monkeypatch):
     ev.set()
     launcher._watchdog(_GoodWindow(), ev, "http://x", logging.getLogger("t"), wait=0.1)
     assert opened == []
+
+
+def test_bridge_opens_only_project_pages(monkeypatch):
+    from reticore_studio import launcher
+
+    opened = []
+    monkeypatch.setattr(launcher.webbrowser, "open", lambda url: opened.append(url) or True)
+    bridge = launcher.DesktopBridge()
+    assert bridge.open_url("https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md")
+    assert not bridge.open_url("file:///etc/passwd")
+    assert not bridge.open_url("https://example.com/")
+    assert opened == ["https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md"]

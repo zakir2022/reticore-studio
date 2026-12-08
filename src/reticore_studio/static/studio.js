@@ -493,6 +493,7 @@ const MENUS = () => [
     ["Free-energy diagram", () => showTab("results")],
   ]],
   ["Help", [
+    ["User guide (with pictures)", openUserGuide],
     ["Getting started", helpDialog],
     ["Mouse and keyboard", keysDialog],
     ["About Reticore Studio", aboutDialog],
@@ -713,6 +714,13 @@ function periodicTable(onPick, title = "Choose an element") {
   close = modal(title, h("div", {}, grid, legend), [["Cancel", null]]);
 }
 
+const USER_GUIDE_URL = "https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md";
+async function openUserGuide() {
+  const api = window.pywebview && window.pywebview.api;
+  if (api && api.open_url) { await api.open_url(USER_GUIDE_URL); return; }
+  window.open(USER_GUIDE_URL, "_blank", "noopener");
+}
+
 function helpDialog() {
   modal("Getting started", h("div", { class: "help", style: "max-width:560px" },
     h("p", {}, "Reticore Studio works entirely with the mouse: menus at the top, tools in the toolbar, and four panels on the right."),
@@ -720,7 +728,8 @@ function helpDialog() {
     h("h4", {}, "2. Edit it"), h("p", {}, "Select atoms by clicking (Shift adds more). Build menu: change elements, add hydrogens, set a bond length, make a supercell, set the cell or put a molecule in a box. Every step can be undone."),
     h("h4", {}, "3. Find sites"), h("p", {}, "The Sites panel finds N4 pockets, N2 chelates and open metal sites. Click a marker, place a metal, then add an adsorbate."),
     h("h4", {}, "4. Set up a calculation"), h("p", {}, "The Calculation panel writes complete inputs for VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS. Preview the files, then save the job folder as a zip."),
-    h("h4", {}, "5. Look at results"), h("p", {}, "Open an output file to see the energy, convergence and, for TD-DFT runs, the UV-Vis spectrum. The free-energy panel draws reaction diagrams and the limiting potential.")));
+    h("h4", {}, "5. Look at results"), h("p", {}, "Open an output file to see the energy, convergence and, for TD-DFT runs, the UV-Vis spectrum. The free-energy panel draws reaction diagrams and the limiting potential.")),
+    [["Open the full user guide", openUserGuide, true], ["Close", null]]);
 }
 function keysDialog() {
   const rows = [["Left drag", "rotate"], ["Right drag / Ctrl+drag", "move (pan)"], ["Wheel / Shift+drag", "zoom"], ["Click atom", "select (Shift+click adds)"], ["Ctrl+O / Ctrl+S", "open / save"], ["Ctrl+Z / Ctrl+Y", "undo / redo"], ["Ctrl+A", "select all"], ["Delete", "delete selected atoms"], ["Esc", "clear selection, back to Select tool"], ["F", "fit to window"], ["1 – 5", "Select, Measure, Add atom, Change, Delete tools"]];

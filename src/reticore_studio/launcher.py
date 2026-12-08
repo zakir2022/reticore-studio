@@ -33,6 +33,9 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
+USER_GUIDE_PREFIX = "https://github.com/zakir2022/"
+
+
 class DesktopBridge:
     """Functions the page can call through ``window.pywebview.api``.
 
@@ -57,6 +60,16 @@ class DesktopBridge:
         path = Path(target if isinstance(target, str) else target[0])
         path.write_bytes(base64.b64decode(content_b64))
         return str(path)
+
+    def open_url(self, url: str) -> bool:
+        """Open a help page in the system web browser.
+
+        Only pages of the project on GitHub are opened, so the page cannot
+        be used to launch arbitrary programs or addresses.
+        """
+        if not str(url).startswith(USER_GUIDE_PREFIX):
+            return False
+        return bool(webbrowser.open(url))
 
 
 SPLASH = """<!DOCTYPE html><html><body style="margin:0;height:100vh;display:flex;
