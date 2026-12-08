@@ -53,6 +53,19 @@ jobs:
       - name: Freeze the app
         run: pyinstaller packaging/reticore-studio.spec --noconfirm
 
+      - name: Self-test of the frozen app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./packaging/selftest-windows.ps1
+
+      - name: Keep self-test output
+        if: always() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest-Windows
+          path: selftest/
+          if-no-files-found: ignore
+
       - name: Version
         id: v
         shell: bash

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import base64
+import faulthandler
+import json
 import os
 import secrets
 import logging
@@ -128,6 +130,52 @@ def _serve(app, port: int) -> uvicorn.Server:
     return server
 
 
+def _selftest(window, out: Path, log: logging.Logger) -> None:
+    """Drive the window like a user and write what happened to ``out``.
+
+    Used by the installer build to check the frozen app end to end on each
+    platform: page loads, the bridge is ready, an example opens and is drawn.
+    Stack traces of all threads are dumped every 15 s while it runs, so a
+    hang shows where it is stuck.
+    """
+    faulthandler.dump_traceback_later(15, repeat=True, file=sys.stderr)
+    result: dict = {"steps": []}
+
+    def step(name, script, wait=0.0):
+        t0 = time.time()
+        try:
+            value = window.evaluate_js(script)
+            result["steps"].append({"step": name, "ok": True, "value": value, "s": round(time.time() - t0, 2)})
+        except Exception as exc:
+            result["steps"].append({"step": name, "ok": False, "error": repr(exc)})
+        log.info("selftest %s -> %s", name, result["steps"][-1])
+        time.sleep(wait)
+
+    try:
+        window.events.loaded.wait(60)
+        time.sleep(3)
+        step("title", "document.title")
+        step("info", "S.info ? S.info.version : null")
+        step("bridge", "!!(window.pywebview && window.pywebview.api && window.pywebview.api.save_file)")
+        step("open-example", "loadExample('porphine'); 'started'", wait=4)
+        step("atoms", "S.model ? S.model.natoms : null")
+        step("menu", "document.querySelectorAll('#menubar .menu').length")
+        steps = {r["step"]: r for r in result["steps"]}
+        result["ok"] = bool(
+            steps["info"].get("value")
+            and steps["bridge"].get("value")
+            and (steps["atoms"].get("value") or 0) > 0
+        )
+    except Exception as exc:
+        result["ok"] = False
+        result["error"] = repr(exc)
+    finally:
+        faulthandler.cancel_dump_traceback_later()
+        out.write_text(json.dumps(result, indent=2, default=str))
+        log.info("selftest finished: ok=%s", result.get("ok"))
+        window.destroy()
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="reticore-studio", description="Reticore Studio")
     ap.add_argument("--browser", action="store_true", help="open in the web browser instead")
@@ -141,6 +189,10 @@ def main(argv: list[str] | None = None) -> None:
     )
     if args.debug:
         logging.getLogger().setLevel(logging.DEBUG)
+    try:  # Python-level crashes and hangs end up in the log
+        faulthandler.enable(file=sys.stderr, all_threads=True)
+    except (AttributeError, ValueError, OSError):
+        pass
 
     log = logging.getLogger("reticore_studio")
     log.setLevel(logging.INFO)
@@ -172,6 +224,8 @@ def main(argv: list[str] | None = None) -> None:
                 state["server"] = _serve(create_app(token=token), port)
                 log.info("server listening on 127.0.0.1:%d", port)
                 window.load_url(url)
+                if os.environ.get("RETICORE_STUDIO_SELFTEST"):
+                    _selftest(window, Path(os.environ["RETICORE_STUDIO_SELFTEST"]), log)
             except Exception as exc:
                 log.exception("start-up failed")
                 msg = str(exc).replace("<", "&lt;")
