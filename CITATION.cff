@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use Reticore Studio in your research, please cite it as below."
+type: software
+title: "Reticore Studio: a point-and-click workbench for the reticore tool suite"
+abstract: >-
+  Reticore Studio is a desktop application for building and viewing molecular and
+  periodic structures in 3D, finding metal anchoring sites, placing metals and
+  adsorbates, writing VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS inputs,
+  and reading results (energies, UV-Vis spectra, free-energy diagrams), all with the
+  mouse. It is built on the reticore library.
+version: 0.1.0.dev0
+license: MIT
+repository-code: "https://github.com/zakir2022/reticore-studio"
+keywords:
+  - computational chemistry
+  - graphical user interface
+  - metal-organic frameworks
+  - covalent organic frameworks
+  - density functional theory
+authors:
+  - family-names: Ullah
+    given-names: Zakir
+    orcid: "https://orcid.org/0000-0001-8647-1986"
+    affiliation: "Department of Materials Science and Engineering, Chungnam National University"
+    email: zakir@cnu.ac.kr
+references:
+  - type: software
+    title: "reticore: shared core library for reticular-framework catalysis tools"
+    repository-code: "https://github.com/zakir2022/reticore"
+    authors:
+      - family-names: Ullah
+        given-names: Zakir
+  - type: software
+    title: "3Dmol.js: molecular visualization with WebGL"
+    url: "https://3dmol.org"
+    authors:
+      - family-names: Rego
+        given-names: Nicholas
+      - family-names: Koes
+        given-names: David

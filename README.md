@@ -23,7 +23,7 @@ terminal and no input-file syntax needed.
 Download the installer for your computer from the
 [Releases](../../releases) page and double-click it:
 
-* **Windows:** `ReticoreStudio-<version>-Windows-Setup.exe`. Adds a Start menu entry and a desktop shortcut.
+* **Windows:** `ReticoreStudio-<version>-Windows-Setup.exe`. Adds a Start menu entry and a desktop shortcut. Until the installer is signed, Windows may say "Windows protected your PC": click *More info*, then *Run anyway*.
 * **macOS:** `ReticoreStudio-<version>-macOS.dmg`. Drag the app to Applications. The first time, right-click it and choose Open, because the app is not yet signed.
 * **Linux:** `ReticoreStudio-<version>-Linux.tar.gz`. Unpack and double-click `ReticoreStudio`.
 
@@ -55,7 +55,7 @@ per-session token and shows the page in a native window through
 desktop program.
 
 ```bash
-pip install reticore            # or from the reticore repository
+pip install "reticore @ git+https://github.com/zakir2022/reticore"
 pip install -e ".[desktop,test]"
 reticore-studio                 # desktop window
 reticore-studio --browser       # same app in the web browser
@@ -64,8 +64,10 @@ pytest
 
 Installers are built by the `Installers` workflow (Actions tab, or push a tag
 `v*`): PyInstaller freezes the app, then Inno Setup (Windows), `hdiutil`
-(macOS) and `tar` (Linux) package it. If the reticore repository is private,
-add a repository secret `RETICORE_TOKEN` with read access to it.
+(macOS) and `tar` (Linux) package it. Before packaging, each platform's
+frozen app is started and drives itself through a short self-test (open the
+window, load an example, check the page responds); the build fails if it does
+not.
 
 Layout:
 
@@ -87,6 +89,12 @@ tests/          API tests
 * Cluster carving (reticore.cluster) from a selected site.
 * Vibrational frequencies and IR spectra, animated normal modes.
 * Job submission to a cluster over SSH.
+
+## Citing
+
+If Reticore Studio helps your research, please cite it (see `CITATION.cff`,
+or GitHub's "Cite this repository" button) together with
+[reticore](https://github.com/zakir2022/reticore).
 
 ## License
 
