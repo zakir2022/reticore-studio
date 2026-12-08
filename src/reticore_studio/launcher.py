@@ -223,6 +223,7 @@ def main(argv: list[str] | None = None) -> None:
             try:
                 state["server"] = _serve(create_app(token=token), port)
                 log.info("server listening on 127.0.0.1:%d", port)
+                log.info("web view: %s, pywebview %s", getattr(webview, "renderer", "?"), getattr(webview, "__version__", "?"))
                 window.load_url(url)
                 if os.environ.get("RETICORE_STUDIO_SELFTEST"):
                     _selftest(window, Path(os.environ["RETICORE_STUDIO_SELFTEST"]), log)

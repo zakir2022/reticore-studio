@@ -13,6 +13,7 @@ SetupIconFile=icon.ico
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest
+CloseApplications=force
 PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern
 
@@ -21,10 +22,15 @@ Source: "..\dist\ReticoreStudio\*"; DestDir: "{app}"; Flags: recursesubdirs igno
 
 [Icons]
 Name: "{group}\Reticore Studio"; Filename: "{app}\ReticoreStudio.exe"
+Name: "{group}\Reticore Studio (open in web browser)"; Filename: "{app}\ReticoreStudio.exe"; Parameters: "--browser"
+Name: "{group}\Reticore Studio (troubleshooting console)"; Filename: "{app}\ReticoreStudio-debug.exe"; Parameters: "--debug"
 Name: "{autodesktop}\Reticore Studio"; Filename: "{app}\ReticoreStudio.exe"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: checkedonce
+
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\_internal"
 
 [Run]
 Filename: "{app}\ReticoreStudio.exe"; Description: "Start Reticore Studio"; Flags: nowait postinstall skipifsilent
