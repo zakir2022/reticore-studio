@@ -1,0 +1,44 @@
+"""The double-click app on Windows starts with no console: stdout/stderr are None."""
+
+import subprocess
+import sys
+import textwrap
+import urllib.request
+
+
+def test_server_starts_without_console(tmp_path):
+    # Run in a child process so the None streams cannot disturb pytest itself.
+    code = textwrap.dedent(
+        f"""
+        import os, sys
+        os.environ["LOCALAPPDATA"] = {str(tmp_path)!r}
+        os.environ["XDG_STATE_HOME"] = {str(tmp_path)!r}
+        os.environ["HOME"] = {str(tmp_path)!r}
+        real = sys.__stdout__
+        sys.stdout = None
+        sys.stderr = None
+        from reticore_studio import launcher
+        log = launcher.ensure_streams()
+        assert log is not None and sys.stdout is not None and sys.stderr is not None
+        import logging
+        logging.basicConfig(level=logging.WARNING)
+        port = launcher._free_port()
+        server = launcher._serve(launcher.create_app(token="t"), port)
+        assert server.started
+        import urllib.request
+        req = urllib.request.Request(f"http://127.0.0.1:{{port}}/api/info", headers={{"x-studio-token": "t"}})
+        body = urllib.request.urlopen(req, timeout=10).read()
+        assert b"reticore" in body
+        server.should_exit = True
+        real.write("OK\\n")
+        """
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    assert "OK" in r.stdout
+
+
+def test_ensure_streams_is_noop_with_console():
+    from reticore_studio.launcher import ensure_streams
+
+    assert ensure_streams() is None
