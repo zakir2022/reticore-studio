@@ -50,3 +50,62 @@ def test_bridge_hides_window_from_pywebview():
 
     public = [n for n in vars(DesktopBridge()) if not n.startswith("_")]
     assert public == []
+
+
+def test_ready_endpoint_calls_back():
+    from fastapi.testclient import TestClient
+
+    from reticore_studio.app import create_app
+
+    hits = []
+    c = TestClient(create_app(on_ready=lambda: hits.append(1)))
+    assert c.post("/api/ready").status_code == 200
+    assert hits == [1]
+
+
+class _HungWindow:
+    def evaluate_js(self, script):
+        import time
+
+        time.sleep(60)
+
+
+class _GoodWindow:
+    def evaluate_js(self, script):
+        return 2
+
+
+def test_watchdog_opens_browser_when_window_hangs(monkeypatch):
+    import logging
+    import threading
+
+    from reticore_studio import launcher
+
+    opened = []
+    monkeypatch.setattr(launcher.webbrowser, "open", opened.append)
+    monkeypatch.setattr(launcher, "window_responds", lambda w, timeout=10.0: False)
+    ev = threading.Event()
+    ev.set()
+    launcher._watchdog(_HungWindow(), ev, "http://x", logging.getLogger("t"), wait=0.1)
+    assert opened == ["http://x"]
+
+
+def test_window_responds():
+    from reticore_studio.launcher import window_responds
+
+    assert window_responds(_GoodWindow(), 1.0)
+    assert not window_responds(_HungWindow(), 0.3)
+
+
+def test_watchdog_quiet_when_all_good(monkeypatch):
+    import logging
+    import threading
+
+    from reticore_studio import launcher
+
+    opened = []
+    monkeypatch.setattr(launcher.webbrowser, "open", opened.append)
+    ev = threading.Event()
+    ev.set()
+    launcher._watchdog(_GoodWindow(), ev, "http://x", logging.getLogger("t"), wait=0.1)
+    assert opened == []

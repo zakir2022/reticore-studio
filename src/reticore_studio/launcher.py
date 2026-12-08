@@ -130,6 +130,36 @@ def _serve(app, port: int) -> uvicorn.Server:
     return server
 
 
+def window_responds(window, timeout: float = 10.0) -> bool:
+    """True if the window's GUI thread answers a trivial script in time."""
+    answer = []
+    t = threading.Thread(target=lambda: answer.append(window.evaluate_js("1+1")), daemon=True)
+    t.start()
+    t.join(timeout)
+    return bool(answer) and answer[0] == 2
+
+
+def _watchdog(window, page_ready: threading.Event, url: str, log: logging.Logger,
+              wait: float = 25.0) -> None:
+    """Fall back to the web browser if the desktop window does not come up.
+
+    Some PCs have a web view that loads the page but never hands control
+    back to the window (busy cursor, clicks ignored). Rather than leave the
+    user stuck, the same app is then opened in the default browser.
+    """
+    ok_page = page_ready.wait(wait)
+    ok_gui = ok_page and window_responds(window)
+    if ok_page and ok_gui:
+        log.info("window is up and responding")
+        return
+    log.warning(
+        "desktop window not usable (page ready: %s, window responding: %s); "
+        "opening the web browser instead", ok_page, ok_gui,
+    )
+    faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
+    webbrowser.open(url)
+
+
 def _selftest(window, out: Path, log: logging.Logger) -> None:
     """Drive the window like a user and write what happened to ``out``.
 
@@ -218,13 +248,17 @@ def main(argv: list[str] | None = None) -> None:
         )
         bridge._window = window
         state = {}
+        page_ready = threading.Event()
 
         def boot():
             try:
-                state["server"] = _serve(create_app(token=token), port)
+                state["server"] = _serve(create_app(token=token, on_ready=page_ready.set), port)
                 log.info("server listening on 127.0.0.1:%d", port)
                 log.info("web view: %s, pywebview %s", getattr(webview, "renderer", "?"), getattr(webview, "__version__", "?"))
                 window.load_url(url)
+                threading.Thread(
+                    target=_watchdog, args=(window, page_ready, url, log), daemon=True
+                ).start()
                 if os.environ.get("RETICORE_STUDIO_SELFTEST"):
                     _selftest(window, Path(os.environ["RETICORE_STUDIO_SELFTEST"]), log)
             except Exception as exc:

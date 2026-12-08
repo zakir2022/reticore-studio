@@ -118,7 +118,8 @@ def _bad(exc: Exception) -> HTTPException:
     return HTTPException(status_code=400, detail=str(exc))
 
 
-def create_app(token: str | None = None) -> FastAPI:
+def create_app(token: str | None = None, on_ready=None) -> FastAPI:
+    """Build the API. ``on_ready`` is called when the page reports it is up."""
     app = FastAPI(title="Reticore Studio", version=__version__)
 
     @app.middleware("http")
@@ -135,6 +136,12 @@ def create_app(token: str | None = None) -> FastAPI:
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     # ------------------------------------------------------------ info
+
+    @app.post("/api/ready")
+    def ready():
+        if on_ready is not None:
+            on_ready()
+        return {"ok": True}
 
     @app.get("/api/info")
     def info():

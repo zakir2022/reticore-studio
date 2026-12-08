@@ -1042,5 +1042,6 @@ async function start() {
   renderFedForm();
   render();
   setMode("select");
+  api("/api/ready", {}, { quiet: true }).catch(() => {});
 }
 start();
