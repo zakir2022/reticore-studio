@@ -1,10 +1,15 @@
 name: Installers
 
 # Builds double-click installers for Windows, macOS and Linux.
-# Run it from the Actions tab ("Run workflow"), or push a tag such as v0.1.0
-# to also attach the installers to a GitHub release.
+# Run it from the Actions tab ("Run workflow"; give a release tag such as
+# v0.1.0 to publish a release), or push a tag such as v0.1.0.
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Publish a release with this tag (e.g. v0.1.0); leave empty to only build"
+        required: false
+        default: ""
   push:
     tags: ["v*"]
 
@@ -108,7 +113,7 @@ jobs:
           path: out/*
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -121,6 +126,8 @@ jobs:
           path: src
       - uses: softprops/action-gh-release@v2
         with:
-          name: Reticore Studio ${{ github.ref_name }}
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Reticore Studio ${{ inputs.release_tag || github.ref_name }}
           body_path: src/packaging/release-notes.md
           files: out/*
