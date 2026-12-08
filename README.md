@@ -92,9 +92,9 @@ tests/          API tests
 
 ## Citing
 
-If Reticore Studio helps your research, please cite it (see `CITATION.cff`,
-or GitHub's "Cite this repository" button) together with
-[reticore](https://github.com/zakir2022/reticore).
+If Reticore Studio helps your research, please cite it together with [reticore](https://github.com/zakir2022/reticore):
+
+Zakir Ullah. *Reticore Studio* (v0.1.1). Zenodo. https://doi.org/10.5281/zenodo.24967543
 
 ## License
 
