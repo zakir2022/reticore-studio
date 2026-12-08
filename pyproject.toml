@@ -11,7 +11,7 @@ license = "MIT"
 authors = [{ name = "Zakir Ullah" }]
 requires-python = ">=3.11"
 dependencies = [
-  "reticore>=0.3.1",
+  "reticore>=0.4.0",
   "fastapi>=0.110",
   "uvicorn>=0.29",
   "python-multipart>=0.0.9",

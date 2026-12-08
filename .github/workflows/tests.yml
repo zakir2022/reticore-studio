@@ -14,13 +14,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         shell: bash
-        env:
-          TOKEN: ${{ secrets.RETICORE_TOKEN }}
         run: |
           python -m pip install --upgrade pip
-          # reticore is public; a RETICORE_TOKEN secret is only needed while it is private
-          pip install "reticore @ git+https://github.com/zakir2022/reticore.git" || {
-            [ -n "$TOKEN" ] && pip install "reticore @ git+https://x-access-token:${TOKEN}@github.com/zakir2022/reticore.git"
-          }
           pip install ".[test]"
       - run: python -m pytest -q

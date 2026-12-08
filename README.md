@@ -55,7 +55,7 @@ per-session token and shows the page in a native window through
 desktop program.
 
 ```bash
-pip install "reticore @ git+https://github.com/zakir2022/reticore"
+pip install reticore
 pip install -e ".[desktop,test]"
 reticore-studio                 # desktop window
 reticore-studio --browser       # same app in the web browser

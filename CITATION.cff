@@ -8,7 +8,8 @@ abstract: >-
   adsorbates, writing VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS inputs,
   and reading results (energies, UV-Vis spectra, free-energy diagrams), all with the
   mouse. It is built on the reticore library.
-version: 0.1.0.dev0
+version: 0.1.0
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/zakir2022/reticore-studio"
 keywords:

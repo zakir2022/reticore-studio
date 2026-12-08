@@ -6,6 +6,10 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 HERE = Path(SPECPATH)
+sys.path.insert(0, str(HERE))
+from version_info import version_resource  # noqa: E402
+
+VERSION_RES = version_resource() if sys.platform == "win32" else None
 datas = collect_data_files("reticore_studio") + collect_data_files("reticore") + collect_data_files("ase")
 hidden = (
     collect_submodules("reticore")
@@ -28,6 +32,7 @@ exe = EXE(
     name="ReticoreStudio",
     console=False,          # no terminal window
     icon=icon,
+    version=VERSION_RES,
 )
 # Same program with a console window that shows the log, for troubleshooting.
 exe_debug = EXE(
@@ -36,6 +41,7 @@ exe_debug = EXE(
     name="ReticoreStudio-debug",
     console=True,
     icon=icon,
+    version=VERSION_RES,
 )
 coll = COLLECT(exe, exe_debug, a.binaries, a.datas, name="ReticoreStudio")
 
@@ -45,5 +51,11 @@ if sys.platform == "darwin":
         name="Reticore Studio.app",
         icon=icon,
         bundle_identifier="io.github.zakir2022.reticorestudio",
-        info_plist={"NSHighResolutionCapable": True},
+        version=None,
+        info_plist={
+            "NSHighResolutionCapable": True,
+            "CFBundleName": "Reticore Studio",
+            "CFBundleDisplayName": "Reticore Studio",
+            "NSHumanReadableCopyright": "Copyright (c) 2026 Zakir Ullah. MIT License.",
+        },
     )
