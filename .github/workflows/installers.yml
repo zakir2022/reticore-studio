@@ -58,11 +58,21 @@ jobs:
         shell: pwsh
         run: ./packaging/selftest-windows.ps1
 
+      - name: Self-test of the frozen app (macOS)
+        if: runner.os == 'macOS'
+        run: ./packaging/selftest-unix.sh
+
+      - name: Self-test of the frozen app (Linux, virtual display)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y xvfb
+          xvfb-run -a -s "-screen 0 1600x1000x24" ./packaging/selftest-unix.sh
+
       - name: Keep self-test output
-        if: always() && runner.os == 'Windows'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: selftest-Windows
+          name: selftest-${{ runner.os }}
           path: selftest/
           if-no-files-found: ignore
 
