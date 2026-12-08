@@ -1,0 +1,105 @@
+name: Installers
+
+# Builds double-click installers for Windows, macOS and Linux.
+# Run it from the Actions tab ("Run workflow"), or push a tag such as v0.1.0
+# to also attach the installers to a GitHub release.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  RETICORE_REPO: github.com/zakir2022/reticore.git
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Linux system libraries for the Qt web view
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libnss3 libxcomposite1 libxdamage1 \
+            libxrandr2 libxtst6 libasound2
+
+      - name: Install reticore and the app
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.RETICORE_TOKEN }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -n "$TOKEN" ]; then url="git+https://x-access-token:${TOKEN}@${RETICORE_REPO}"; else url="git+https://${RETICORE_REPO}"; fi
+          pip install "reticore @ ${url}"
+          pip install ".[test]" pyinstaller
+          if [ "$RUNNER_OS" = "Linux" ]; then pip install "pywebview[qt]" PyQt6 PyQt6-WebEngine; else pip install pywebview; fi
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Freeze the app
+        run: pyinstaller packaging/reticore-studio.spec --noconfirm
+
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(python -c 'import reticore_studio as r; print(r.__version__)')" >> "$GITHUB_OUTPUT"
+
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          STUDIO_VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows-installer.iss
+          New-Item -ItemType Directory -Force out | Out-Null
+          Move-Item packaging\Output\*.exe out\
+
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p out dmg
+          cp -R "dist/Reticore Studio.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Reticore Studio" -srcfolder dmg -ov -format UDZO \
+            "out/ReticoreStudio-${{ steps.v.outputs.version }}-macOS.dmg"
+
+      - name: Linux archive
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p out
+          cp packaging/icon.png dist/ReticoreStudio/reticore-studio.png
+          cp packaging/reticore-studio.desktop dist/ReticoreStudio/
+          tar -C dist -czf "out/ReticoreStudio-${{ steps.v.outputs.version }}-Linux.tar.gz" ReticoreStudio
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ runner.os }}
+          path: out/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

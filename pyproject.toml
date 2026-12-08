@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reticore-studio"
+dynamic = ["version"]
+description = "Point-and-click workbench for the reticore tool suite: build and view structures, find metal sites, write calculation inputs and read results."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Zakir Ullah" }]
+requires-python = ">=3.11"
+dependencies = [
+  "reticore>=0.3.1",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5"]
+test = ["pytest", "httpx"]
+
+[project.scripts]
+reticore-studio = "reticore_studio.launcher:main"
+
+[project.gui-scripts]
+reticore-studio-gui = "reticore_studio.launcher:main"
+
+[tool.hatch.version]
+path = "src/reticore_studio/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reticore_studio"]

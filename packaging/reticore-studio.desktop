@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Reticore Studio
+Comment=Build structures, find metal sites, set up calculations and view results
+Exec=ReticoreStudio
+Icon=reticore-studio
+Categories=Science;Chemistry;Education;

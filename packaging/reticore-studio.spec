@@ -1,0 +1,41 @@
+# PyInstaller recipe for the double-click Reticore Studio app.
+# Build with:  pyinstaller packaging/reticore-studio.spec --noconfirm
+import sys
+from pathlib import Path
+
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+
+HERE = Path(SPECPATH)
+datas = collect_data_files("reticore_studio") + collect_data_files("reticore") + collect_data_files("ase")
+hidden = (
+    collect_submodules("reticore")
+    + collect_submodules("ase.io")
+    + collect_submodules("uvicorn")
+    + ["multipart", "python_multipart", "webview"]
+)
+
+a = Analysis(
+    [str(HERE / "studio_entry.py")],
+    datas=datas,
+    hiddenimports=hidden,
+    excludes=["tkinter", "matplotlib.tests", "numpy.tests", "scipy.tests", "pytest"],
+)
+pyz = PYZ(a.pure)
+icon = str(HERE / ("icon.ico" if sys.platform == "win32" else "icon.png"))
+exe = EXE(
+    pyz, a.scripts, [],
+    exclude_binaries=True,
+    name="ReticoreStudio",
+    console=False,          # no terminal window
+    icon=icon,
+)
+coll = COLLECT(exe, a.binaries, a.datas, name="ReticoreStudio")
+
+if sys.platform == "darwin":
+    app = BUNDLE(
+        coll,
+        name="Reticore Studio.app",
+        icon=icon,
+        bundle_identifier="io.github.zakir2022.reticorestudio",
+        info_plist={"NSHighResolutionCapable": True},
+    )

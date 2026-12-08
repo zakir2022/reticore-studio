@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reticore Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/studio.css">
+<script src="/static/vendor/3Dmol-min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="titlebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="none" stroke="#33b8a5" stroke-width="1.6">
+          <path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2z"/>
+          <path d="M12 2.5v6.2M20.2 16.8l-5.4-3.1M3.8 16.8l5.4-3.1" opacity=".7"/>
+        </g>
+        <circle cx="12" cy="12" r="3" fill="#e9a23b"/>
+      </svg>
+      Reticore Studio
+    </div>
+    <nav id="menubar"></nav>
+    <div id="doc-name"></div>
+  </div>
+
+  <div id="toolbar"></div>
+
+  <div id="main">
+    <div id="viewer-wrap">
+      <div id="viewer"></div>
+      <div id="empty">
+        <div class="card">
+          <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g fill="none" stroke="#33b8a5" stroke-width="1.2"><path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2z"/></g><circle cx="12" cy="12" r="3" fill="#e9a23b"/></svg>
+          <h2>Start with a structure</h2>
+          <p>Open a CIF, XYZ, POSCAR or Gaussian file, try a bundled example, or build a molecule atom by atom.</p>
+          <div class="row">
+            <button class="btn primary" data-act="open">Open file…</button>
+            <button class="btn" data-act="example:porphine">Porphine example</button>
+            <button class="btn" data-act="example:bipyridine">Bipyridine example</button>
+            <button class="btn" data-act="new-atom">Build from scratch</button>
+          </div>
+        </div>
+      </div>
+      <div id="measure-box"></div>
+      <div id="hint"></div>
+    </div>
+
+    <aside id="side">
+      <div id="tabs">
+        <button data-tab="structure" class="active">Structure</button>
+        <button data-tab="sites">Sites</button>
+        <button data-tab="calc">Calculation</button>
+        <button data-tab="results">Results</button>
+      </div>
+
+      <!-- Structure -->
+      <section class="tab active" id="tab-structure">
+        <div class="section">
+          <h3>Overview <span id="valid-badge"></span></h3>
+          <div class="kv" id="overview"><div>Structure</div><div class="muted">nothing loaded</div></div>
+          <div id="validation" class="small" style="margin-top:6px"></div>
+        </div>
+        <div class="section">
+          <h3>Selection <span class="muted small" id="sel-count"></span></h3>
+          <div id="sel-info" class="small muted">Click an atom to select it. Hold Shift to select several.</div>
+          <div class="btn-row">
+            <button class="btn small" data-act="change-element">Change element…</button>
+            <button class="btn small" data-act="delete">Delete</button>
+            <button class="btn small" data-act="add-h">Add hydrogens</button>
+            <button class="btn small" data-act="set-distance">Set bond length…</button>
+          </div>
+        </div>
+        <div class="section">
+          <h3>Atoms</h3>
+          <div class="scroll"><table class="list" id="atom-table"><thead><tr><th>#</th><th>El</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- Sites -->
+      <section class="tab" id="tab-sites">
+        <div class="section">
+          <h3>Find metal anchoring sites</h3>
+          <div class="small muted">Looks for macrocycle pockets (N4), chelating pairs (N2) and open metal sites, then merges symmetry-equivalent ones.</div>
+          <div class="field"><label>Pockets (N4)</label><input type="checkbox" id="k-macro" checked></div>
+          <div class="field"><label>Chelates (N2)</label><input type="checkbox" id="k-chel" checked></div>
+          <div class="field"><label>Open metal sites</label><input type="checkbox" id="k-oms" checked></div>
+          <div class="btn-row"><button class="btn primary" data-act="find-sites">Find sites</button><button class="btn" data-act="clear-sites">Clear markers</button></div>
+        </div>
+        <div class="section" id="site-list-sec" style="display:none">
+          <h3>Sites found <span class="muted small" id="site-count"></span></h3>
+          <div id="site-list"></div>
+        </div>
+        <div class="section" id="metal-sec" style="display:none">
+          <h3>Place a metal</h3>
+          <div class="field"><label>Element</label><input id="m-el" value="Co"></div>
+          <div class="field"><label>Oxidation state</label><input id="m-ox" type="number" value="2" min="0" max="6"></div>
+          <div class="btn-row"><button class="btn primary" data-act="metalate">Place metal at selected site</button></div>
+        </div>
+        <div class="section" id="ads-sec" style="display:none">
+          <h3>Add an adsorbate</h3>
+          <div class="small muted" id="ads-target"></div>
+          <div class="field"><label>Adsorbate</label><select id="ads-name"></select></div>
+          <div class="btn-row"><button class="btn primary" data-act="adsorbate">Add to metal</button></div>
+        </div>
+      </section>
+
+      <!-- Calculation -->
+      <section class="tab" id="tab-calc">
+        <div class="section">
+          <h3>Program</h3>
+          <div class="prog-grid" id="prog-grid"></div>
+        </div>
+        <div class="section">
+          <h3>Settings</h3>
+          <div id="calc-form"></div>
+          <div class="btn-row">
+            <button class="btn" data-act="preview-inputs">Preview input files</button>
+            <button class="btn primary" data-act="save-inputs">Save job folder…</button>
+          </div>
+          <div id="calc-notes" class="small" style="margin-top:8px"></div>
+        </div>
+        <div class="section" id="preview-sec" style="display:none">
+          <h3>Input files</h3>
+          <div class="file-tabs" id="file-tabs"></div>
+          <pre class="code" id="file-view"></pre>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="tab" id="tab-results">
+        <div class="section">
+          <h3>Read a finished calculation</h3>
+          <div class="small muted">ORCA, Gaussian or GAMESS output, VASP OUTCAR, Quantum ESPRESSO or CP2K output.</div>
+          <div class="btn-row"><button class="btn primary" data-act="open-result">Open output file…</button></div>
+        </div>
+        <div id="result-view"></div>
+        <div class="section">
+          <h3>Free-energy diagram</h3>
+          <div class="field"><label>Reaction</label><select id="fed-path"></select></div>
+          <div class="small muted" id="fed-desc"></div>
+          <div id="fed-energies"></div>
+          <details style="margin-top:6px"><summary class="muted small">Gas references and conditions</summary><div id="fed-gas"></div>
+            <div class="field"><label>Potential U (V)</label><input id="fed-U" type="number" step="0.05" value="0"></div>
+            <div class="field"><label>pH</label><input id="fed-pH" type="number" step="0.5" value="0"></div>
+          </details>
+          <div class="btn-row"><button class="btn primary" data-act="fed">Draw diagram</button></div>
+          <div id="fed-out"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="status">
+    <span id="st-formula">No structure</span>
+    <span id="st-sel"></span>
+    <span id="st-mode"></span>
+    <span id="busy">Working…</span>
+  </footer>
+</div>
+
+<div id="modal-back"><div class="modal" id="modal"></div></div>
+<div id="toasts"></div>
+<input type="file" id="file-in" hidden accept=".cif,.xyz,.extxyz,.vasp,.poscar,.pdb,.gjf,.com,.pwi,.in,.mol,.sdf,POSCAR,CONTCAR">
+<input type="file" id="result-in" hidden>
+<script src="/static/studio.js"></script>
+</body>
+</html>
