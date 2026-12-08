@@ -7,6 +7,9 @@ terminal and no input-file syntax needed.
 
 ![Sites panel](docs/screenshots/sites.png)
 
+**New here? Read the [step-by-step user guide with pictures](docs/user-guide.md).**
+It walks you from installing the app to a free-energy diagram, one screen at a time.
+
 ## What it does
 
 | Panel | What you can do |
@@ -28,6 +31,7 @@ Download the installer for your computer from the
 * **Linux:** `ReticoreStudio-<version>-Linux.tar.gz`. Unpack and double-click `ReticoreStudio`.
 
 Python, reticore and every library are bundled inside, so nothing else needs installing.
+The [user guide](docs/user-guide.md) shows what to do next, with a picture of every step.
 
 If the app does not start, look at its log file (Windows:
 `%LOCALAPPDATA%\ReticoreStudio\reticore-studio.log`, macOS:
