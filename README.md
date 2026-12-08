@@ -29,6 +29,12 @@ Download the installer for your computer from the
 
 Python, reticore and every library are bundled inside, so nothing else needs installing.
 
+If the app does not start, look at its log file (Windows:
+`%LOCALAPPDATA%\ReticoreStudio\reticore-studio.log`, macOS:
+`~/Library/Logs/ReticoreStudio/`, Linux: `~/.local/state/ReticoreStudio/`), or
+run `ReticoreStudio-debug` from the install folder, which shows the log in a
+console window.
+
 ## Mouse and keyboard
 
 | Action | How |

@@ -42,3 +42,11 @@ def test_ensure_streams_is_noop_with_console():
     from reticore_studio.launcher import ensure_streams
 
     assert ensure_streams() is None
+
+
+def test_bridge_hides_window_from_pywebview():
+    """pywebview exposes public attributes recursively; the window must stay private."""
+    from reticore_studio.launcher import DesktopBridge
+
+    public = [n for n in vars(DesktopBridge()) if not n.startswith("_")]
+    assert public == []

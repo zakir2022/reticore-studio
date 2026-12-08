@@ -29,7 +29,15 @@ exe = EXE(
     console=False,          # no terminal window
     icon=icon,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="ReticoreStudio")
+# Same program with a console window that shows the log, for troubleshooting.
+exe_debug = EXE(
+    pyz, a.scripts, [],
+    exclude_binaries=True,
+    name="ReticoreStudio-debug",
+    console=True,
+    icon=icon,
+)
+coll = COLLECT(exe, exe_debug, a.binaries, a.datas, name="ReticoreStudio")
 
 if sys.platform == "darwin":
     app = BUNDLE(
