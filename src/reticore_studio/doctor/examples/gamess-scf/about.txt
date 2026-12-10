@@ -1,0 +1,1 @@
+GAMESS: ROHF radical, SCF unconverged after 30 iterations

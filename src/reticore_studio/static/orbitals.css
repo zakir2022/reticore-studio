@@ -1,0 +1,14 @@
+/* Orbitals tab (orbitals.js): the picture stage laid over the 3D view */
+#orb-stage { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg, #11161d); z-index: 5; }
+#orb-stage.open { display: flex; }
+#orb-stage.light { background: #ffffff; color: #222; }
+#orb-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line, #2a3542); background: var(--panel, #171e27); color: var(--text, #dfe6ee); }
+#orb-title { font-weight: 600; }
+#orb-panels { flex: 1; display: grid; gap: 0; min-height: 0; }
+.orb-panel { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.orb-gl { position: relative; flex: 1; min-height: 0; }
+.orb-cap { text-align: center; padding: 4px 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+#orb-cbar { display: flex; justify-content: center; padding: 4px 0 8px; }
+#orb-cbar:empty { display: none; }
+#tab-orbitals table.list tr.sel td { background: rgba(51,184,165,.18); }
+#tab-orbitals .chart { margin-top: 4px; }

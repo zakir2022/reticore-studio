@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Zakir Ullah <https://github.com/zakir2022/reticore-studio>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licensed under the GNU AGPL with attribution terms (see NOTICE), or under
+# a commercial licence from the author (see LICENSING.md).
 # Windows file-version resource for the PyInstaller exe (read by the spec).
 import re
 from pathlib import Path
@@ -19,7 +23,7 @@ def version_resource():
         StringStruct("FileDescription", "Reticore Studio"),
         StringStruct("FileVersion", VERSION),
         StringStruct("InternalName", "ReticoreStudio"),
-        StringStruct("LegalCopyright", "Copyright (c) 2026 Zakir Ullah. MIT License."),
+        StringStruct("LegalCopyright", "Copyright (C) 2026 Zakir Ullah. AGPL-3.0-or-later or commercial licence."),
         StringStruct("OriginalFilename", "ReticoreStudio.exe"),
         StringStruct("ProductName", "Reticore Studio"),
         StringStruct("ProductVersion", VERSION),

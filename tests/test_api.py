@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Zakir Ullah <https://github.com/zakir2022/reticore-studio>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licensed under the GNU AGPL with attribution terms (see NOTICE), or under
+# a commercial licence from the author (see LICENSING.md).
 import base64
 import io
 import zipfile
@@ -217,3 +221,16 @@ def test_vasp5_outcar_counts_ionic_steps(client):
     r = client.post("/api/result", files={"file": ("OUTCAR", outcar)})
     assert r.status_code == 200, r.text
     assert r.json()["n_ionic_steps"] == 3
+
+
+def test_example_is_whole_inside_cell():
+    # The bundled CIF has the molecule split across the cell edge; the
+    # example endpoint should hand it back in one piece, near the centre.
+    import numpy as np
+    from fastapi.testclient import TestClient
+
+    from reticore_studio.app import create_app
+
+    m = TestClient(create_app()).get("/api/example/porphine").json()
+    frac = np.array(m["positions"]) @ np.linalg.inv(np.array(m["cell"]))
+    assert frac[:, :2].min() > 0.15 and frac[:, :2].max() < 0.85

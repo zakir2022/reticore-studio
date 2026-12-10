@@ -1,0 +1,43 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                       Program Version 6.1.0 -  RELEASE  -
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = 06_risc_T1_to_S1.inp
+|  1> # formaldehyde: k_RISC T1 -> S1 (SOCME averaged over the T1 sublevels, at the S1 geometry; DELE < 0 is uphill)
+|  2> ! ESD(ISC) NOITER
+|  3> %pal nprocs 8 end
+|  4> %maxcore 3000
+|  5> %ESD
+|  6>   ISCISHESS  "T1.hess"
+|  7>   ISCFSHESS  "S1.hess"
+|  8>   USEJ       TRUE
+|  9>   TEMP       298.15
+| 10>   DELE       -6173
+| 11>   SOCME      0.0, 3.5641e-06
+| 12> END
+| 13> * XYZFILE 0 1 S1.xyz
+                         ****END OF INPUT****
+================================================================================
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			-6173.30 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated ISC rate constant is	2.107756e-06 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+                             ****ORCA TERMINATED NORMALLY****

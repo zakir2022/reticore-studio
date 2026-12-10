@@ -1,0 +1,305 @@
+ Entering Gaussian System, Link 0=g16
+ Copyright (c) 1988-2019, Gaussian, Inc.  All Rights Reserved.
+ ----------------------------------------------------------------------
+ #p B3LYP/6-31G(d) EmpiricalDispersion=GD3BJ Opt=(TS,CalcFC,NoEigenTest) Freq
+ ----------------------------------------------------------------------
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        1.100000    0.130000    0.000000
+ ---------------------------------------------------------------------
+                         Standard orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        1.100000    0.130000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.373721500     A.U. after   12 cycles
+    -- Stationary point found.
+                         Standard orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        1.100000    0.130000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.374121500     A.U. after    8 cycles
+ ******    1 imaginary frequencies (negative Signs) ******
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                      1                      2                      3
+                      A'                     A'                     A'
+ Frequencies --             -1185.6200              2047.3100              2621.8700
+ Red. masses --                 1.1012                 6.8340                 1.1530
+ Frc consts  --                 0.9120                16.8771                 4.6702
+ IR Inten    --               210.3000                18.7000                66.1000
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   6    -0.07   0.04   0.00     0.06   0.62   0.00    -0.05  -0.01   0.00
+     2   7     0.03  -0.05   0.00    -0.05  -0.53   0.00    -0.04   0.01   0.00
+     3   1     0.60   0.79   0.00    -0.10  -0.55   0.00     0.99  -0.06   0.00
+ 
+ -------------------
+ - Thermochemistry -
+ -------------------
+ Normal termination of Gaussian 16 at Tue Dec  8 10:00:00 2026.
+ Entering Gaussian System, Link 0=g16
+ ----------------------------------------------------------------------
+ #p B3LYP/6-31G(d) EmpiricalDispersion=GD3BJ IRC=(RCFC,MaxPoints=8,StepSize=20) Geom=AllCheck Guess=Read
+ ----------------------------------------------------------------------
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        1.100000    0.130000    0.000000
+ ---------------------------------------------------------------------
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.962500    0.314375    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.377437378     A.U. after    6 cycles
+ Point Number:   1          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.20000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.825000    0.498750    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.385905337     A.U. after    6 cycles
+ Point Number:   2          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.40000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.687500    0.683125    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.396132209     A.U. after    6 cycles
+ Point Number:   3          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.60000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.550000    0.867500    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.404963770     A.U. after    6 cycles
+ Point Number:   4          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.80000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.412500    1.051875    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.410925774     A.U. after    6 cycles
+ Point Number:   5          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.00000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.275000    1.236250    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.414182540     A.U. after    6 cycles
+ Point Number:   6          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.20000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.137500    1.420625    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.415646748     A.U. after    6 cycles
+ Point Number:   7          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.40000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.000000    1.605000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.416193795     A.U. after    6 cycles
+ Point Number:   8          Path Number:   1
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.60000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.962500   -0.091250    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.375302135     A.U. after    6 cycles
+ Point Number:   1          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.20000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.825000   -0.312500    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.378379667     A.U. after    6 cycles
+ Point Number:   2          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.40000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.687500   -0.533750    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.382252070     A.U. after    6 cycles
+ Point Number:   3          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.60000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.550000   -0.755000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.385808375     A.U. after    6 cycles
+ Point Number:   4          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    0.80000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.412500   -0.976250    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.388414471     A.U. after    6 cycles
+ Point Number:   5          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.00000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.275000   -1.197500    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.389991858     A.U. after    6 cycles
+ Point Number:   6          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.20000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.137500   -1.418750    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.390793962     A.U. after    6 cycles
+ Point Number:   7          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.40000
+                         Input orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000   -0.580000    0.000000
+      2          7           0        0.000000    0.605000    0.000000
+      3          1           0        0.000000   -1.640000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -93.391139946     A.U. after    6 cycles
+ Point Number:   8          Path Number:   2
+   CHANGE IN THE REACTION COORDINATE =    0.20000
+   NET REACTION COORDINATE UP TO THIS POINT =    1.60000
+ IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC-IRC
+ Reaction path calculation complete.
+
+ Energies reported relative to the TS energy of  -93.374122
+ --------------------------------------------------------------------------
+ Summary of reaction path following
+ --------------------------------------------------------------------------
+                         Energy    RxCoord
+     1                -0.01702  -1.60000
+     2                -0.01667  -1.40000
+     3                -0.01587  -1.20000
+     4                -0.01429  -1.00000
+     5                -0.01169  -0.80000
+     6                -0.00813  -0.60000
+     7                -0.00426  -0.40000
+     8                -0.00118  -0.20000
+     9                 0.00000   0.00000
+    10                -0.00332   0.20000
+    11                -0.01178   0.40000
+    12                -0.02201   0.60000
+    13                -0.03084   0.80000
+    14                -0.03680   1.00000
+    15                -0.04006   1.20000
+    16                -0.04153   1.40000
+    17                -0.04207   1.60000
+ --------------------------------------------------------------------------
+ Total number of points:    16
+ Total number of gradient calculations:    40
+ Normal termination of Gaussian 16 at Tue Dec  8 10:20:00 2026.

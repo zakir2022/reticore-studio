@@ -1,0 +1,26 @@
+/* Build tab (builder.js): frameworks and polymers. Uses the theme's variables. */
+.bld-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.bld-modes button { text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); cursor: pointer; color: var(--text); }
+.bld-modes button b { display: block; }
+.bld-modes button span { color: var(--muted); font-size: 11px; }
+.bld-modes button.active { border-color: var(--accent); background: rgba(51,184,165,.12); }
+.bld-presets { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.bld-pre-k { width: 100%; font-size: 10.5px; letter-spacing: .6px; color: var(--muted); margin-top: 4px; }
+.bld-chip { border: 1px solid var(--line); background: #ffffff; color: var(--text); border-radius: 12px; padding: 3px 9px; font-size: 11.5px; cursor: pointer; }
+.bld-chip:hover { border-color: var(--accent); }
+.bld-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+.bld-block { border-top: 1px dashed var(--line); padding-top: 4px; margin-top: 4px; }
+.bld-block:first-of-type { border-top: 0; }
+.bld-note a { color: var(--accent); }
+.bld-block a { color: var(--accent); }
+.bld-netpic { display: flex; justify-content: center; margin-top: 6px; }
+.bld-netsvg { width: 180px; height: 105px; }
+.bld-netsvg line { stroke: var(--muted); stroke-width: 1.3; }
+.bld-netsvg circle.a { fill: var(--accent); }
+.bld-netsvg circle.b { fill: var(--accent-2); }
+.bld-go { margin: 0 0 10px; }
+.bld-go .btn { flex: 1; padding: 8px 12px; font-size: 13px; }
+.bld-view { position: relative; width: 100%; height: 260px; border: 1px solid var(--line); border-radius: 5px; margin: 6px 0 8px; overflow: hidden; }
+.bld-title { font-weight: 600; }
+.bld-res .kv { grid-template-columns: 120px 1fr; }
+.bld-reps { display: flex; gap: 4px; align-items: center; margin: -2px 0 8px; }

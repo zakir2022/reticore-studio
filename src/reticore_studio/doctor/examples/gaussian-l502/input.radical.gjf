@@ -1,0 +1,12 @@
+%chk=radical.chk
+%mem=4GB
+#p UB3LYP/def2TZVP SP
+
+formaldehyde radical cation
+
+1 2
+ C      0.000000    0.000000    0.000000
+ O      1.200000    0.000000    0.000000
+ H     -0.550000    0.950000    0.000000
+ H     -0.550000   -0.950000    0.000000
+

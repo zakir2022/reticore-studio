@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Zakir Ullah <https://github.com/zakir2022/reticore-studio>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licensed under the GNU AGPL with attribution terms (see NOTICE), or under
+# a commercial licence from the author (see LICENSING.md).
 """Start Reticore Studio in its own desktop window.
 
 Double-clicking the installed app runs :func:`main`: it starts the local
@@ -34,11 +38,6 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
-USER_GUIDE_PREFIX = "https://github.com/zakir2022/"
-#: Links the window may open in the browser: the user guide and the tools' DOI pages.
-ALLOWED_LINKS = (USER_GUIDE_PREFIX, "https://doi.org/10.5281/zenodo.")
-
-
 class DesktopBridge:
     """Functions the page can call through ``window.pywebview.api``.
 
@@ -64,15 +63,32 @@ class DesktopBridge:
         path.write_bytes(base64.b64decode(content_b64))
         return str(path)
 
-    def open_url(self, url: str) -> bool:
-        """Open a help page or a tool's DOI page in the system web browser.
+    def pick_file(self, title: str = "Choose a file") -> str | None:
+        """A file chosen in the system's open dialog (the Server window's key file)."""
+        import webview
 
-        Only the project's pages on GitHub and DOI landing pages are opened,
-        so the page cannot be used to launch arbitrary programs or addresses.
-        """
-        if not str(url).startswith(ALLOWED_LINKS):
+        start = Path.home() / ".ssh"
+        picked = self._window.create_file_dialog(
+            webview.OPEN_DIALOG, directory=str(start if start.is_dir() else Path.home())
+        )
+        if not picked:
+            return None
+        return str(picked if isinstance(picked, str) else picked[0])
+
+    def open_url(self, url: str) -> bool:
+        """Open a web link (a tool's DOI page) in the system browser, not in the app window."""
+        if not isinstance(url, str) or not url.startswith("https://"):
             return False
-        return bool(webbrowser.open(url))
+        return webbrowser.open(url)
+
+    def pick_folder(self) -> str | None:
+        """A folder chosen in the system dialog (the notebook's project folder, the VASP potential folder)."""
+        import webview
+
+        picked = self._window.create_file_dialog(webview.FOLDER_DIALOG, directory=str(Path.home()))
+        if not picked:
+            return None
+        return str(picked if isinstance(picked, str) else picked[0])
 
 
 SPLASH = """<!DOCTYPE html><html><body style="margin:0;height:100vh;display:flex;
@@ -176,7 +192,9 @@ def _watchdog(window, page_ready: threading.Event, url: str, log: logging.Logger
     webbrowser.open(url)
 
 
-#: Self-test script: one real call into each bundled tool, results in window.__toolRuns.
+#: Self-test script: one real call into each bundled tool, and a publication figure
+#: exported as TIFF and PDF (checks the matplotlib backends are in the app), results
+#: in window.__toolRuns.
 TOOL_RUNS = """
 window.__toolRuns = {};
 (async () => {
@@ -189,6 +207,13 @@ window.__toolRuns = {};
   });
   await run("mxhetero", () => api("/api/mxhetero/matches", { mxene: "Ti3C2", termination: "O", top: "cof366" }, q));
   await run("openframecat", () => api("/api/openframecat/plan", { structure: s, metals: ["Co"], reactions: ["HER"] }, q));
+  await run("figures", async () => {
+    const data = { excitations: [{ energy_ev: 3.0, f_osc: 0.5 }] };
+    for (const format of ["tiff", "pdf", "svg"]) {
+      const r = await api("/api/figure/render", { kind: "uvvis", data, format }, q);
+      if (!r.content_b64 || r.content_b64.length < 1000) throw new Error(`empty ${format}`);
+    }
+  });
 })();
 'started'
 """
@@ -226,6 +251,17 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
         step("menu", "document.querySelectorAll('#menubar .menu').length")
         step("webgl", "!S.no3d")
         step("tools", "T.list.filter((t) => t.available).length")
+        step("server-window", "showServer(true); const ok = typeof Terminal !== 'undefined' && !!SV; showServer(false); ok")
+        try:  # the Server window's SSH, keychain and WebSocket parts made it into the app
+            import keyring  # noqa: F401
+            import paramiko  # noqa: F401
+            import websockets  # noqa: F401
+            from .remote import Secrets
+
+            result["server_modules"] = {"ok": True, "keychain": Secrets().backend or Secrets().reason}
+        except Exception as exc:
+            result["server_modules"] = {"ok": False, "error": repr(exc)}
+        step("codes", "['siesta', 'jaguar', 'quantumatk'].every((k) => S.info.programs[k]) && typeof renderSchemaForm === 'function'")
         step("tool-runs-start", TOOL_RUNS, wait=30)
         step("tool-runs", "JSON.stringify(window.__toolRuns)")
         steps = {r["step"]: r for r in result["steps"]}
@@ -233,13 +269,16 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
             runs = json.loads(steps["tool-runs"].get("value") or "{}")
         except ValueError:
             runs = {}
-        result["tools_ok"] = steps["tools"].get("value") == 4 and len(runs) == 4 and all(v is True for v in runs.values())
+        result["tools_ok"] = steps["tools"].get("value") == 4 and len(runs) == 5 and all(v is True for v in runs.values())
         result["ok"] = bool(
             steps["info"].get("value")
             and steps["bridge"].get("value")
             and (steps["atoms"].get("value") or 0) > 0
             and (steps["menu"].get("value") or 0) > 0
             and result["tools_ok"]
+            and steps["server-window"].get("value")
+            and result["server_modules"]["ok"]
+            and steps["codes"].get("value") is True
         )
     except Exception as exc:
         result["ok"] = False

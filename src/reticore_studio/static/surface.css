@@ -1,0 +1,6 @@
+/* Surface tab: work function, band alignment, input lines */
+.sf-chart { width: 100%; display: block; margin-top: 6px; border-radius: 4px; border: 1px solid var(--line); }
+table.sf-mats input { width: 100%; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
+table.sf-mats td:last-child { width: 28px; }
+table.sf-mats tbody tr { cursor: default; }
+#tab-surface h4 { font-size: 12px; font-weight: 600; color: var(--text); }

@@ -1,0 +1,33 @@
+/* MD tab (aimd.js) */
+.md-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.md-help { margin: 4px 0 6px; padding-left: 16px; color: var(--muted); }
+.md-help li { margin: 2px 0; }
+.md-help b { color: var(--text); font-weight: 600; }
+.md-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.md-row select, .md-row input { background: #ffffff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.md-row input { width: 62px; }
+.md-start { width: 80px !important; padding: 3px 6px !important; }
+.md-trace-head { display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; }
+.md-avg { color: var(--text); font-variant-numeric: tabular-nums; }
+.md-chart .md-shade { fill: rgba(139, 154, 171, .13); }
+.md-chart .md-band { fill: rgba(51, 184, 165, .12); }
+.md-chart .md-marker { stroke: var(--accent-2); stroke-dasharray: 4 3; stroke-width: 1.3; }
+.md-chart .md-legend { fill: var(--text); font-size: 10px; }
+.md-chart.clickable { cursor: crosshair; }
+.md-table { margin-top: 6px; font-variant-numeric: tabular-nums; }
+.md-table tbody tr { cursor: default; }
+.warn-text { color: var(--accent-2); margin: 4px 0; }
+
+/* the trajectory player covers the 3D view */
+#md-stage { display: none; position: absolute; inset: 0; z-index: 5; background: var(--bg); }
+#md-stage.open { display: block; }
+#md-stage .md-view { position: absolute; inset: 0 0 52px 0; }
+#md-stage .md-stage-title { position: absolute; left: 12px; top: 10px; padding: 4px 10px; background: rgba(255,255,255,.92); border: 1px solid var(--line-dark, #a0a0a0); border-radius: 0; color: var(--text); font-size: 12px; pointer-events: none; }
+#md-stage .md-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); }
+#md-stage .md-slider { flex: 1; accent-color: var(--accent); min-width: 80px; }
+#md-stage .md-time { min-width: 150px; font-variant-numeric: tabular-nums; }
+#md-stage .md-time.pre { color: var(--muted); }
+#md-stage .md-time.pre::after { content: " · before equilibration"; font-size: 11px; }
+#md-stage .md-play { min-width: 78px; }
+#md-stage .md-wrap { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+#tab-md pre.code { max-height: 440px; }

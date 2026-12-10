@@ -1,0 +1,36 @@
+ DBCSR| CPU Multiplication driver                                           XSMM
+ **** **** ******  **  PROGRAM STARTED AT               2026-12-09 09:14:02.188
+ ***** ** ***  *** **   PROGRAM STARTED ON                              node042
+ CP2K| version string:                                          CP2K version 2024.1
+ CP2K| source code revision number:                                  git:b5f2b9b
+ GLOBAL| Run type                                                       GEO_OPT
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    3.1     0.02139845     -2944.1183716201 -2.94E+03
+     2 OT DIIS     0.15E+00    1.9     0.01170142     -2951.3871926533 -7.27E+00
+    49 OT DIIS     0.15E+00    1.9     0.00041219     -2963.0021394482  2.11E-04
+    50 OT DIIS     0.15E+00    1.9     0.00038804     -2963.0017203331  4.19E-04
+
+  Leaving inner SCF loop after reaching    50 steps.
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/   SCF run NOT converged. To continue the calculation regardless,     *
+ *    |                please set the keyword IGNORE_CONVERGENCE_FAILURE.      *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                         qs_scf.F:611    *
+ *******************************************************************************

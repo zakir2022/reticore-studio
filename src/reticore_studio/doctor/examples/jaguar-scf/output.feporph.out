@@ -1,0 +1,20 @@
+  Jaguar version 11.9, release 122
+  Copyright Schrodinger, LLC
+  All Rights Reserved.
+
+  Job feporph started on node17 at Wed Dec  9 09:41:02 2026
+
+ &gen
+ dftname=B3LYP-D3
+ basis=LACVP**
+ molchg=0
+ multip=5
+ &
+
+  SCF iterations:
+   iter      total energy        change       rms dens     max dens
+     1    -2393.188319812        --         .21E-01      .41E+00
+    48    -2394.201730918   -.218E-03     .34E-03      .61E-02
+
+  ERROR: SCF failed to converge in 48 iterations.
+  Job feporph terminated with errors.

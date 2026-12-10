@@ -1,0 +1,1 @@
+Gaussian: SCF convergence failure in link 502

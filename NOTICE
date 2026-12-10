@@ -1,0 +1,35 @@
+Reticore Studio
+Copyright (C) 2026 Zakir Ullah (https://orcid.org/0000-0001-8647-1986)
+https://github.com/zakir2022/reticore-studio
+
+Reticore Studio is written and owned by Zakir Ullah, who is its sole copyright holder.
+
+It is licensed under the GNU Affero General Public License, version 3 or any
+later version (AGPL-3.0-or-later; full text in LICENSE), with the additional
+terms below, or under a separate commercial licence from the author
+(see LICENSING.md).
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU AGPL
+
+These terms are added under section 7(b) and 7(c) of the GNU AGPL version 3
+and apply to every copy and every modified version of Reticore Studio:
+
+1. Attribution must be kept. You must keep intact this NOTICE file, the
+   copyright line "Copyright (C) 2026 Zakir Ullah" and the author attribution
+   in every source file, in the documentation, and in any "About" or similar
+   screen that shows them. A work based on Reticore Studio must state, in its
+   README or documentation and in any About screen, that it is based on
+   Reticore Studio by Zakir Ullah, with a link to https://github.com/zakir2022/reticore-studio.
+
+2. Origin must not be misrepresented. You must not present a modified
+   version, or a work based on Reticore Studio, as your own original work or as
+   the original Reticore Studio. A modified version must carry a different name or
+   be clearly marked as modified, with the date of the changes and who made
+   them, as section 5(a) of the AGPL also requires.
+
+3. Credit in publications. A scientific publication, report or software
+   release that uses Reticore Studio or a work based on it should cite it as given
+   in CITATION.cff (https://doi.org/10.5281/zenodo.24967543).
+
+These terms do not grant any right to use the names "Reticore Studio" or
+"Zakir Ullah" to endorse or promote a modified version.

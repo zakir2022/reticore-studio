@@ -1,0 +1,29 @@
+
+     Program PWSCF v.7.2 starts on  9Dec2026 at 10: 0: 0 
+
+     Current dimensions of program PWSCF are:
+
+     bravais-lattice index     =            0
+     number of atoms/cell      =            3
+     number of atomic types    =            2
+     kinetic-energy cutoff     =      45.0000  Ry
+     charge density cutoff     =     360.0000  Ry
+     scf convergence threshold =       1.0E-08
+     mixing beta               =       0.3000
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+
+     PseudoPot. # 1 for Ti read from file:
+     /home/user/pseudo/ti_pbe_v1.4.uspp.F.UPF
+     MD5 check sum: 
+     Pseudo is Ultrasoft + core correction, Zval = 12.0
+
+     PseudoPot. # 2 for O  read from file:
+     /home/user/pseudo/O.pbe-n-kjpaw_psl.0.1.UPF
+     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
+
+     number of k points=    10  Gaussian smearing, width (Ry)=  0.0100
+
+     BFGS Geometry Optimization
+!    total energy              =    -100.11 Ry
+     JOB DONE.

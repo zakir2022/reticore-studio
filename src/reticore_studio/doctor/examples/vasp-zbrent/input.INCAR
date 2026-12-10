@@ -1,0 +1,10 @@
+SYSTEM = Pt(111) + O
+PREC   = Normal
+ENCUT  = 400
+ISMEAR = 1 ; SIGMA = 0.1
+EDIFF  = 1E-4
+IBRION = 2
+NSW    = 200
+EDIFFG = -0.02
+ISPIN  = 2
+LREAL  = Auto

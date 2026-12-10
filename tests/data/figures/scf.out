@@ -1,0 +1,14 @@
+     Program PWSCF v.7.2 starts on  1Jan2026
+     convergence threshold     =       1.0E-08
+     total energy              =    -100.00 Ry
+     estimated scf accuracy    <       0.10 Ry
+     total energy              =    -100.10 Ry
+     estimated scf accuracy    <       0.001 Ry
+!    total energy              =    -100.11 Ry
+     the Fermi energy is    -1.0000 ev
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00100000    0.00000000    0.00000000
+     atom    2 type  2   force =    -0.00100000    0.00000000    0.00000000
+

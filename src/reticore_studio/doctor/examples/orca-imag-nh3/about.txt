@@ -1,0 +1,1 @@
+ORCA: planar NH3, one imaginary frequency (umbrella mode)

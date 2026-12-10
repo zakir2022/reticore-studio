@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Zakir Ullah <https://github.com/zakir2022/reticore-studio>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licensed under the GNU AGPL with attribution terms (see NOTICE), or under
+# a commercial licence from the author (see LICENSING.md).
 """The double-click app on Windows starts with no console: stdout/stderr are None."""
 
 import subprocess
@@ -111,7 +115,37 @@ def test_watchdog_quiet_when_all_good(monkeypatch):
     assert opened == []
 
 
-def test_bridge_opens_only_project_pages(monkeypatch):
+def test_falls_back_to_browser_when_webview_cannot_start(monkeypatch):
+    """pywebview raises at start() on Linux without Qt or GTK; the browser must open instead."""
+    import sys
+    import types
+
+    from reticore_studio import launcher
+
+    fake = types.ModuleType("webview")
+
+    class WebViewException(Exception):
+        pass
+
+    def start(*a, **k):
+        raise WebViewException("You must have either QT or GTK with Python extensions installed")
+
+    fake.create_window = lambda *a, **k: types.SimpleNamespace()
+    fake.start = start
+    monkeypatch.setitem(sys.modules, "webview", fake)
+    opened, served = [], []
+    monkeypatch.setattr(launcher.webbrowser, "open", lambda url: opened.append(url))
+    monkeypatch.setattr(launcher, "_serve", lambda app, port: served.append(port) or types.SimpleNamespace(should_exit=False))
+
+    def stop(_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(launcher.time, "sleep", stop)
+    launcher.main(["--port", "8799"])
+    assert served == [8799] and opened and opened[0].startswith("http://127.0.0.1:8799/")
+
+
+def test_bridge_opens_only_web_pages(monkeypatch):
     from reticore_studio import launcher
 
     opened = []
@@ -119,11 +153,8 @@ def test_bridge_opens_only_project_pages(monkeypatch):
     bridge = launcher.DesktopBridge()
     assert bridge.open_url("https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md")
     assert not bridge.open_url("file:///etc/passwd")
-    assert not bridge.open_url("https://example.com/")
-    assert bridge.open_url("https://doi.org/10.5281/zenodo.24993805")
-    assert not bridge.open_url("https://doi.org/10.1000/elsewhere")
-    assert opened == ["https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md",
-                      "https://doi.org/10.5281/zenodo.24993805"]
+    assert not bridge.open_url("http://example.com/")  # https pages only (guide, DOIs, manuals)
+    assert opened == ["https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md"]
 
 
 def test_no_display_means_browser(monkeypatch):

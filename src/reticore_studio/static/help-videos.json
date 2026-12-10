@@ -1,0 +1,26 @@
+{
+  "_about": "YouTube tutorial for each Studio section. The '?' button next to a section title opens its link in the browser and stays hidden while the link is empty. A program or tool key (calculation.siesta, tools.framegap) falls back to its section key (calculation, tools) when empty. Only https://www.youtube.com/ and https://youtu.be/ links are used.",
+  "videos": {
+    "structure": "",
+    "sites": "",
+    "calculation": "",
+    "calculation.vasp": "",
+    "calculation.qe": "",
+    "calculation.cp2k": "",
+    "calculation.orca": "",
+    "calculation.gaussian": "",
+    "calculation.gamess": "",
+    "calculation.siesta": "",
+    "calculation.jaguar": "",
+    "calculation.quantumatk": "",
+    "potcar": "",
+    "results": "",
+    "results.fed": "",
+    "tools": "",
+    "tools.framegap": "",
+    "tools.frameflaw": "",
+    "tools.mxhetero": "",
+    "tools.openframecat": "",
+    "isc": ""
+  }
+}

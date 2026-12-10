@@ -1,0 +1,18 @@
+ Entering Gaussian System, Link 0=g16
+ Gaussian, Inc.  All Rights Reserved.
+ E= -76.3000  Delta-E=       -0.100000 Rises=F Damp=F
+ E= -76.4000  Delta-E=       -0.000100 Rises=F Damp=F
+ SCF Done:  E(RB3LYP) =  -76.4000000000     A.U. after   10 cycles
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.012000     0.000450     NO 
+ SCF Done:  E(RB3LYP) =  -76.4089000000     A.U. after    6 cycles
+ Maximum Force            0.000100     0.000450     YES
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+                      1                      2                      3
+                     A1                     A1                     B2
+ Frequencies --   1648.1234              3814.5678              3920.1111
+ Red. masses --      1.0823                 1.0453                 1.0817
+ IR Inten    --     72.3456                 4.1234                44.5678
+ Raman Activ --      5.1234               105.6789                40.1234
+ - Thermochemistry -
+ Normal termination of Gaussian 16

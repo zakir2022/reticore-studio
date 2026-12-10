@@ -1,0 +1,115 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                       Program Version 6.1.0 -  RELEASE  -
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = 08_phosphorescence_T1.inp
+|  1> # formaldehyde: radiative rate k_P T1 -> S0; the rate is the AVERAGE of the three sublevels (IROOT 1, 2, 3)
+|  2> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(PHOSP) RI-SOMF(1X)
+|  3> %pal nprocs 8 end
+|  4> %maxcore 3000
+|  5> %TDDFT
+|  6>   NROOTS  10
+|  7>   DOSOC   TRUE
+|  8>   TDA     FALSE
+|  9>   IROOT   1
+| 10> END
+| 11> %ESD    GSHESSIAN       "S0.hess"
+| 12>         TSHESSIAN       "T1.hess"
+| 13>         DOHT            TRUE
+| 14>         TEMP            298.15
+| 15>         DELE            23672
+| 16> END
+| 17> * XYZFILE 0 1 S0.xyz
+| 18> 
+| 19> $NEW_JOB
+| 20> 
+| 21> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(PHOSP) RI-SOMF(1X)
+| 22> %pal nprocs 8 end
+| 23> %maxcore 3000
+| 24> %TDDFT
+| 25>   NROOTS  10
+| 26>   DOSOC   TRUE
+| 27>   TDA     FALSE
+| 28>   IROOT   2
+| 29> END
+| 30> %ESD    GSHESSIAN       "S0.hess"
+| 31>         TSHESSIAN       "T1.hess"
+| 32>         DOHT            TRUE
+| 33>         TEMP            298.15
+| 34>         DELE            23672
+| 35> END
+| 36> * XYZFILE 0 1 S0.xyz
+| 37> 
+| 38> $NEW_JOB
+| 39> 
+| 40> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(PHOSP) RI-SOMF(1X)
+| 41> %pal nprocs 8 end
+| 42> %maxcore 3000
+| 43> %TDDFT
+| 44>   NROOTS  10
+| 45>   DOSOC   TRUE
+| 46>   TDA     FALSE
+| 47>   IROOT   3
+| 48> END
+| 49> %ESD    GSHESSIAN       "S0.hess"
+| 50>         TSHESSIAN       "T1.hess"
+| 51>         DOHT            TRUE
+| 52>         TEMP            298.15
+| 53>         DELE            23672
+| 54> END
+| 55> * XYZFILE 0 1 S0.xyz
+                         ****END OF INPUT****
+================================================================================
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			23672.24 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated phosphorescence rate constant is	8.910000e+00 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			23672.24 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated phosphorescence rate constant is	5.500000e-01 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			23672.24 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated phosphorescence rate constant is	2.840000e+02 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+                             ****ORCA TERMINATED NORMALLY****

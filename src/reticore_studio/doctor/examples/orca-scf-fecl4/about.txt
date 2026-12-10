@@ -1,0 +1,1 @@
+ORCA: [FeCl4]- sextet, SCF not converged after 125 cycles

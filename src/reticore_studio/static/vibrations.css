@@ -1,0 +1,14 @@
+/* Vibrations tab: normal modes, IR spectrum and phonons */
+#vib-banner { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px; background: rgba(255,255,255,.95); border: 1px solid var(--line-dark, #a0a0a0); border-radius: 0; z-index: 5; white-space: nowrap; }
+#vib-banner span { color: var(--accent-2); font-weight: 600; margin-right: 4px; }
+#vib-banner span.imag { color: var(--danger); }
+#vib-banner .btn.small { padding: 2px 8px; }
+#vib-modes tr.imag td:nth-child(2) { color: var(--danger); font-weight: 600; }
+.ir-bar { display: inline-block; min-width: 70px; padding: 0 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(233,162,59,.25) var(--w), transparent var(--w)); }
+.ir-hit { cursor: pointer; }
+.ir-hit:hover { fill: rgba(255,255,255,.06); }
+.ir-label { font-weight: 700; }
+.chart .ph-label { fill: var(--text); font-size: 11px; }
+.vib-range { display: flex; align-items: center; gap: 8px; }
+.vib-range input { flex: 1; }
+.vib-hr { border: 0; border-top: 1px dashed var(--line); margin: 10px 0; }

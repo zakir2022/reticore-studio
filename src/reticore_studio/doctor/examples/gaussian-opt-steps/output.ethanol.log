@@ -1,0 +1,516 @@
+ Entering Gaussian System, Link 0=g16
+ Input=job.gjf
+ Output=job.log
+ Initial command:
+ /opt/g16/l1.exe "/scratch/Gau-21877.inp" -scrdir="/scratch/"
+ Entering Link 1 = /opt/g16/l1.exe PID=     21878.
+
+ Copyright (c) 1988-2019, Gaussian, Inc.  All Rights Reserved.
+
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.01  3-Jul-2019
+                 9-Dec-2026
+ ******************************************
+ %chk=ethanol.chk
+ %mem=8GB
+ %nprocshared=8
+ ----------------------
+ #p B3LYP/6-31G(d) Opt
+ ----------------------
+ 1/18=20,19=15,38=1/1,3;
+ 2/9=110,12=2,17=6,18=5,40=1/2;
+ --------------------
+ ethanol optimisation
+ --------------------
+ Symbolic Z-matrix:
+ Charge = 0 Multiplicity = 1
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.231000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.303000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.366000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.869000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033138177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   1 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000501     0.000450     NO
+ RMS     Force            0.000198     0.000300     YES
+ Maximum Displacement     0.003471     0.001800     NO
+ RMS     Displacement     0.000972     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.232000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.302000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.365000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.870000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033245177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   2 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000490     0.000450     NO
+ RMS     Force            0.000195     0.000300     YES
+ Maximum Displacement     0.003431     0.001800     NO
+ RMS     Displacement     0.000963     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.233000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.301000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.364000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.871000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033352177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   3 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000479     0.000450     NO
+ RMS     Force            0.000192     0.000300     YES
+ Maximum Displacement     0.003391     0.001800     NO
+ RMS     Displacement     0.000954     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.234000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.300000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.363000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.872000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033459177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   4 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000468     0.000450     NO
+ RMS     Force            0.000189     0.000300     YES
+ Maximum Displacement     0.003351     0.001800     NO
+ RMS     Displacement     0.000945     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.235000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.299000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.362000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.873000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033566177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   5 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000457     0.000450     NO
+ RMS     Force            0.000186     0.000300     YES
+ Maximum Displacement     0.003311     0.001800     NO
+ RMS     Displacement     0.000936     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.236000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.298000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.361000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.874000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033673177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   6 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000446     0.000450     NO
+ RMS     Force            0.000183     0.000300     YES
+ Maximum Displacement     0.003271     0.001800     NO
+ RMS     Displacement     0.000927     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.237000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.297000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.360000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.875000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033780177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   7 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000435     0.000450     NO
+ RMS     Force            0.000180     0.000300     YES
+ Maximum Displacement     0.003231     0.001800     NO
+ RMS     Displacement     0.000918     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.238000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.296000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.359000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.876000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033887177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   8 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000424     0.000450     NO
+ RMS     Force            0.000177     0.000300     YES
+ Maximum Displacement     0.003191     0.001800     NO
+ RMS     Displacement     0.000909     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.239000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.295000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.358000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.877000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033994177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number   9 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000413     0.000450     NO
+ RMS     Force            0.000174     0.000300     YES
+ Maximum Displacement     0.003151     0.001800     NO
+ RMS     Displacement     0.000900     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.240000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.294000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.357000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.878000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033004177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  10 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000402     0.000450     NO
+ RMS     Force            0.000171     0.000300     YES
+ Maximum Displacement     0.003111     0.001800     NO
+ RMS     Displacement     0.000891     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.241000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.293000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.356000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.879000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033111177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  11 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000391     0.000450     NO
+ RMS     Force            0.000168     0.000300     YES
+ Maximum Displacement     0.003071     0.001800     NO
+ RMS     Displacement     0.000882     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.242000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.292000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.355000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.880000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033218177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  12 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000380     0.000450     NO
+ RMS     Force            0.000165     0.000300     YES
+ Maximum Displacement     0.003031     0.001800     NO
+ RMS     Displacement     0.000873     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.243000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.291000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.354000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.881000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033325177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  13 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000369     0.000450     NO
+ RMS     Force            0.000162     0.000300     YES
+ Maximum Displacement     0.002991     0.001800     NO
+ RMS     Displacement     0.000864     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.244000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.290000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.353000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.882000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033432177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  14 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000358     0.000450     NO
+ RMS     Force            0.000159     0.000300     YES
+ Maximum Displacement     0.002951     0.001800     NO
+ RMS     Displacement     0.000855     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.245000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.289000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.352000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.883000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033539177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  15 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000347     0.000450     NO
+ RMS     Force            0.000156     0.000300     YES
+ Maximum Displacement     0.002911     0.001800     NO
+ RMS     Displacement     0.000846     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.246000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.288000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.351000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.884000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033646177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  16 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000336     0.000450     NO
+ RMS     Force            0.000153     0.000300     YES
+ Maximum Displacement     0.002871     0.001800     NO
+ RMS     Displacement     0.000837     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.247000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.287000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.350000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.885000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033753177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  17 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000325     0.000450     NO
+ RMS     Force            0.000150     0.000300     YES
+ Maximum Displacement     0.002831     0.001800     NO
+ RMS     Displacement     0.000828     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.248000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.286000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.349000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.886000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033860177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  18 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000314     0.000450     NO
+ RMS     Force            0.000147     0.000300     YES
+ Maximum Displacement     0.002791     0.001800     NO
+ RMS     Displacement     0.000819     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.272000   -0.249000    0.000000
+      3          8           0        1.137000   -0.122000    0.000000
+      4          1           0       -0.069000    1.285000    0.886000
+      5          1           0       -0.071000    1.304000   -0.886000
+      6          1           0       -2.185000    0.348000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.260000   -0.887000   -0.883000
+      9          1           0        1.906000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033967177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  19 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000303     0.000450     NO
+ RMS     Force            0.000144     0.000300     YES
+ Maximum Displacement     0.002751     0.001800     NO
+ RMS     Displacement     0.000810     0.001200     YES
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.047000    0.664000    0.000000
+      2          6           0       -1.268000   -0.250000    0.000000
+      3          8           0        1.145000   -0.122000    0.000000
+      4          1           0       -0.069000    1.284000    0.886000
+      5          1           0       -0.067000    1.304000   -0.886000
+      6          1           0       -2.177000    0.347000    0.000000
+      7          1           0       -1.258000   -0.868000    0.883000
+      8          1           0       -1.256000   -0.888000   -0.883000
+      9          1           0        1.914000    0.448000    0.000000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -155.033074177     A.U. after    9 cycles
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Berny optimization.
+ Step number  20 out of a maximum of   20
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000292     0.000450     NO
+ RMS     Force            0.000141     0.000300     YES
+ Maximum Displacement     0.002711     0.001800     NO
+ RMS     Displacement     0.000801     0.001200     YES
+ Optimization stopped.
+    -- Number of steps exceeded,  NStep=  20
+    -- Flag reset to prevent archiving.
+                           ----------------------------
+                           ! Non-Optimized Parameters !
+                           ! (Angstroms and Degrees)  !
+ GradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGradGrad
+ Error termination request processed by link 9999.
+ Error termination via Lnk1e in /opt/g16/l9999.exe at Wed Dec  9 10:12:51 2026.
+ Job cpu time:       0 days  1 hours 41 minutes 12.4 seconds.

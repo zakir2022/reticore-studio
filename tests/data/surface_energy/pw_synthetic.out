@@ -1,0 +1,10 @@
+SYNTHETIC TEST OUTPUT for tests/test_surface_energy.py (not from a real run)
+
+     Program PWSCF v.7.3 starts on  9Dec2026 at 12: 0: 0
+
+     calculation = 'scf'
+     convergence has been achieved in   9 iterations
+
+!    total energy              =    -425.12345678 Ry
+
+     JOB DONE.

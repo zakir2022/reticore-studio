@@ -1,0 +1,16 @@
++------------------------------------------------------------------------------+
+| QuantumATK 2023.09                                                           |
++------------------------------------------------------------------------------+
+|                                                                              |
+| Self-consistent loop                                                          |
++------------------------------------------------------------------------------+
+| Iteration    Density change     Energy change                                |
+|        97      1.31E-03          -2.1E-04                                    |
+|        98      1.29E-03           1.9E-04                                    |
+|        99      1.33E-03          -2.0E-04                                    |
+|       100      1.30E-03           2.0E-04                                    |
++------------------------------------------------------------------------------+
+Traceback (most recent call last):
+  File "si.py", line 46, in <module>
+    configuration = OptimizeGeometry(
+NL.ComputerScienceUtilities.Exceptions.ATKError: Exceeded Maximum Number of Self-Consistent Iterations

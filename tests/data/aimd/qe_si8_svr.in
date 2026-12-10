@@ -1,0 +1,56 @@
+! AIMD written by Reticore Studio: dt = 2 fs = 41.3411 Ry a.u. (1 a.u. = 0.048378 fs)
+! nraise = 20: thermostat time 40 fs = nraise * dt
+&CONTROL
+   calculation      = 'md'
+   nstep            = 40
+   tstress          = .true.
+   tprnfor          = .true.
+   dt               = 41.3411
+   outdir           = './out_fix'
+   prefix           = 'aimd'
+/
+&SYSTEM
+   tot_charge       = 0
+   ecutwfc          = 12.0
+   ecutrho          = 96.0
+   nosym            = .true.
+   occupations      = 'smearing'
+   degauss          = 0.005
+   smearing         = 'gaussian'
+   vdw_corr         = 'dft-d3'
+   ntyp             = 1
+   nat              = 8
+   ibrav            = 0
+/
+&ELECTRONS
+   conv_thr         = 1e-08
+   mixing_beta      = 0.4
+/
+&IONS
+   ion_dynamics     = 'verlet'
+   pot_extrapolation = 'second_order'
+   wfc_extrapolation = 'second_order'
+   ion_temperature  = 'svr'
+   tempw            = 2500.0
+   nraise           = 20
+/
+ATOMIC_SPECIES
+Si 28.085 Si.pbe-rrkj.UPF
+
+K_POINTS gamma
+
+CELL_PARAMETERS angstrom
+5.43000000000000 0.00000000000000 0.00000000000000
+0.00000000000000 5.43000000000000 0.00000000000000
+0.00000000000000 0.00000000000000 5.43000000000000
+
+ATOMIC_POSITIONS angstrom
+Si -0.0208378924 -0.0028133414 -0.1068098048  
+Si 1.4395135404 1.2678282207 1.3154126317  
+Si 0.0251440709 2.6527355957 2.6621023891  
+Si 1.3120496193 4.1000727022 4.1871104006  
+Si 2.7170769696 -0.0558962723 2.7419529160  
+Si 4.0426920150 1.3565434752 4.1312500610  
+Si 2.6776064525 2.7154512625 -0.0439053947  
+Si 4.0646782915 4.0853285226 1.3080610476  
+

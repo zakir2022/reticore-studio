@@ -1,0 +1,1 @@
+VASP: Error EDDDAV: Call to ZHEGV failed during a relaxation

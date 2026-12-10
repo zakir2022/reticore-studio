@@ -5,16 +5,29 @@ build-backend = "hatchling.build"
 [project]
 name = "reticore-studio"
 dynamic = ["version"]
-description = "Point-and-click workbench for the reticore tool suite: build and view structures, find metal sites, write calculation inputs, read results, and run FrameGap, FrameFlaw, MXHetero and OpenFrameCat."
+description = "Desktop program for the reticore tools: build and view structures, find metal sites, write calculation inputs (VASP, QE, CP2K, ORCA, Gaussian, GAMESS, Siesta, Jaguar, QuantumATK), read results, and run FrameGap, FrameFlaw, MXHetero and OpenFrameCat."
 readme = "README.md"
-license = "MIT"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Zakir Ullah" }]
 requires-python = ">=3.11"
 dependencies = [
   "reticore>=0.4.0",
+  # the Build tab reads building blocks and polymer repeat units from SMILES
+  "rdkit>=2024.3",
   "fastapi>=0.110",
   "uvicorn>=0.29",
   "python-multipart>=0.0.9",
+  # the Server window (SSH, SFTP, terminals; passwords in the system keychain)
+  # and the Databases tab (Materials Project key in the keychain)
+  "paramiko>=3.4",
+  "keyring>=24",
+  "websockets>=12",
+  # publication figures (Results tab): SVG, PDF, PNG and TIFF export
+  "matplotlib>=3.8",
+  "pillow>=10",
+  # the Vibrations tab: phonon band structures and DOS
+  "phonopy>=2.20",
   # the Tools tab: each is also installable and citable on its own
   "framegap>=0.1.0",
   "frameflaw>=0.1.0",

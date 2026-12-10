@@ -1,0 +1,11 @@
+          ******************************************************
+          *         GAMESS VERSION = 30 JUN 2023 (R2)          *
+          *             FROM IOWA STATE UNIVERSITY             *
+          ******************************************************
+ EXECUTION OF GAMESS BEGUN 10:00:00  9-DEC-2026
+
+ ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=UHF RUNTYP=OPTIMIZE DFTTYP=PBE0 ICHARG=0 MULT=3 $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $DFT DC=.TRUE. IDCVER=3 $END
+ INPUT CARD> $PCM SOLVNT=THF $END

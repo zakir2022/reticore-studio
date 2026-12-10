@@ -2,27 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script defer src="/static/surface_energy.js"></script><!-- Surface energy tab; deferred, runs after studio.js -->
 <title>Reticore Studio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/qtaim.css">
 <link rel="stylesheet" href="/static/studio.css">
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/surface.css">
+<link rel="stylesheet" href="/static/vibrations.css">
+<link rel="stylesheet" href="/static/theme.css">
+<link rel="stylesheet" href="/static/structures.css">
 <script src="/static/vendor/3Dmol-min.js"></script>
+<script src="/static/theme.js"></script>
+<!-- Feature tabs: deferred, so they run after studio.js and tools.js at the end of the body -->
+<script defer src="/static/orbitals.js"></script>
+<script defer src="/static/ts.js"></script>
+<script defer src="/static/conditions.js"></script>
+<script defer src="/static/doctor.js"></script>
+<script defer src="/static/qtaim.js"></script>
+<script defer src="/static/structures.js"></script>
 </head>
 <body>
 <div id="app">
   <div id="titlebar">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <g fill="none" stroke="#33b8a5" stroke-width="1.6">
-          <path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2z"/>
-          <path d="M12 2.5v6.2M20.2 16.8l-5.4-3.1M3.8 16.8l5.4-3.1" opacity=".7"/>
-        </g>
-        <circle cx="12" cy="12" r="3" fill="#e9a23b"/>
-      </svg>
-      Reticore Studio
-    </div>
     <nav id="menubar"></nav>
     <div id="doc-name"></div>
+    <div id="modes">
+      <button data-mode="bench" class="active" title="Structures, calculations and results">Workbench</button>
+      <button data-mode="server" title="Files, terminal and jobs on your cluster">Server <span id="srv-dot"></span></button>
+    </div>
   </div>
 
   <div id="toolbar"></div>
@@ -31,17 +40,9 @@
     <div id="viewer-wrap">
       <div id="viewer"></div>
       <div id="empty">
-        <div class="card">
-          <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><g fill="none" stroke="#33b8a5" stroke-width="1.2"><path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2z"/></g><circle cx="12" cy="12" r="3" fill="#e9a23b"/></svg>
-          <h2>Start with a structure</h2>
-          <p>Open a CIF, XYZ, POSCAR or Gaussian file, try a bundled example, or build a molecule atom by atom.</p>
-          <div class="row">
-            <button class="btn primary" data-act="open">Open file…</button>
-            <button class="btn" data-act="example:porphine">Porphine example</button>
-            <button class="btn" data-act="example:bipyridine">Bipyridine example</button>
-            <button class="btn" data-act="new-atom">Build from scratch</button>
-          </div>
-        </div>
+        <p>No structure loaded.<br>
+          <a data-act="open">Open a file</a> (Ctrl+O), load the <a data-act="example:porphine">porphine</a>
+          or <a data-act="example:bipyridine">bipyridine</a> example, or <a data-act="new-atom">start a new molecule</a>.</p>
       </div>
       <div id="measure-box"></div>
       <div id="hint"></div>
@@ -53,13 +54,15 @@
         <button data-tab="sites">Sites</button>
         <button data-tab="calc">Calculation</button>
         <button data-tab="results">Results</button>
+        <button data-tab="excited" title="ISC and RISC rates: Gaussian, then ORCA">Excited</button>
+        <button data-tab="vib">Vibrations</button>
         <button data-tab="tools">Tools</button>
       </div>
 
       <!-- Structure -->
       <section class="tab active" id="tab-structure">
         <div class="section">
-          <h3>Overview <span id="valid-badge"></span></h3>
+          <h3 data-help="structure">Overview <span id="valid-badge"></span></h3>
           <div class="kv" id="overview"><div>Structure</div><div class="muted">nothing loaded</div></div>
           <div id="validation" class="small" style="margin-top:6px"></div>
         </div>
@@ -78,11 +81,13 @@
           <div class="scroll"><table class="list" id="atom-table"><thead><tr><th>#</th><th>El</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody></tbody></table></div>
         </div>
       </section>
+      <!-- Build tab: deferred, adds its own dialogs after the page is parsed -->
+      <script defer src="/static/builder.js"></script>
 
       <!-- Sites -->
       <section class="tab" id="tab-sites">
         <div class="section">
-          <h3>Find metal anchoring sites</h3>
+          <h3 data-help="sites">Find metal anchoring sites</h3>
           <div class="small muted">Looks for macrocycle pockets (N4), chelating pairs (N2) and open metal sites, then merges symmetry-equivalent ones.</div>
           <div class="field"><label>Pockets (N4)</label><input type="checkbox" id="k-macro" checked></div>
           <div class="field"><label>Chelates (N2)</label><input type="checkbox" id="k-chel" checked></div>
@@ -106,21 +111,28 @@
           <div class="btn-row"><button class="btn primary" data-act="adsorbate">Add to metal</button></div>
         </div>
       </section>
+      <!-- Conformers tab: its button and panel are added by conformers.js (deferred) -->
+      <link rel="stylesheet" href="/static/conformers.css"><script defer src="/static/conformers.js"></script>
 
       <!-- Calculation -->
       <section class="tab" id="tab-calc">
         <div class="section">
-          <h3>Program</h3>
+          <h3 data-help="calculation">Program</h3>
           <div class="prog-grid" id="prog-grid"></div>
         </div>
         <div class="section">
-          <h3>Settings</h3>
+          <h3 id="calc-settings-h" data-help="calculation">Settings</h3>
           <div id="calc-form"></div>
           <div class="btn-row">
             <button class="btn" data-act="preview-inputs">Preview input files</button>
             <button class="btn primary" data-act="save-inputs">Save job folder…</button>
           </div>
           <div id="calc-notes" class="small" style="margin-top:8px"></div>
+        </div>
+        <div class="section" id="cluster-sec">
+          <h3>Cluster job script</h3>
+          <div id="cluster-form"></div>
+          <div id="cluster-notes" class="small" style="margin-top:8px"></div>
         </div>
         <div class="section" id="preview-sec" style="display:none">
           <h3>Input files</h3>
@@ -132,13 +144,19 @@
       <!-- Results -->
       <section class="tab" id="tab-results">
         <div class="section">
-          <h3>Read a finished calculation</h3>
-          <div class="small muted">ORCA, Gaussian or GAMESS output, VASP OUTCAR, Quantum ESPRESSO or CP2K output.</div>
-          <div class="btn-row"><button class="btn primary" data-act="open-result">Open output file…</button></div>
+          <h3 data-help="results">Read a finished calculation</h3>
+          <div class="small muted">ORCA, Gaussian, GAMESS or Jaguar output, VASP OUTCAR, Quantum ESPRESSO or CP2K output, Siesta output, .bands and .DOS files, and the QuantumATK summary (.json) or log. Pick several files at once to compare them.</div>
+          <div class="btn-row"><button class="btn primary" data-act="open-result">Open output files…</button></div>
         </div>
         <div id="result-view"></div>
+        <div class="section" id="fig-sec">
+          <h3>Publication figure</h3>
+          <div class="small muted">DOS and PDOS, band structures, IR and Raman, UV-Vis, convergence, free-energy and volcano plots at journal sizes with colour-blind-safe colours. Export SVG, PDF, 600 dpi PNG or TIFF. Open vasprun.xml, DOSCAR + POSCAR, EIGENVAL + KPOINTS, QE dos/pdos/bands files, ORCA or Gaussian outputs, OUTCAR, or a CSV table of points.</div>
+          <div class="btn-row"><button class="btn primary" data-act="fig-open">Open files for a figure…</button></div>
+          <div id="fig-body"></div>
+        </div>
         <div class="section">
-          <h3>Free-energy diagram</h3>
+          <h3 data-help="results.fed">Free-energy diagram</h3>
           <div class="field"><label>Reaction</label><select id="fed-path"></select></div>
           <div class="small muted" id="fed-desc"></div>
           <div id="fed-energies"></div>
@@ -150,6 +168,12 @@
           <div id="fed-out"></div>
         </div>
       </section>
+      <!-- Excited states: ISC/RISC workflow, Gaussian then ORCA (photophys.js) -->
+      <section class="tab" id="tab-excited"><p class="muted small">Loading…</p></section>
+      <!-- Vibrations: normal modes, IR and phonons -->
+      <section class="tab" id="tab-vib">
+        <div id="vib-panel"></div>
+      </section>
       <!-- Tools: FrameGap, FrameFlaw, MXHetero, OpenFrameCat -->
       <section class="tab" id="tab-tools">
         <div id="tool-chips"></div>
@@ -158,19 +182,58 @@
     </aside>
   </div>
 
+  <!-- Server: SSH files, terminal and jobs (server.js) -->
+  <div id="server-view">
+    <aside id="srv-side">
+      <div class="srv-side-head">Servers <button class="btn small" id="srv-new" title="Add a server">+ New</button></div>
+      <div id="srv-list"></div>
+      <div class="srv-side-foot">
+        <button class="btn small" id="srv-import">Import from ~/.ssh/config</button>
+        <button class="btn small" id="srv-hosts">Known hosts</button>
+      </div>
+      <div id="srv-keychain" class="small muted"></div>
+    </aside>
+    <section id="srv-main">
+      <div id="srv-head">
+        <div id="srv-title" class="muted">Not connected</div>
+        <div id="srv-tabs">
+          <button data-stab="files" class="active">Files</button>
+          <button data-stab="terminal">Terminal</button>
+          <button data-stab="jobs">Jobs</button>
+        </div>
+      </div>
+      <div class="stab active" id="stab-files"></div>
+      <div class="stab" id="stab-terminal"></div>
+      <div class="stab" id="stab-jobs"></div>
+    </section>
+  </div>
+
   <footer id="status">
-    <span id="st-formula">No structure</span>
-    <span id="st-sel"></span>
-    <span id="st-mode"></span>
+    <span id="st-msg">Ready</span>
     <span id="busy">Working…</span>
+    <span id="st-sel"></span>
+    <span id="st-formula">No structure</span>
+    <span id="st-mode"></span>
   </footer>
 </div>
 
 <div id="modal-back"><div class="modal" id="modal"></div></div>
 <div id="toasts"></div>
+<script src="/static/methods.js" defer></script>
+<link rel="stylesheet" href="/static/aimd.css">
+<script defer src="/static/aimd.js"></script>
 <input type="file" id="file-in" hidden accept=".cif,.xyz,.extxyz,.vasp,.poscar,.pdb,.gjf,.com,.pwi,.in,.mol,.sdf,POSCAR,CONTCAR">
-<input type="file" id="result-in" hidden>
+<input type="file" id="result-in" hidden multiple>
+<script src="/static/notebook.js"></script>
 <script src="/static/studio.js"></script>
 <script src="/static/tools.js"></script>
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/xterm-addon-fit.js"></script>
+<script src="/static/server.js"></script>
+<script src="/static/codes.js"></script>
+<script src="/static/figures.js"></script>
+<script src="/static/photophys.js"></script>
+<script src="/static/surface.js"></script>
+<script src="/static/vibrations.js"></script>
 </body>
 </html>

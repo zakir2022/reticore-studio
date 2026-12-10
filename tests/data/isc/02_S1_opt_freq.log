@@ -1,0 +1,45 @@
+ Entering Gaussian System, Link 0=g16
+ Input=02.gjf
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.01  3-Jul-2019
+                 9-Dec-2026
+ ******************************************
+ %nprocshared=8
+ %mem=16GB
+ ----------------------------------------------------------------------
+ #p B3LYP/def2SVP EmpiricalDispersion=GD3BJ TD(NStates=10,Root=1) Opt Freq Geom=Check Gu
+ ess=Read
+ ----------------------------------------------------------------------
+ Symbolic Z-matrix:
+ Charge =  0 Multiplicity = 1
+ SCF Done:  E(RB3LYP) =  -114.416611382     A.U. after   11 cycles
+ Excitation energies and oscillator strengths:
+
+ Excited State   1:      Singlet-A"     3.7307 eV  332.34 nm  f=0.0009  <S**2>=0.000
+       8 ->  9         0.70432
+ This state for optimization and/or second-order correction.
+ Total Energy, E(TD-HF/TD-DFT) =  -114.279511382
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000004     0.000450     YES
+ RMS     Force            0.000002     0.000300     YES
+    -- Stationary point found.
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                     1                     2                     3
+                     A                     A                     A
+ Frequencies --               654.0003               892.0330              1270.2372
+ Red. masses --                 1.2000                 1.2000                 1.2000
+                     4                     5                     6
+                     A                     A                     A
+ Frequencies --              1405.9390              2973.1495              3076.1522
+ Red. masses --                 1.2000                 1.2000                 1.2000
+
+ -------------------
+ - Thermochemistry -
+ -------------------
+ Temperature   298.150 Kelvin.  Pressure   1.00000 Atm.
+ Zero-point correction=                           0.023400 (Hartree/Particle)
+ Sum of electronic and zero-point Energies=           -114.256111
+ Normal termination of Gaussian 16 at Wed Dec  9 06:30:00 2026.

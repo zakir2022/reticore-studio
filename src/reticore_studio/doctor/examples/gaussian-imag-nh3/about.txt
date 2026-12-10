@@ -1,0 +1,1 @@
+Gaussian: planar NH3 frequency job with one imaginary frequency

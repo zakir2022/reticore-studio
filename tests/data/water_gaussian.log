@@ -1,0 +1,32 @@
+ Entering Gaussian System, Link 0=g16
+ Copyright (c) 1988-2019, Gaussian, Inc.  All Rights Reserved.
+ #p b3lyp/6-31g(d) freq
+
+                         Standard orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          8           0        0.000000    0.000000    0.119262
+      2          1           0        0.000000    0.763239   -0.477047
+      3          1           0        0.000000   -0.763239   -0.477047
+ ---------------------------------------------------------------------
+
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                      1                      2                      3
+                     A1                     A1                     B2
+ Frequencies --   1713.0937              3727.2843              3849.0542
+ Red. masses --      1.0829                 1.0452                 1.0818
+ Frc consts  --      1.8724                 8.5552                 9.4428
+ IR Inten    --     75.4193                 2.3624                18.6741
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   8     0.00   0.00   0.07     0.00   0.00   0.05     0.00   0.07   0.00
+     2   1     0.00   0.43  -0.56     0.00   0.58   0.40     0.00  -0.56   0.43
+     3   1     0.00  -0.43  -0.56     0.00  -0.58   0.40     0.00  -0.56  -0.43
+
+ -------------------
+ - Thermochemistry -
+ -------------------

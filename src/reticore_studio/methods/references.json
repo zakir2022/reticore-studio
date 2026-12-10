@@ -1,0 +1,1245 @@
+{
+ "_about": "Reference library for the Methods paragraph writer. Every DOI was checked against its Crossref record (Reticore Studio against DataCite) on 2026-12-09; titles, authors, journal, volume, issue, pages and year come from those records. Run scripts/check_references.py to check them again. Gaussian has no DOI.",
+ "references": {
+  "adamo1999pbe0": {
+   "type": "article",
+   "doi": "10.1063/1.478522",
+   "title": "Toward reliable density functional methods without adjustable parameters: The PBE0 model",
+   "authors": [
+    "Adamo, Carlo",
+    "Barone, Vincenzo"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "110",
+   "issue": "13",
+   "pages": "6158-6170",
+   "year": 1999
+  },
+  "andrae1990ecp": {
+   "type": "article",
+   "doi": "10.1007/BF01114537",
+   "title": "Energy-adjusted ab initio pseudopotentials for the second and third row transition elements",
+   "authors": [
+    "Andrae, D.",
+    "Häußermann, U.",
+    "Dolg, M.",
+    "Stoll, H.",
+    "Preuß, H."
+   ],
+   "et_al": false,
+   "journal": "Theoretica Chimica Acta",
+   "volume": "77",
+   "issue": "2",
+   "pages": "123-141",
+   "year": 1990
+  },
+  "barca2020gamess": {
+   "type": "article",
+   "doi": "10.1063/5.0005188",
+   "title": "Recent developments in the general atomic and molecular electronic structure system",
+   "authors": [
+    "Barca, Giuseppe M. J.",
+    "Bertoni, Colleen",
+    "Carrington, Laura",
+    "Datta, Dipayan",
+    "De Silva, Nuwan",
+    "Deustua, J. Emiliano",
+    "Fedorov, Dmitri G.",
+    "Gour, Jeffrey R.",
+    "Gunina, Anastasia O.",
+    "Guidez, Emilie"
+   ],
+   "et_al": true,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "152",
+   "issue": "15",
+   "pages": "154102",
+   "year": 2020
+  },
+  "barone1998cpcm": {
+   "type": "article",
+   "doi": "10.1021/jp9716997",
+   "title": "Quantum Calculation of Molecular Energies and Energy Gradients in Solution by a Conductor Solvent Model",
+   "authors": [
+    "Barone, Vincenzo",
+    "Cossi, Maurizio"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Physical Chemistry A",
+   "volume": "102",
+   "issue": "11",
+   "pages": "1995-2001",
+   "year": 1998
+  },
+  "bauernschmitt1996tddft": {
+   "type": "article",
+   "doi": "10.1016/0009-2614(96)00440-X",
+   "title": "Treatment of electronic excitations within the adiabatic approximation of time dependent density functional theory",
+   "authors": [
+    "Bauernschmitt, Rüdiger",
+    "Ahlrichs, Reinhart"
+   ],
+   "et_al": false,
+   "journal": "Chemical Physics Letters",
+   "volume": "256",
+   "issue": "4-5",
+   "pages": "454-464",
+   "year": 1996
+  },
+  "becke1988b88": {
+   "type": "article",
+   "doi": "10.1103/PhysRevA.38.3098",
+   "title": "Density-functional exchange-energy approximation with correct asymptotic behavior",
+   "authors": [
+    "Becke, A. D."
+   ],
+   "et_al": false,
+   "journal": "Physical Review A",
+   "volume": "38",
+   "issue": "6",
+   "pages": "3098-3100",
+   "year": 1988
+  },
+  "becke1993b3": {
+   "type": "article",
+   "doi": "10.1063/1.464913",
+   "title": "Density-functional thermochemistry. III. The role of exact exchange",
+   "authors": [
+    "Becke, Axel D."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "98",
+   "issue": "7",
+   "pages": "5648-5652",
+   "year": 1993
+  },
+  "blochl1994paw": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.50.17953",
+   "title": "Projector augmented-wave method",
+   "authors": [
+    "Blöchl, P. E."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "50",
+   "issue": "24",
+   "pages": "17953-17979",
+   "year": 1994
+  },
+  "blochl1994tetra": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.49.16223",
+   "title": "Improved tetrahedron method for Brillouin-zone integrations",
+   "authors": [
+    "Blöchl, Peter E.",
+    "Jepsen, O.",
+    "Andersen, O. K."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "49",
+   "issue": "23",
+   "pages": "16223-16233",
+   "year": 1994
+  },
+  "caldeweyher2019d4": {
+   "type": "article",
+   "doi": "10.1063/1.5090222",
+   "title": "A generally applicable atomic-charge dependent London dispersion correction",
+   "authors": [
+    "Caldeweyher, Eike",
+    "Ehlert, Sebastian",
+    "Hansen, Andreas",
+    "Neugebauer, Hagen",
+    "Spicher, Sebastian",
+    "Bannwarth, Christoph",
+    "Grimme, Stefan"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "150",
+   "issue": "15",
+   "pages": "154122",
+   "year": 2019
+  },
+  "chai2008wb97xd": {
+   "type": "article",
+   "doi": "10.1039/b810189b",
+   "title": "Long-range corrected hybrid density functionals with damped atom–atom dispersion corrections",
+   "authors": [
+    "Chai, Jeng-Da",
+    "Head-Gordon, Martin"
+   ],
+   "et_al": false,
+   "journal": "Physical Chemistry Chemical Physics",
+   "volume": "10",
+   "issue": "44",
+   "pages": "6615-6620",
+   "year": 2008
+  },
+  "clark1983diffuse": {
+   "type": "article",
+   "doi": "10.1002/jcc.540040303",
+   "title": "Efficient diffuse function-augmented basis sets for anion calculations. III. The 3-21+G basis set for first-row elements, Li–F",
+   "authors": [
+    "Clark, Timothy",
+    "Chandrasekhar, Jayaraman",
+    "Spitznagel, Günther W.",
+    "Schleyer, Paul Von Ragué"
+   ],
+   "et_al": false,
+   "journal": "Journal of Computational Chemistry",
+   "volume": "4",
+   "issue": "3",
+   "pages": "294-301",
+   "year": 1983
+  },
+  "dalcorso2014pslibrary": {
+   "type": "article",
+   "doi": "10.1016/j.commatsci.2014.07.043",
+   "title": "Pseudopotentials periodic table: From H to Pu",
+   "authors": [
+    "Dal Corso, Andrea"
+   ],
+   "et_al": false,
+   "journal": "Computational Materials Science",
+   "volume": "95",
+   "issue": "",
+   "pages": "337-350",
+   "year": 2014
+  },
+  "dudarev1998ldau": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.57.1505",
+   "title": "Electron-energy-loss spectra and the structural stability of nickel oxide: An LSDA+U study",
+   "authors": [
+    "Dudarev, S. L.",
+    "Botton, G. A.",
+    "Savrasov, S. Y.",
+    "Humphreys, C. J.",
+    "Sutton, A. P."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "57",
+   "issue": "3",
+   "pages": "1505-1509",
+   "year": 1998
+  },
+  "dunning1989ccpvxz": {
+   "type": "article",
+   "doi": "10.1063/1.456153",
+   "title": "Gaussian basis sets for use in correlated molecular calculations. I. The atoms boron through neon and hydrogen",
+   "authors": [
+    "Dunning Jr., Thom H."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "90",
+   "issue": "2",
+   "pages": "1007-1023",
+   "year": 1989
+  },
+  "frisch2009g09": {
+   "type": "software",
+   "title": "Gaussian 09",
+   "authors": [
+    "Frisch, M. J."
+   ],
+   "et_al": true,
+   "publisher": "Gaussian, Inc.",
+   "address": "Wallingford, CT",
+   "year": 2009,
+   "doi": "",
+   "note": "Use the revision you ran and the full author list from the Gaussian citation page"
+  },
+  "frisch2016g16": {
+   "type": "software",
+   "title": "Gaussian 16",
+   "authors": [
+    "Frisch, M. J."
+   ],
+   "et_al": true,
+   "publisher": "Gaussian, Inc.",
+   "address": "Wallingford, CT",
+   "year": 2016,
+   "doi": "",
+   "note": "Use the revision you ran and the full author list from the Gaussian citation page"
+  },
+  "furness2020r2scan": {
+   "type": "article",
+   "doi": "10.1021/acs.jpclett.0c02405",
+   "title": "Accurate and Numerically Efficient r2SCAN Meta-Generalized Gradient Approximation",
+   "authors": [
+    "Furness, James W.",
+    "Kaplan, Aaron D.",
+    "Ning, Jinliang",
+    "Perdew, John P.",
+    "Sun, Jianwei"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Physical Chemistry Letters",
+   "volume": "11",
+   "issue": "19",
+   "pages": "8208-8215",
+   "year": 2020
+  },
+  "garrity2014gbrv": {
+   "type": "article",
+   "doi": "10.1016/j.commatsci.2013.08.053",
+   "title": "Pseudopotentials for high-throughput DFT calculations",
+   "authors": [
+    "Garrity, Kevin F.",
+    "Bennett, Joseph W.",
+    "Rabe, Karin M.",
+    "Vanderbilt, David"
+   ],
+   "et_al": false,
+   "journal": "Computational Materials Science",
+   "volume": "81",
+   "issue": "",
+   "pages": "446-452",
+   "year": 2014
+  },
+  "giannozzi2009qe": {
+   "type": "article",
+   "doi": "10.1088/0953-8984/21/39/395502",
+   "title": "QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials",
+   "authors": [
+    "Giannozzi, Paolo",
+    "Baroni, Stefano",
+    "Bonini, Nicola",
+    "Calandra, Matteo",
+    "Car, Roberto",
+    "Cavazzoni, Carlo",
+    "Ceresoli, Davide",
+    "Chiarotti, Guido L",
+    "Cococcioni, Matteo",
+    "Dabo, Ismaila"
+   ],
+   "et_al": true,
+   "journal": "Journal of Physics: Condensed Matter",
+   "volume": "21",
+   "issue": "39",
+   "pages": "395502",
+   "year": 2009
+  },
+  "giannozzi2017qe": {
+   "type": "article",
+   "doi": "10.1088/1361-648X/aa8f79",
+   "title": "Advanced capabilities for materials modelling with Quantum ESPRESSO",
+   "authors": [
+    "Giannozzi, P",
+    "Andreussi, O",
+    "Brumme, T",
+    "Bunau, O",
+    "Buongiorno Nardelli, M",
+    "Calandra, M",
+    "Car, R",
+    "Cavazzoni, C",
+    "Ceresoli, D",
+    "Cococcioni, M"
+   ],
+   "et_al": true,
+   "journal": "Journal of Physics: Condensed Matter",
+   "volume": "29",
+   "issue": "46",
+   "pages": "465901",
+   "year": 2017
+  },
+  "goedecker1996gth": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.54.1703",
+   "title": "Separable dual-space Gaussian pseudopotentials",
+   "authors": [
+    "Goedecker, S.",
+    "Teter, M.",
+    "Hutter, J."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "54",
+   "issue": "3",
+   "pages": "1703-1710",
+   "year": 1996
+  },
+  "grimme2006d2": {
+   "type": "article",
+   "doi": "10.1002/jcc.20495",
+   "title": "Semiempirical GGA-type density functional constructed with a long-range dispersion correction",
+   "authors": [
+    "Grimme, Stefan"
+   ],
+   "et_al": false,
+   "journal": "Journal of Computational Chemistry",
+   "volume": "27",
+   "issue": "15",
+   "pages": "1787-1799",
+   "year": 2006
+  },
+  "grimme2010d3": {
+   "type": "article",
+   "doi": "10.1063/1.3382344",
+   "title": "A consistent and accurate ab initio parametrization of density functional dispersion correction (DFT-D) for the 94 elements H-Pu",
+   "authors": [
+    "Grimme, Stefan",
+    "Antony, Jens",
+    "Ehrlich, Stephan",
+    "Krieg, Helge"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "132",
+   "issue": "15",
+   "pages": "154104",
+   "year": 2010
+  },
+  "grimme2011d3bj": {
+   "type": "article",
+   "doi": "10.1002/jcc.21759",
+   "title": "Effect of the damping function in dispersion corrected density functional theory",
+   "authors": [
+    "Grimme, Stefan",
+    "Ehrlich, Stephan",
+    "Goerigk, Lars"
+   ],
+   "et_al": false,
+   "journal": "Journal of Computational Chemistry",
+   "volume": "32",
+   "issue": "7",
+   "pages": "1456-1465",
+   "year": 2011
+  },
+  "grimme2021r2scan3c": {
+   "type": "article",
+   "doi": "10.1063/5.0040021",
+   "title": "r2SCAN-3c: A “Swiss army knife” composite electronic-structure method",
+   "authors": [
+    "Grimme, Stefan",
+    "Hansen, Andreas",
+    "Ehlert, Sebastian",
+    "Mewes, Jan-Michael"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "154",
+   "issue": "6",
+   "pages": "064103",
+   "year": 2021
+  },
+  "hamann2013oncv": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.88.085117",
+   "title": "Optimized norm-conserving Vanderbilt pseudopotentials",
+   "authors": [
+    "Hamann, D. R."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "88",
+   "issue": "8",
+   "pages": "085117",
+   "year": 2013
+  },
+  "hammer1999rpbe": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.59.7413",
+   "title": "Improved adsorption energetics within density-functional theory using revised Perdew-Burke-Ernzerhof functionals",
+   "authors": [
+    "Hammer, B.",
+    "Hansen, L. B.",
+    "Nørskov, J. K."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "59",
+   "issue": "11",
+   "pages": "7413-7421",
+   "year": 1999
+  },
+  "hariharan1973pople": {
+   "type": "article",
+   "doi": "10.1007/BF00533485",
+   "title": "The influence of polarization functions on molecular orbital hydrogenation energies",
+   "authors": [
+    "Hariharan, P. C.",
+    "Pople, J. A."
+   ],
+   "et_al": false,
+   "journal": "Theoretica Chimica Acta",
+   "volume": "28",
+   "issue": "3",
+   "pages": "213-222",
+   "year": 1973
+  },
+  "hartwigsen1998gth": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.58.3641",
+   "title": "Relativistic separable dual-space Gaussian pseudopotentials from H to Rn",
+   "authors": [
+    "Hartwigsen, C.",
+    "Goedecker, S.",
+    "Hutter, J."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "58",
+   "issue": "7",
+   "pages": "3641-3662",
+   "year": 1998
+  },
+  "hehre1972pople": {
+   "type": "article",
+   "doi": "10.1063/1.1677527",
+   "title": "Self-Consistent Molecular Orbital Methods. XII. Further Extensions of Gaussian-Type Basis Sets for Use in Molecular Orbital Studies of Organic Molecules",
+   "authors": [
+    "Hehre, W. J.",
+    "Ditchfield, R.",
+    "Pople, J. A."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "56",
+   "issue": "5",
+   "pages": "2257-2261",
+   "year": 1972
+  },
+  "heyd2003hse": {
+   "type": "article",
+   "doi": "10.1063/1.1564060",
+   "title": "Hybrid functionals based on a screened Coulomb potential",
+   "authors": [
+    "Heyd, Jochen",
+    "Scuseria, Gustavo E.",
+    "Ernzerhof, Matthias"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "118",
+   "issue": "18",
+   "pages": "8207-8215",
+   "year": 2003
+  },
+  "heyd2006hseerratum": {
+   "type": "article",
+   "doi": "10.1063/1.2204597",
+   "title": "Erratum: “Hybrid functionals based on a screened Coulomb potential” [J. Chem. Phys. 118, 8207 (2003)]",
+   "authors": [
+    "Heyd, Jochen",
+    "Scuseria, Gustavo E.",
+    "Ernzerhof, Matthias"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "124",
+   "issue": "21",
+   "pages": "219906",
+   "year": 2006
+  },
+  "hirata1999tda": {
+   "type": "article",
+   "doi": "10.1016/S0009-2614(99)01149-5",
+   "title": "Time-dependent density functional theory within the Tamm–Dancoff approximation",
+   "authors": [
+    "Hirata, So",
+    "Head-Gordon, Martin"
+   ],
+   "et_al": false,
+   "journal": "Chemical Physics Letters",
+   "volume": "314",
+   "issue": "3-4",
+   "pages": "291-299",
+   "year": 1999
+  },
+  "kendall1992aug": {
+   "type": "article",
+   "doi": "10.1063/1.462569",
+   "title": "Electron affinities of the first-row atoms revisited. Systematic basis sets and wave functions",
+   "authors": [
+    "Kendall, Rick A.",
+    "Dunning Jr., Thom H.",
+    "Harrison, Robert J."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "96",
+   "issue": "9",
+   "pages": "6796-6806",
+   "year": 1992
+  },
+  "krack2005gth": {
+   "type": "article",
+   "doi": "10.1007/s00214-005-0655-y",
+   "title": "Pseudopotentials for H to Kr optimized for gradient-corrected exchange-correlation functionals",
+   "authors": [
+    "Krack, M."
+   ],
+   "et_al": false,
+   "journal": "Theoretical Chemistry Accounts",
+   "volume": "114",
+   "issue": "1-3",
+   "pages": "145-152",
+   "year": 2005
+  },
+  "kresse1996cms": {
+   "type": "article",
+   "doi": "10.1016/0927-0256(96)00008-0",
+   "title": "Efficiency of ab-initio total energy calculations for metals and semiconductors using a plane-wave basis set",
+   "authors": [
+    "Kresse, G.",
+    "Furthmüller, J."
+   ],
+   "et_al": false,
+   "journal": "Computational Materials Science",
+   "volume": "6",
+   "issue": "1",
+   "pages": "15-50",
+   "year": 1996
+  },
+  "kresse1996prb": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.54.11169",
+   "title": "Efficient iterative schemes for ab initio total-energy calculations using a plane-wave basis set",
+   "authors": [
+    "Kresse, G.",
+    "Furthmüller, J."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "54",
+   "issue": "16",
+   "pages": "11169-11186",
+   "year": 1996
+  },
+  "kresse1999paw": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.59.1758",
+   "title": "From ultrasoft pseudopotentials to the projector augmented-wave method",
+   "authors": [
+    "Kresse, G.",
+    "Joubert, D."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "59",
+   "issue": "3",
+   "pages": "1758-1775",
+   "year": 1999
+  },
+  "krishnan1980pople": {
+   "type": "article",
+   "doi": "10.1063/1.438955",
+   "title": "Self-consistent molecular orbital methods. XX. A basis set for correlated wave functions",
+   "authors": [
+    "Krishnan, R.",
+    "Binkley, J. S.",
+    "Seeger, R.",
+    "Pople, J. A."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "72",
+   "issue": "1",
+   "pages": "650-654",
+   "year": 1980
+  },
+  "krukau2006hse06": {
+   "type": "article",
+   "doi": "10.1063/1.2404663",
+   "title": "Influence of the exchange screening parameter on the performance of screened hybrid functionals",
+   "authors": [
+    "Krukau, Aliaksandr V.",
+    "Vydrov, Oleg A.",
+    "Izmaylov, Artur F.",
+    "Scuseria, Gustavo E."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "125",
+   "issue": "22",
+   "pages": "224106",
+   "year": 2006
+  },
+  "kuhne2020cp2k": {
+   "type": "article",
+   "doi": "10.1063/5.0007045",
+   "title": "CP2K: An electronic structure and molecular dynamics software package - Quickstep: Efficient and accurate electronic structure calculations",
+   "authors": [
+    "Kühne, Thomas D.",
+    "Iannuzzi, Marcella",
+    "Del Ben, Mauro",
+    "Rybkin, Vladimir V.",
+    "Seewald, Patrick",
+    "Stein, Frederick",
+    "Laino, Teodoro",
+    "Khaliullin, Rustam Z.",
+    "Schütt, Ole",
+    "Schiffmann, Florian"
+   ],
+   "et_al": true,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "152",
+   "issue": "19",
+   "pages": "194103",
+   "year": 2020
+  },
+  "larsen2017ase": {
+   "type": "article",
+   "doi": "10.1088/1361-648X/aa680e",
+   "title": "The atomic simulation environment—a Python library for working with atoms",
+   "authors": [
+    "Larsen, Ask Hjorth",
+    "Mortensen, Jens Jørgen",
+    "Blomqvist, Jakob",
+    "Castelli, Ivano E.",
+    "Christensen, Rune",
+    "Dułak, Marcin",
+    "Friis, Jesper",
+    "Groves, Michael N.",
+    "Hammer, Bjørk",
+    "Hargus, Cory"
+   ],
+   "et_al": true,
+   "journal": "Journal of Physics: Condensed Matter",
+   "volume": "29",
+   "issue": "27",
+   "pages": "273002",
+   "year": 2017
+  },
+  "lee1988lyp": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.37.785",
+   "title": "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density",
+   "authors": [
+    "Lee, Chengteh",
+    "Yang, Weitao",
+    "Parr, Robert G."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "37",
+   "issue": "2",
+   "pages": "785-789",
+   "year": 1988
+  },
+  "lin2013wb97xd3": {
+   "type": "article",
+   "doi": "10.1021/ct300715s",
+   "title": "Long-Range Corrected Hybrid Density Functionals with Improved Dispersion Corrections",
+   "authors": [
+    "Lin, You-Sheng",
+    "Li, Guan-De",
+    "Mao, Shan-Ping",
+    "Chai, Jeng-Da"
+   ],
+   "et_al": false,
+   "journal": "Journal of Chemical Theory and Computation",
+   "volume": "9",
+   "issue": "1",
+   "pages": "263-272",
+   "year": 2013
+  },
+  "marenich2009smd": {
+   "type": "article",
+   "doi": "10.1021/jp810292n",
+   "title": "Universal Solvation Model Based on Solute Electron Density and on a Continuum Model of the Solvent Defined by the Bulk Dielectric Constant and Atomic Surface Tensions",
+   "authors": [
+    "Marenich, Aleksandr V.",
+    "Cramer, Christopher J.",
+    "Truhlar, Donald G."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Physical Chemistry B",
+   "volume": "113",
+   "issue": "18",
+   "pages": "6378-6396",
+   "year": 2009
+  },
+  "marzari1999cold": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.82.3296",
+   "title": "Thermal Contraction and Disordering of the Al(110) Surface",
+   "authors": [
+    "Marzari, Nicola",
+    "Vanderbilt, David",
+    "De Vita, Alessandro",
+    "Payne, M. C."
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "82",
+   "issue": "16",
+   "pages": "3296-3299",
+   "year": 1999
+  },
+  "mathew2014vaspsol": {
+   "type": "article",
+   "doi": "10.1063/1.4865107",
+   "title": "Implicit solvation model for density-functional study of nanocrystal surfaces and reaction pathways",
+   "authors": [
+    "Mathew, Kiran",
+    "Sundararaman, Ravishankar",
+    "Letchworth-Weaver, Kendra",
+    "Arias, T. A.",
+    "Hennig, Richard G."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "140",
+   "issue": "8",
+   "pages": "084106",
+   "year": 2014
+  },
+  "mathew2019vaspsol": {
+   "type": "article",
+   "doi": "10.1063/1.5132354",
+   "title": "Implicit self-consistent electrolyte model in plane-wave density-functional theory",
+   "authors": [
+    "Mathew, Kiran",
+    "Kolluru, V. S. Chaitanya",
+    "Mula, Srinidhi",
+    "Steinmann, Stephan N.",
+    "Hennig, Richard G."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "151",
+   "issue": "23",
+   "pages": "234101",
+   "year": 2019
+  },
+  "methfessel1989smearing": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.40.3616",
+   "title": "High-precision sampling for Brillouin-zone integration in metals",
+   "authors": [
+    "Methfessel, M.",
+    "Paxton, A. T."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "40",
+   "issue": "6",
+   "pages": "3616-3621",
+   "year": 1989
+  },
+  "monkhorst1976kpoints": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.13.5188",
+   "title": "Special points for Brillouin-zone integrations",
+   "authors": [
+    "Monkhorst, Hendrik J.",
+    "Pack, James D."
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "13",
+   "issue": "12",
+   "pages": "5188-5192",
+   "year": 1976
+  },
+  "neese2009cosx": {
+   "type": "article",
+   "doi": "10.1016/j.chemphys.2008.10.036",
+   "title": "Efficient, approximate and parallel Hartree–Fock and hybrid DFT calculations. A ‘chain-of-spheres’ algorithm for the Hartree–Fock exchange",
+   "authors": [
+    "Neese, Frank",
+    "Wennmohs, Frank",
+    "Hansen, Andreas",
+    "Becker, Ute"
+   ],
+   "et_al": false,
+   "journal": "Chemical Physics",
+   "volume": "356",
+   "issue": "1-3",
+   "pages": "98-109",
+   "year": 2009
+  },
+  "neese2012orca": {
+   "type": "article",
+   "doi": "10.1002/wcms.81",
+   "title": "The ORCA program system",
+   "authors": [
+    "Neese, Frank"
+   ],
+   "et_al": false,
+   "journal": "WIREs Computational Molecular Science",
+   "volume": "2",
+   "issue": "1",
+   "pages": "73-78",
+   "year": 2012
+  },
+  "neese2022orca5": {
+   "type": "article",
+   "doi": "10.1002/wcms.1606",
+   "title": "Software update: The ORCA program system—Version 5.0",
+   "authors": [
+    "Neese, Frank"
+   ],
+   "et_al": false,
+   "journal": "WIREs Computational Molecular Science",
+   "volume": "12",
+   "issue": "5",
+   "pages": "e1606",
+   "year": 2022
+  },
+  "neese2025orca6": {
+   "type": "article",
+   "doi": "10.1002/wcms.70019",
+   "title": "Software Update: The ORCA Program System—Version 6.0",
+   "authors": [
+    "Neese, Frank"
+   ],
+   "et_al": false,
+   "journal": "WIREs Computational Molecular Science",
+   "volume": "15",
+   "issue": "2",
+   "pages": "e70019",
+   "year": 2025
+  },
+  "perdew1996pbe": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.77.3865",
+   "title": "Generalized Gradient Approximation Made Simple",
+   "authors": [
+    "Perdew, John P.",
+    "Burke, Kieron",
+    "Ernzerhof, Matthias"
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "77",
+   "issue": "18",
+   "pages": "3865-3868",
+   "year": 1996
+  },
+  "perdew2008pbesol": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.100.136406",
+   "title": "Restoring the Density-Gradient Expansion for Exchange in Solids and Surfaces",
+   "authors": [
+    "Perdew, John P.",
+    "Ruzsinszky, Adrienn",
+    "Csonka, Gábor I.",
+    "Vydrov, Oleg A.",
+    "Scuseria, Gustavo E.",
+    "Constantin, Lucian A.",
+    "Zhou, Xiaolan",
+    "Burke, Kieron"
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "100",
+   "issue": "13",
+   "pages": "136406",
+   "year": 2008
+  },
+  "prandini2018sssp": {
+   "type": "article",
+   "doi": "10.1038/s41524-018-0127-2",
+   "title": "Precision and efficiency in solid-state pseudopotential calculations",
+   "authors": [
+    "Prandini, Gianluca",
+    "Marrazzo, Antimo",
+    "Castelli, Ivano E.",
+    "Mounet, Nicolas",
+    "Marzari, Nicola"
+   ],
+   "et_al": false,
+   "journal": "npj Computational Materials",
+   "volume": "4",
+   "issue": "1",
+   "pages": "72",
+   "year": 2018
+  },
+  "rego2015threedmol": {
+   "type": "article",
+   "doi": "10.1093/bioinformatics/btu829",
+   "title": "3Dmol.js: molecular visualization with WebGL",
+   "authors": [
+    "Rego, Nicholas",
+    "Koes, David"
+   ],
+   "et_al": false,
+   "journal": "Bioinformatics",
+   "volume": "31",
+   "issue": "8",
+   "pages": "1322-1324",
+   "year": 2015
+  },
+  "schlipf2015sg15": {
+   "type": "article",
+   "doi": "10.1016/j.cpc.2015.05.011",
+   "title": "Optimization algorithm for the generation of ONCV pseudopotentials",
+   "authors": [
+    "Schlipf, Martin",
+    "Gygi, François"
+   ],
+   "et_al": false,
+   "journal": "Computer Physics Communications",
+   "volume": "196",
+   "issue": "",
+   "pages": "36-44",
+   "year": 2015
+  },
+  "staroverov2003tpssh": {
+   "type": "article",
+   "doi": "10.1063/1.1626543",
+   "title": "Comparative assessment of a new nonempirical density functional: Molecules and hydrogen-bonded complexes",
+   "authors": [
+    "Staroverov, Viktor N.",
+    "Scuseria, Gustavo E.",
+    "Tao, Jianmin",
+    "Perdew, John P."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "119",
+   "issue": "23",
+   "pages": "12129-12137",
+   "year": 2003
+  },
+  "stephens1994b3lyp": {
+   "type": "article",
+   "doi": "10.1021/j100096a001",
+   "title": "Ab Initio Calculation of Vibrational Absorption and Circular Dichroism Spectra Using Density Functional Force Fields",
+   "authors": [
+    "Stephens, P. J.",
+    "Devlin, F. J.",
+    "Chabalowski, C. F.",
+    "Frisch, M. J."
+   ],
+   "et_al": false,
+   "journal": "The Journal of Physical Chemistry",
+   "volume": "98",
+   "issue": "45",
+   "pages": "11623-11627",
+   "year": 1994
+  },
+  "sun2015scan": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.115.036402",
+   "title": "Strongly Constrained and Appropriately Normed Semilocal Density Functional",
+   "authors": [
+    "Sun, Jianwei",
+    "Ruzsinszky, Adrienn",
+    "Perdew, John P."
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "115",
+   "issue": "3",
+   "pages": "036402",
+   "year": 2015
+  },
+  "tao2003tpss": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.91.146401",
+   "title": "Climbing the Density Functional Ladder: Nonempirical Meta-Generalized Gradient Approximation Designed for Molecules and Solids",
+   "authors": [
+    "Tao, Jianmin",
+    "Perdew, John P.",
+    "Staroverov, Viktor N.",
+    "Scuseria, Gustavo E."
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "91",
+   "issue": "14",
+   "pages": "146401",
+   "year": 2003
+  },
+  "tkatchenko2009ts": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.102.073005",
+   "title": "Accurate Molecular Van Der Waals Interactions from Ground-State Electron Density and Free-Atom Reference Data",
+   "authors": [
+    "Tkatchenko, Alexandre",
+    "Scheffler, Matthias"
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "102",
+   "issue": "7",
+   "pages": "073005",
+   "year": 2009
+  },
+  "tkatchenko2012mbd": {
+   "type": "article",
+   "doi": "10.1103/PhysRevLett.108.236402",
+   "title": "Accurate and Efficient Method for Many-Body van der Waals Interactions",
+   "authors": [
+    "Tkatchenko, Alexandre",
+    "DiStasio, Robert A.",
+    "Car, Roberto",
+    "Scheffler, Matthias"
+   ],
+   "et_al": false,
+   "journal": "Physical Review Letters",
+   "volume": "108",
+   "issue": "23",
+   "pages": "236402",
+   "year": 2012
+  },
+  "tomasi2005pcm": {
+   "type": "article",
+   "doi": "10.1021/cr9904009",
+   "title": "Quantum Mechanical Continuum Solvation Models",
+   "authors": [
+    "Tomasi, Jacopo",
+    "Mennucci, Benedetta",
+    "Cammi, Roberto"
+   ],
+   "et_al": false,
+   "journal": "Chemical Reviews",
+   "volume": "105",
+   "issue": "8",
+   "pages": "2999-3094",
+   "year": 2005
+  },
+  "ullah2026studio": {
+   "type": "software",
+   "title": "Reticore Studio: a point-and-click workbench for the reticore tool suite",
+   "authors": [
+    "Ullah, Zakir"
+   ],
+   "et_al": false,
+   "publisher": "Zenodo",
+   "year": 2026,
+   "doi": "10.5281/zenodo.24967542",
+   "url": "https://github.com/zakir2022/reticore-studio",
+   "note": "Concept DOI: resolves to the latest version"
+  },
+  "vanderbilt1990uspp": {
+   "type": "article",
+   "doi": "10.1103/PhysRevB.41.7892",
+   "title": "Soft self-consistent pseudopotentials in a generalized eigenvalue formalism",
+   "authors": [
+    "Vanderbilt, David"
+   ],
+   "et_al": false,
+   "journal": "Physical Review B",
+   "volume": "41",
+   "issue": "11",
+   "pages": "7892-7895",
+   "year": 1990
+  },
+  "vandevondele2005quickstep": {
+   "type": "article",
+   "doi": "10.1016/j.cpc.2004.12.014",
+   "title": "Quickstep: Fast and accurate density functional calculations using a mixed Gaussian and plane waves approach",
+   "authors": [
+    "VandeVondele, Joost",
+    "Krack, Matthias",
+    "Mohamed, Fawzi",
+    "Parrinello, Michele",
+    "Chassaing, Thomas",
+    "Hutter, Jürg"
+   ],
+   "et_al": false,
+   "journal": "Computer Physics Communications",
+   "volume": "167",
+   "issue": "2",
+   "pages": "103-128",
+   "year": 2005
+  },
+  "vandevondele2007molopt": {
+   "type": "article",
+   "doi": "10.1063/1.2770708",
+   "title": "Gaussian basis sets for accurate calculations on molecular systems in gas and condensed phases",
+   "authors": [
+    "VandeVondele, Joost",
+    "Hutter, Jürg"
+   ],
+   "et_al": false,
+   "journal": "The Journal of Chemical Physics",
+   "volume": "127",
+   "issue": "11",
+   "pages": "114105",
+   "year": 2007
+  },
+  "vansetten2018dojo": {
+   "type": "article",
+   "doi": "10.1016/j.cpc.2018.01.012",
+   "title": "The PseudoDojo: Training and grading a 85 element optimized norm-conserving pseudopotential table",
+   "authors": [
+    "van Setten, M. J.",
+    "Giantomassi, M.",
+    "Bousquet, E.",
+    "Verstraete, M. J.",
+    "Hamann, D. R.",
+    "Gonze, X.",
+    "Rignanese, G.-M."
+   ],
+   "et_al": false,
+   "journal": "Computer Physics Communications",
+   "volume": "226",
+   "issue": "",
+   "pages": "39-54",
+   "year": 2018
+  },
+  "weigend2005def2": {
+   "type": "article",
+   "doi": "10.1039/b508541a",
+   "title": "Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn: Design and assessment of accuracy",
+   "authors": [
+    "Weigend, Florian",
+    "Ahlrichs, Reinhart"
+   ],
+   "et_al": false,
+   "journal": "Physical Chemistry Chemical Physics",
+   "volume": "7",
+   "issue": "18",
+   "pages": "3297-3305",
+   "year": 2005
+  },
+  "weigend2006def2j": {
+   "type": "article",
+   "doi": "10.1039/b515623h",
+   "title": "Accurate Coulomb-fitting basis sets for H to Rn",
+   "authors": [
+    "Weigend, Florian"
+   ],
+   "et_al": false,
+   "journal": "Physical Chemistry Chemical Physics",
+   "volume": "8",
+   "issue": "9",
+   "pages": "1057-1065",
+   "year": 2006
+  },
+  "yanai2004camb3lyp": {
+   "type": "article",
+   "doi": "10.1016/j.cplett.2004.06.011",
+   "title": "A new hybrid exchange–correlation functional using the Coulomb-attenuating method (CAM-B3LYP)",
+   "authors": [
+    "Yanai, Takeshi",
+    "Tew, David P.",
+    "Handy, Nicholas C."
+   ],
+   "et_al": false,
+   "journal": "Chemical Physics Letters",
+   "volume": "393",
+   "issue": "1-3",
+   "pages": "51-57",
+   "year": 2004
+  },
+  "zhao2008m06": {
+   "type": "article",
+   "doi": "10.1007/s00214-007-0310-x",
+   "title": "The M06 suite of density functionals for main group thermochemistry, thermochemical kinetics, noncovalent interactions, excited states, and transition elements: two new functionals and systematic testing of four M06-class functionals and 12 other functionals",
+   "authors": [
+    "Zhao, Yan",
+    "Truhlar, Donald G."
+   ],
+   "et_al": false,
+   "journal": "Theoretical Chemistry Accounts",
+   "volume": "120",
+   "issue": "1-3",
+   "pages": "215-241",
+   "year": 2008
+  }
+ }
+}

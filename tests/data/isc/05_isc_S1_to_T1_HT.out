@@ -1,0 +1,121 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                       Program Version 6.1.0 -  RELEASE  -
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = 05_isc_S1_to_T1.inp
+|  1> # formaldehyde: k_ISC S1 -> T1 with Herzberg-Teller; the rate is the SUM of the three sublevel jobs
+|  2> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(ISC) RI-SOMF(1X)
+|  3> %pal nprocs 8 end
+|  4> %maxcore 3000
+|  5> %TDDFT  NROOTS  10
+|  6>         SROOT   1
+|  7>         TROOT   1
+|  8>         TROOTSSL 1
+|  9>         TDA     FALSE
+| 10>         DOSOC   TRUE
+| 11> END
+| 12> %ESD    ISCISHESS       "S1.hess"
+| 13>         ISCFSHESS       "T1.hess"
+| 14>         USEJ            TRUE
+| 15>         DOHT            TRUE
+| 16>         TEMP            298.15
+| 17>         DELE            6173
+| 18> END
+| 19> * XYZFILE 0 1 T1.xyz
+| 20> 
+| 21> $NEW_JOB
+| 22> 
+| 23> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(ISC) RI-SOMF(1X)
+| 24> %pal nprocs 8 end
+| 25> %maxcore 3000
+| 26> %TDDFT  NROOTS  10
+| 27>         SROOT   1
+| 28>         TROOT   1
+| 29>         TROOTSSL 0
+| 30>         TDA     FALSE
+| 31>         DOSOC   TRUE
+| 32> END
+| 33> %ESD    ISCISHESS       "S1.hess"
+| 34>         ISCFSHESS       "T1.hess"
+| 35>         USEJ            TRUE
+| 36>         DOHT            TRUE
+| 37>         TEMP            298.15
+| 38>         DELE            6173
+| 39> END
+| 40> * XYZFILE 0 1 T1.xyz
+| 41> 
+| 42> $NEW_JOB
+| 43> 
+| 44> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(ISC) RI-SOMF(1X)
+| 45> %pal nprocs 8 end
+| 46> %maxcore 3000
+| 47> %TDDFT  NROOTS  10
+| 48>         SROOT   1
+| 49>         TROOT   1
+| 50>         TROOTSSL -1
+| 51>         TDA     FALSE
+| 52>         DOSOC   TRUE
+| 53> END
+| 54> %ESD    ISCISHESS       "S1.hess"
+| 55>         ISCFSHESS       "T1.hess"
+| 56>         USEJ            TRUE
+| 57>         DOHT            TRUE
+| 58>         TEMP            298.15
+| 59>         DELE            6173
+| 60> END
+| 61> * XYZFILE 0 1 T1.xyz
+                         ****END OF INPUT****
+================================================================================
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			6173.30 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated ISC rate constant is	1.200000e+07 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			6173.30 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated ISC rate constant is	2.000000e+07 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			6173.30 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated ISC rate constant is	1.100000e+07 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+                             ****ORCA TERMINATED NORMALLY****

@@ -15,6 +15,9 @@ jobs:
       - name: Install
         shell: bash
         run: |
+          # an OpenSSH server for the Server window's end-to-end tests
+          sudo apt-get install -y -q openssh-server
+          sudo mkdir -p /run/sshd
           python -m pip install --upgrade pip
           pip install ".[test]"
       - run: python -m pytest -q

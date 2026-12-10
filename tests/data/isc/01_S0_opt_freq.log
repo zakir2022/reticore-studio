@@ -1,0 +1,38 @@
+ Entering Gaussian System, Link 0=g16
+ Input=02.gjf
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.01  3-Jul-2019
+                 9-Dec-2026
+ ******************************************
+ %nprocshared=8
+ %mem=16GB
+ ----------------------------------------------------------------------
+ #p B3LYP/def2SVP EmpiricalDispersion=GD3BJ Opt Freq
+ ----------------------------------------------------------------------
+ Symbolic Z-matrix:
+ Charge =  0 Multiplicity = 1
+ SCF Done:  E(RB3LYP) =  -114.415497683     A.U. after   11 cycles
+         Item               Value     Threshold  Converged?
+ Maximum Force            0.000004     0.000450     YES
+ RMS     Force            0.000002     0.000300     YES
+    -- Stationary point found.
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                     1                     2                     3
+                     A                     A                     A
+ Frequencies --              1193.1081              1265.1082              1530.2445
+ Red. masses --                 1.2000                 1.2000                 1.2000
+                     4                     5                     6
+                     A                     A                     A
+ Frequencies --              1863.3379              2866.9957              2926.1187
+ Red. masses --                 1.2000                 1.2000                 1.2000
+
+ -------------------
+ - Thermochemistry -
+ -------------------
+ Temperature   298.150 Kelvin.  Pressure   1.00000 Atm.
+ Zero-point correction=                           0.026529 (Hartree/Particle)
+ Sum of electronic and zero-point Energies=           -114.388969
+ Normal termination of Gaussian 16 at Wed Dec  9 06:30:00 2026.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="c" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#e6e6e6"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#555"/></radialGradient>
+    <radialGradient id="n" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#b8c6ff"/><stop offset=".55" stop-color="#3f62e0"/><stop offset="1" stop-color="#1c2f8a"/></radialGradient>
+    <radialGradient id="m" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".55" stop-color="#e2812e"/><stop offset="1" stop-color="#9a4a10"/></radialGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="36" fill="#f6f6f6" stroke="#a8a8a8" stroke-width="4"/>
+  <g transform="translate(128 128) scale(.86) translate(-128 -128)">
+  <g fill="none" stroke="#5f5f5f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M128.0 38.0 205.9 83.0 205.9 173.0 128.0 218.0 50.1 173.0 50.1 83.0z"/>
+    <path d="M128.0 38.0L128 128M205.9 173.0L128 128M50.1 173.0L128 128"/>
+  </g>
+  <g stroke="#3a3a3a" stroke-width="1.5">
+    <circle cx="128.0" cy="38.0" r="17" fill="url(#n)"/>
+    <circle cx="205.9" cy="83.0" r="17" fill="url(#c)"/>
+    <circle cx="205.9" cy="173.0" r="17" fill="url(#n)"/>
+    <circle cx="128.0" cy="218.0" r="17" fill="url(#c)"/>
+    <circle cx="50.1" cy="173.0" r="17" fill="url(#n)"/>
+    <circle cx="50.1" cy="83.0" r="17" fill="url(#c)"/>
+    <circle cx="128" cy="128" r="29" fill="url(#m)"/>
+  </g>
+  </g>
+</svg>

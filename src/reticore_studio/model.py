@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Zakir Ullah <https://github.com/zakir2022/reticore-studio>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licensed under the GNU AGPL with attribution terms (see NOTICE), or under
+# a commercial licence from the author (see LICENSING.md).
 """Conversion between ASE ``Atoms`` and the JSON the interface works with.
 
 The browser side keeps the current structure as a plain dictionary::
@@ -93,6 +97,35 @@ def bonds(atoms: Atoms, mult: float = 1.15) -> tuple[list[list[int]], list[dict]
         )
         g["bonded_to"].append(int(x))
     return pairs, list(ghosts.values())
+
+
+def center_in_cell(atoms: Atoms) -> Atoms:
+    """Move a molecule that is split across the cell edges back into one piece.
+
+    For each periodic axis the largest empty gap along that axis is moved to
+    the cell boundary, then the atoms are centred. A framework that fills the
+    cell has no large gap and is returned unchanged.
+    """
+    if not atoms.pbc.any() or len(atoms) < 2:
+        return atoms
+    a = atoms.copy()
+    f = a.get_scaled_positions(wrap=True)
+    shift = np.zeros(3)
+    for k in range(3):
+        if not a.pbc[k]:
+            continue
+        x = np.sort(f[:, k])
+        gaps = np.diff(np.append(x, x[0] + 1.0))
+        g = int(np.argmax(gaps))
+        if gaps[g] < 0.3:  # nothing to unwrap along this axis
+            continue
+        lo = x[(g + 1) % len(x)]  # first atom after the gap
+        width = 1.0 - gaps[g]
+        shift[k] = 0.5 - (lo + width / 2)
+    if not shift.any():
+        return atoms
+    a.set_scaled_positions((f + shift) % 1.0)
+    return a
 
 
 def view_model(atoms: Atoms, name: str | None = None) -> dict:

@@ -1,0 +1,98 @@
+# QuantumATK script written by Reticore Studio for si
+# Run:      atkpython si.py > si.log
+# Parallel: mpiexec -n 8 atkpython si.py > si.log
+# Results:  si.hdf5 (NanoLab) and si_summary.json (Reticore Studio > Results)
+import json
+import numpy
+
+# ------------------------------------------------------------------ structure
+elements = [Silicon, Silicon]
+cartesian_coordinates = [
+    [0.00000000, 0.00000000, 0.00000000],
+    [1.35750000, 1.35750000, 1.35750000],
+] * Angstrom
+vector_a = [0.00000000, 2.71500000, 2.71500000] * Angstrom
+vector_b = [2.71500000, 0.00000000, 2.71500000] * Angstrom
+vector_c = [2.71500000, 2.71500000, 0.00000000] * Angstrom
+lattice = UnitCell(vector_a, vector_b, vector_c)
+configuration = BulkConfiguration(
+    bravais_lattice=lattice,
+    elements=elements,
+    cartesian_coordinates=cartesian_coordinates,
+)
+
+# ------------------------------------------------------------------ calculator
+exchange_correlation = GGA.PBE
+k_point_sampling = MonkhorstPackGrid(na=7, nb=7, nc=7)
+numerical_accuracy_parameters = NumericalAccuracyParameters(
+    density_mesh_cutoff=75 * Hartree,
+    k_point_sampling=k_point_sampling,
+    occupation_method=FermiDirac(300 * Kelvin),
+)
+iteration_control_parameters = IterationControlParameters(max_steps=100)
+basis_set = [
+    BasisGGAPseudoDojo.Silicon_Medium,
+]
+calculator = LCAOCalculator(
+    basis_set=basis_set,
+    exchange_correlation=exchange_correlation,
+    numerical_accuracy_parameters=numerical_accuracy_parameters,
+    iteration_control_parameters=iteration_control_parameters,
+)
+configuration.setCalculator(calculator)
+nlsave('si.hdf5', configuration)
+
+# ------------------------------------------------------------------ optimisation
+max_forces = 0.05 * eV / Angstrom
+configuration = OptimizeGeometry(
+    configuration,
+    max_forces=max_forces,
+    max_steps=200,
+    trajectory_filename='si.hdf5',
+    trajectory_object_id='optimization_trajectory',
+    optimize_cell=False,
+)
+nlsave('si.hdf5', configuration, object_id='optimized_configuration')
+
+# ------------------------------------------------------------------ analysis
+total_energy = TotalEnergy(configuration)
+nlsave('si.hdf5', total_energy)
+forces = Forces(configuration)
+nlsave('si.hdf5', forces)
+f = forces.evaluate().inUnitsOf(eV / Angstrom)
+summary = {
+    'generator': 'reticore-studio quantumatk script',
+    'task': 'relax', 'calculator': 'LCAOCalculator', 'exchange_correlation': 'GGA.PBE',
+    'energy_ev': float(total_energy.evaluate().inUnitsOf(eV)),
+    'energy_components_ev': {k: float(v.inUnitsOf(eV)) for k, v in total_energy.components().items()},
+    'scf_converged': bool(configuration.calculator().isConverged()),
+    'forces_ev_ang': [[float(x) for x in row] for row in f],
+    'max_force_ev_ang': float(max((sum(x * x for x in row)) ** 0.5 for row in f)),
+    'symbols': [str(s) for s in configuration.symbols()],
+    'positions_ang': [[float(x) for x in r] for r in configuration.cartesianCoordinates().inUnitsOf(Angstrom)],
+    'cell_ang': [[float(x) for x in v] for v in configuration.primitiveVectors().inUnitsOf(Angstrom)],
+}
+summary['optimization_converged'] = bool(summary['max_force_ev_ang'] <= float(max_forces.inUnitsOf(eV / Angstrom)))
+bandstructure = Bandstructure(configuration, points_per_segment=20)
+nlsave('si.hdf5', bandstructure)
+ef = bandstructure.fermiLevel().inUnitsOf(eV)
+summary['fermi_level_ev'] = float(ef)
+summary['bands_kpoints'] = [[float(x) for x in k] for k in bandstructure.kpoints()]
+summary['bands_ev'] = [[[float(e) - ef for e in row] for row in bandstructure.evaluate(spin=s).inUnitsOf(eV)] for s in [Spin.Up]]
+summary['valence_band_edge_ev'] = float(bandstructure.valenceBandEdge().inUnitsOf(eV))
+summary['conduction_band_edge_ev'] = float(bandstructure.conductionBandEdge().inUnitsOf(eV))
+summary['direct_gap_ev'] = float(bandstructure.directBandGap().inUnitsOf(eV))
+summary['indirect_gap_ev'] = float(bandstructure.indirectBandGap().inUnitsOf(eV))
+dos = DensityOfStates(configuration, kpoints=MonkhorstPackGrid(14, 14, 14))
+nlsave('si.hdf5', dos)
+energies = numpy.linspace(-10.0, 6.0, 801) * eV   # relative to the Fermi level
+summary['dos_energies_ev'] = [float(x) for x in energies.inUnitsOf(eV)]
+summary['dos_per_ev'] = [[float(x) for x in dos.gaussianSpectrum(energies, spin=s, broadening=0.1 * eV).inUnitsOf(eV**-1)] for s in [Spin.Up]]
+mulliken_population = MullikenPopulation(configuration)
+nlsave('si.hdf5', mulliken_population)
+summary['mulliken_populations'] = [float(x) for x in mulliken_population.atoms(spin=Spin.Sum)]
+
+if processIsMaster():
+    with open('si_summary.json', 'w') as handle:
+        json.dump(summary, handle, indent=1)
+nlprint(total_energy)

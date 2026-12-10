@@ -1,0 +1,57 @@
+/* Conformers tab */
+.cf-seg { display: flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; margin: 2px 0 8px; }
+.cf-seg button { flex: 1; background: #ffffff; border: 0; padding: 6px 8px; cursor: pointer; color: var(--muted); }
+.cf-seg button + button { border-left: 1px solid var(--line); }
+.cf-seg button.on { background: rgba(51,184,165,.18); color: var(--text); font-weight: 600; }
+.cf-examples { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+.cf-chip { background: none; border: 1px solid var(--line); border-radius: 11px; padding: 1px 8px; font-size: 11px; color: var(--muted); cursor: pointer; }
+.cf-chip:hover { border-color: var(--accent); color: var(--text); }
+.cf-check { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.cf-check input { margin: 0; }
+.cf-warn { color: var(--accent-2); }
+.cf-ok { color: var(--ok); }
+.cf-table { margin-top: 6px; }
+.cf-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cf-badge { display: inline-block; min-width: 22px; text-align: center; padding: 0 6px; border-radius: 9px; font-weight: 700; font-size: 11px; }
+.cf-badge.rs { background: var(--accent-2); color: #0c1016; }
+.cf-badge.ez { background: #4fa3ff; color: #0c1016; }
+.cf-badge.unset { background: rgba(224,96,91,.2); color: var(--danger); border: 1px solid var(--danger); font-weight: 600; }
+.cf-rel { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); }
+.cf-rel.same { border-color: var(--accent); color: var(--accent); }
+.cf-rel.enantiomer { border-color: var(--accent-2); color: var(--accent-2); }
+.cf-rel.diastereomer { border-color: #c66ee0; color: #c66ee0; }
+.cf-tools { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; }
+.cf-tools select { background: #ffffff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px; font-size: 12px; }
+.cf-tools input[type=number] { background: #ffffff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; font-size: 12px; }
+.cf-grow { flex: 1; }
+.cf-scroll { max-height: 300px; overflow-y: auto; margin-top: 4px; }
+.cf-sort { cursor: pointer; user-select: none; }
+.cf-sort:hover { color: var(--text); }
+.cf-iso td { background: rgba(255,255,255,.03); padding-top: 6px; cursor: default; }
+.cf-bar { position: relative; width: 74px; height: 14px; background: #ffffff; border-radius: 3px; overflow: hidden; }
+.cf-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(51,184,165,.55); }
+.cf-bar span { position: relative; font-size: 10.5px; padding-left: 4px; line-height: 14px; }
+.cf-tag { margin-left: 5px; font-size: 10px; padding: 0 5px; border-radius: 8px; background: rgba(51,184,165,.25); color: var(--accent); }
+.cf-tag.warn { background: rgba(233,162,59,.2); color: var(--accent-2); }
+.cf-adv { margin: 4px 0; }
+.cf-adv summary { cursor: pointer; }
+.cf-chart { display: block; margin: 6px 0; }
+.cf-chart text { fill: var(--muted); font-size: 9.5px; }
+.cf-chart .grid { stroke: var(--line); stroke-width: 1; }
+.cf-chart .line { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.cf-chart .pt { fill: var(--accent-2); cursor: pointer; }
+.cf-chart .pt:hover { r: 5; }
+.cf-sub { margin: 10px 0 2px; font-size: 11px; color: var(--muted); font-weight: 600; border-top: 1px dashed var(--line); padding-top: 8px; }
+.cf-cd .zero { stroke: #5b6b7d; stroke-width: 1; }
+.cf-cd .mirror { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.cf-cd .conf { fill: none; stroke: #8fa3b8; stroke-width: .7; opacity: .7; }
+.cf-cd .stick { stroke: #c9d3dd; stroke-width: 1; opacity: .55; }
+.cf-cd .uv { fill: none; stroke: #4fa3ff; stroke-width: 1; opacity: .6; }
+.cf-cd .exp { fill: none; stroke: #fff; stroke-width: 1.3; }
+.cf-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+.cf-legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--accent); vertical-align: middle; margin-right: 5px; }
+.cf-legend i.l-mir { border-top: 2px dashed var(--accent-2); }
+.cf-legend i.l-exp { border-top-color: #fff; }
+.cf-cotton { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 9px; font-weight: 600; font-size: 11px; }
+.cf-cotton.pos { background: rgba(87,194,122,.2); color: var(--ok); }
+.cf-cotton.neg { background: rgba(224,96,91,.2); color: var(--danger); }

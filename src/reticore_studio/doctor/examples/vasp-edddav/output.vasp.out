@@ -1,0 +1,14 @@
+ running on   32 total cores
+ distrk:  each k-point on   32 cores,    1 groups
+ vasp.6.4.1 05Apr23 (build Jun 12 2023 09:01:33) complex
+ POSCAR found type information on POSCAR Ti C O H
+ POSCAR found :  4 types and      62 ions
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1    -0.412093318E+03   -0.41209E+03   -0.21733E+04  9720   0.128E+03
+DAV:   2    -0.501288194E+03   -0.89195E+02   -0.88143E+02 12544   0.218E+02
+DAV:   3    -0.502104455E+03   -0.81626E+00   -0.81582E+00 12688   0.161E+01
+   1 F= -.50216201E+03 E0= -.50215522E+03  d E =-.502162E+03  mag=     0.0005
+DAV:   1    -0.503992734E+03   -0.18306E+01   -0.40118E+02 10544   0.612E+01
+ Error EDDDAV: Call to ZHEGV failed. Returncode =   7 1  16

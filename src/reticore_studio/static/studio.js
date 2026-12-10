@@ -19,7 +19,7 @@ const S = {
   labels: false,
   showCell: true,
   ghosts: true,         // draw image atoms for bonds that cross the cell
-  light: false,
+  light: true,          // white 3D background (View menu switches to black)
   sites: [], siteSel: null,
   metal: null,          // {index, normal, element, ox, charge}
   program: "orca",
@@ -44,14 +44,18 @@ const fmt = (x, d = 3) => (x == null || Number.isNaN(x) ? "–" : Number(x).toFi
 // ------------------------------------------------------------------ server
 async function api(path, body, opts = {}) {
   const headers = { "X-Studio-Token": S.token || "" };
-  let init = { method: body === undefined ? "GET" : "POST", headers };
+  let init = { method: opts.method || (body === undefined ? "GET" : "POST"), headers };
   if (body instanceof FormData) init.body = body;
-  else if (body !== undefined) { headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
+  else if (body !== undefined && body !== null) { headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
   busy(true);
   try {
     const r = await fetch(path, init);
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.detail || r.statusText);
+    if (!r.ok) {
+      const err = new Error(typeof data.detail === "string" ? data.detail : r.statusText);
+      err.status = r.status; err.data = data;  // the Server window reads host-key and second-factor details
+      throw err;
+    }
     return data;
   } catch (e) {
     if (!opts.quiet) toast(e.message, "err");
@@ -61,10 +65,14 @@ async function api(path, body, opts = {}) {
 let busyN = 0;
 function busy(on) { busyN += on ? 1 : -1; $("#busy").style.display = busyN > 0 ? "block" : "none"; }
 
+// Short messages go to the status bar; errors also open a message box.
+let msgTimer = null;
 function toast(text, kind = "") {
-  const t = h("div", { class: `toast ${kind}` }, text);
-  $("#toasts").append(t);
-  setTimeout(() => t.remove(), kind === "err" ? 7000 : 3500);
+  const st = $("#st-msg");
+  st.textContent = text; st.className = kind;
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { msgTimer = null; st.textContent = hintText(); st.className = ""; }, kind ? 8000 : 5000);
+  if (kind === "err") modal("Reticore Studio", h("div", { style: "max-width:460px;white-space:pre-wrap" }, text), [["OK", null]]);
 }
 
 function structure() {
@@ -126,7 +134,7 @@ function initViewer() {
   const gl = c.getContext("webgl2") || c.getContext("webgl");
   try {
     if (!gl) throw new Error("no WebGL");
-    V = $3Dmol.createViewer($("#viewer"), { backgroundColor: "#11161d", antialias: true });
+    V = $3Dmol.createViewer($("#viewer"), { backgroundColor: "#ffffff", antialias: true, orthographic: true });
   } catch (e) {
     // No 3D graphics on this computer (old graphics driver, remote desktop):
     // keep every panel working and say why the view is empty.
@@ -203,7 +211,7 @@ function draw(fit = false) {
   // selection halos
   for (const i of S.sel) {
     const p = m.positions[i];
-    V.addSphere({ center: { x: p[0], y: p[1], z: p[2] }, radius: 0.62, color: "#33b8a5", opacity: 0.45 });
+    V.addSphere({ center: { x: p[0], y: p[1], z: p[2] }, radius: 0.62, color: "#ffd400", opacity: 0.5 });
   }
   // measurement picks
   S.picks.forEach((i, k) => {
@@ -216,7 +224,7 @@ function draw(fit = false) {
   });
   if (S.showCell && m.pbc.some(Boolean)) drawCell(m.cell);
   drawSites();
-  if (fit || !view) V.zoomTo(); else V.setView(view);
+  if (fit || !view) fitView(false); else V.setView(view);
   V.render();
 }
 
@@ -227,10 +235,10 @@ function drawCell(cell) {
   const corners = { o, a, b, c, ab: add(a, b), ac: add(a, c), bc: add(b, c), abc: add(add(a, b), c) };
   const edges = [["o", "a"], ["o", "b"], ["o", "c"], ["a", "ab"], ["a", "ac"], ["b", "ab"], ["b", "bc"], ["c", "ac"], ["c", "bc"], ["ab", "abc"], ["ac", "abc"], ["bc", "abc"]];
   const P = (k) => ({ x: corners[k][0], y: corners[k][1], z: corners[k][2] });
-  const col = S.light ? "#4a5866" : "#7d8da0";
-  for (const [p, q] of edges) V.addCylinder({ start: P(p), end: P(q), radius: 0.035, color: col, fromCap: 1, toCap: 1 });
-  [["a", "#e0605b"], ["b", "#57c27a"], ["c", "#4fa3ff"]].forEach(([k, color]) => {
-    V.addCylinder({ start: P("o"), end: P(k), radius: 0.06, color, fromCap: 1, toCap: 1 });
+  const col = S.light ? "#606060" : "#b0b0b0";
+  for (const [p, q] of edges) V.addLine({ start: P(p), end: P(q), color: col });
+  [["a", "#d00000"], ["b", "#00a000"], ["c", "#0000d0"]].forEach(([k, color]) => {
+    V.addCylinder({ start: P("o"), end: P(k), radius: 0.04, color, fromCap: 1, toCap: 1 });
     V.addLabel(k, { position: P(k), fontSize: 12, fontColor: color, backgroundOpacity: 0, inFront: true });
   });
 }
@@ -247,8 +255,11 @@ function drawSites() {
   });
 }
 
+// zoomTo leaves a wide margin in the orthographic view; close most of it.
+function fitView(render = true) { V.zoomTo(); V.zoom(1.5); if (render) V.render(); }
+
 function setBackground() {
-  V.setBackgroundColor(S.light ? "#f4f6f8" : "#11161d");
+  V.setBackgroundColor(S.light ? "#ffffff" : "#000000");
   draw();
 }
 
@@ -300,8 +311,9 @@ function renderMeasure() {
 function render(fit = false) {
   draw(fit);
   const m = S.model;
-  $("#doc-name").textContent = m ? `${m.name || "untitled"}${S.undo.length ? " •" : ""}` : "";
-  $("#st-formula").innerHTML = m ? `<b>${m.formula || "empty"}</b> · ${m.natoms} atoms${m.pbc.some(Boolean) ? " · periodic" : " · molecule"}` : "No structure";
+  $("#doc-name").textContent = "";
+  document.title = m ? `${m.name || "untitled"}${S.undo.length ? "*" : ""} - Reticore Studio` : "Reticore Studio";
+  $("#st-formula").innerHTML = m ? `${m.formula || "empty"}, ${m.natoms} atoms${m.pbc.some(Boolean) ? ", periodic" : ""}` : "No structure";
   renderOverview(); renderSelection(); renderAtomTable(); renderMeasure(); renderCalcForm(); renderToolbarState();
 }
 
@@ -318,7 +330,9 @@ function renderOverview() {
   if (v.min_distance != null) rows.push(["Shortest contact", `${fmt(v.min_distance, 3)} Å`]);
   if (v.metals && v.metals.length) rows.push(["Metals", v.metals.join(", ")]);
   for (const [k, val] of rows) ov.append(h("div", {}, k), h("div", {}, String(val)));
-  badge.append(h("span", { class: `badge ${v.ok ? (v.warnings?.length ? "warn" : "ok") : "bad"}` }, v.ok ? (v.warnings?.length ? "check warnings" : "looks fine") : "problems"));
+  const nw = v.warnings?.length || 0, ne = v.errors?.length || 0;
+  ov.append(h("div", {}, "Geometry check"), h("div", { class: `badge ${v.ok ? (nw ? "warn" : "ok") : "bad"}` },
+    v.ok ? (nw ? `${nw} warning${nw > 1 ? "s" : ""}` : "no overlaps or isolated atoms") : `${ne} problem${ne > 1 ? "s" : ""}`));
   for (const e of v.errors || []) va.append(h("div", { class: "msg err" }, e));
   for (const w of v.warnings || []) va.append(h("div", { class: "msg warn" }, w));
 }
@@ -360,27 +374,26 @@ function renderAtomTable() {
 
 // ------------------------------------------------------------------ menus and toolbar
 const ICONS = {
-  open: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/>',
-  save: '<path d="M5 3h12l4 4v14H3V3z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/>',
-  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
-  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
-  select: '<path d="M5 3l14 8-6 2-2 6z"/>',
-  measure: '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
-  add: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
-  paint: '<path d="M4 20c4 0 5-3 5-5l8-8 3 3-8 8c-2 0-5 1-5 5"/><path d="m14 6 4 4"/>',
-  erase: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-  label: '<path d="M4 6h16M12 6v13"/>',
-  cell: '<path d="M4 8 12 4l8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
-  fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-  sites: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v6"/>',
-  results: '<path d="M4 20V4M4 20h16"/><path d="M7 15l3-4 3 2 5-7"/>',
+  open: '<path d="M2.5 6.5h6l2 2h9v11h-17z" fill="#f3c95a" stroke="#a8781a"/><path d="M2.5 19.5 5.5 11h16l-3 8.5z" fill="#fbe39a" stroke="#a8781a"/>',
+  save: '<path d="M3.5 3.5h14l3 3v14h-17z" fill="#4f7fc4" stroke="#24467a"/><path d="M7 3.5h9v6H7z" fill="#e8eef7" stroke="#24467a"/><path d="M6.5 13.5h11v7h-11z" fill="#fff" stroke="#24467a"/>',
+  undo: '<path d="M9 14 4 9l5-5" stroke="#1f5fbf" stroke-width="2"/><path d="M4 9h10a5 5 0 0 1 0 10h-3" stroke="#1f5fbf" stroke-width="2"/>',
+  redo: '<path d="m15 14 5-5-5-5" stroke="#1f5fbf" stroke-width="2"/><path d="M20 9H10a5 5 0 0 0 0 10h3" stroke="#1f5fbf" stroke-width="2"/>',
+  select: '<path d="M6 3v15l4-4 3 7 2.5-1-3-7h5.5z" fill="#fff" stroke="#000" stroke-linejoin="round"/>',
+  measure: '<defs><radialGradient id="gMs1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#4d545c"/></radialGradient><radialGradient id="gMs2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#4d545c"/></radialGradient></defs><path d="M6 17h12" stroke="#7d858d" stroke-width="2.2"/><circle cx="5.5" cy="17" r="3.6" fill="url(#gMs1)" stroke="none"/><circle cx="18.5" cy="17" r="3.6" fill="url(#gMs2)" stroke="none"/><path d="M5.5 9.5h13M5.5 7v5M18.5 7v5" stroke="#1f6fd1" stroke-width="1.4"/><path d="m8 8 -2.3 1.5L8 11M16 8l2.3 1.5L16 11" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>',
+  add: '<defs><radialGradient id="gAd1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#4d545c"/></radialGradient></defs><circle cx="9.5" cy="14.5" r="6.5" fill="url(#gAd1)" stroke="none"/><circle cx="17.5" cy="6.5" r="5" fill="#2e9e44" stroke="#1d6b2c" stroke-width=".8"/><path d="M17.5 4v5M15 6.5h5" stroke="#fff" stroke-width="1.8"/>',
+  paint: '<defs><radialGradient id="gPt1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#4d545c"/></radialGradient><radialGradient id="gPt2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#3b6fe0"/><stop offset="1" stop-color="#14327a"/></radialGradient></defs><circle cx="6.5" cy="16.5" r="4.5" fill="url(#gPt1)" stroke="none"/><circle cx="17" cy="8" r="5" fill="url(#gPt2)" stroke="none"/><path d="M4.5 9.5c0-4 3-6.5 6.5-6.5" stroke="#2e9e44" stroke-width="1.6" fill="none"/><path d="m9.5 1.4 2.2 1.6-2 1.9" stroke="#2e9e44" stroke-width="1.6" fill="none"/><path d="M19.5 14.5c0 4-3 6.5-6.5 6.5" stroke="#2e9e44" stroke-width="1.6" fill="none"/><path d="m14.5 22.6-2.2-1.6 2-1.9" stroke="#2e9e44" stroke-width="1.6" fill="none"/>',
+  erase: '<defs><radialGradient id="gEr1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#4d545c"/></radialGradient></defs><circle cx="9.5" cy="14.5" r="6.5" fill="url(#gEr1)" stroke="none"/><circle cx="17.5" cy="6.5" r="5" fill="#d83b2d" stroke="#8f2018" stroke-width=".8"/><path d="m15.6 4.6 3.8 3.8M19.4 4.6l-3.8 3.8" stroke="#fff" stroke-width="1.8"/>',
+  label: '<defs><radialGradient id="gLb1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd6d6"/><stop offset=".55" stop-color="#e5352b"/><stop offset="1" stop-color="#7a1510"/></radialGradient></defs><circle cx="10" cy="14" r="6.5" fill="url(#gLb1)" stroke="none"/><path d="M14.5 3.5h7v6h-4l-2 2v-2h-1z" fill="#fff" stroke="#505a64" stroke-width=".9" stroke-linejoin="round"/><text x="18" y="8.3" font-size="5.2" text-anchor="middle" fill="#1d2630" stroke="none" font-family="Arial" font-weight="bold">O</text>',
+  cell: '<path d="M4 8h11v11H4z" stroke="#303030"/><path d="M4 8l4-4h11l-4 4M15 19l4-4V4" stroke="#303030"/><path d="M4 19V8" stroke="#00a000"/><path d="M4 19h11" stroke="#d00000"/>',
+  fit: '<path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5" stroke="#303030" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#a0a0a0" stroke="#505050"/>',
+  sites: '<defs><radialGradient id="gSt0" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#3b6fe0"/><stop offset="1" stop-color="#14327a"/></radialGradient><radialGradient id="gSt1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#3b6fe0"/><stop offset="1" stop-color="#14327a"/></radialGradient><radialGradient id="gSt2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#3b6fe0"/><stop offset="1" stop-color="#14327a"/></radialGradient><radialGradient id="gSt3" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#d6e2ff"/><stop offset=".55" stop-color="#3b6fe0"/><stop offset="1" stop-color="#14327a"/></radialGradient><radialGradient id="gStM" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff1c9"/><stop offset=".55" stop-color="#f0a42a"/><stop offset="1" stop-color="#8a4f00"/></radialGradient></defs><circle cx="12" cy="12" r="9.3" fill="none" stroke="#e39a1c" stroke-width="1" stroke-dasharray="2 1.6"/><path d="M5 5L12 12 M19 5L12 12 M5 19L12 12 M19 19L12 12" stroke="#8a929a" stroke-width="1.6"/><circle cx="5" cy="5" r="3.1" fill="url(#gSt0)" stroke="none"/><circle cx="19" cy="5" r="3.1" fill="url(#gSt1)" stroke="none"/><circle cx="5" cy="19" r="3.1" fill="url(#gSt2)" stroke="none"/><circle cx="19" cy="19" r="3.1" fill="url(#gSt3)" stroke="none"/><circle cx="12" cy="12" r="4.4" fill="url(#gStM)" stroke="none"/>',
+  calc: '<path d="M5.5 2.5h9l4 4v15h-13z" fill="#fff" stroke="#505050"/><path d="M8 9h8M8 12h8M8 15h5" stroke="#1f5fbf"/>',
+  results: '<path d="M3.5 3.5v17h17" stroke="#000"/><path d="M6 17c3-1 4-9 6-9s3 6 7-2" stroke="#1f4e9c" stroke-width="1.6"/>',
 };
 
 function tbButton(id, label, icon, act, title) {
   const b = h("button", { class: "tb", id: `tb-${id}`, title: title || label, onclick: act });
   b.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[icon]}</svg>`;
-  b.append(h("span", {}, label));
   return b;
 }
 
@@ -400,14 +413,14 @@ function buildToolbar() {
     tbButton("mode-erase", "Delete", "erase", () => setMode("erase"), "Click atoms to delete them"),
   );
   const chip = h("button", { id: "element-chip", title: "Current element: click to choose from the periodic table", onclick: () => periodicTable((el) => { S.element = el; renderToolbarState(); }) }, S.element);
-  tb.append(h("div", { style: "display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 4px" }, chip, h("span", { style: "font-size:10.5px;color:var(--muted)" }, "Element")));
+  tb.append(chip);
   tb.append(h("div", { class: "sep" }));
   const styleSel = h("select", { class: "tb-select", title: "Display style", onchange: (e) => { S.style = e.target.value; draw(); } },
     h("option", { value: "ballstick" }, "Ball and stick"), h("option", { value: "stick" }, "Sticks"), h("option", { value: "sphere" }, "Space filling"), h("option", { value: "line" }, "Wireframe"));
   tb.append(styleSel,
     tbButton("labels", "Labels", "label", () => { S.labels = !S.labels; renderToolbarState(); draw(); }, "Show atom labels"),
     tbButton("cell", "Cell", "cell", () => { S.showCell = !S.showCell; renderToolbarState(); draw(); }, "Show the unit cell"),
-    tbButton("fit", "Fit", "fit", () => { V.zoomTo(); V.render(); }, "Fit the structure in the window"),
+    tbButton("fit", "Fit", "fit", () => { fitView(); }, "Fit the structure in the window"),
     h("div", { class: "sep" }),
     tbButton("sites", "Sites", "sites", () => showTab("sites"), "Find metal anchoring sites"),
     tbButton("calc", "Set up job", "calc", () => showTab("calc"), "Write calculation inputs"),
@@ -422,6 +435,11 @@ function renderToolbarState() {
   $("#tb-undo").disabled = !S.undo.length;
   $("#tb-redo").disabled = !S.redo.length;
   $("#element-chip").textContent = S.element;
+  $("#st-mode").textContent = ({ select: "Select", measure: "Measure", add: "Add atom", paint: "Change element", erase: "Delete" })[S.mode];
+  if (!msgTimer) $("#st-msg").textContent = hintText();
+}
+
+function hintText() {
   const hints = {
     select: "Left-drag rotates, right-drag or Ctrl-drag pans, wheel zooms. Click atoms to select them.",
     measure: "Click two atoms for a distance, three for an angle, four for a dihedral.",
@@ -429,8 +447,7 @@ function renderToolbarState() {
     paint: `Click atoms to change them into ${S.element}.`,
     erase: "Click atoms to delete them. Undo with Ctrl+Z.",
   };
-  $("#hint").textContent = hints[S.mode];
-  $("#st-mode").textContent = `Mode: ${({ select: "Select", measure: "Measure", add: "Add atom", paint: "Change element", erase: "Delete" })[S.mode]}`;
+  return S.model ? hints[S.mode] : "Ready";
 }
 
 function setMode(m) { S.mode = m; S.picks = []; renderToolbarState(); renderMeasure(); draw(); }
@@ -466,6 +483,9 @@ const MENUS = () => [
     ["Remove unit cell", () => edit("remove_cell")],
     ["Wrap atoms into cell", () => edit("wrap")],
     ["Center structure", () => edit("center")],
+    ["-"],
+    ["COF / MOF builder…", () => typeof openBuilder === "function" && openBuilder("framework")],
+    ["Polymer builder…", () => typeof openBuilder === "function" && openBuilder("polymer")],
   ]],
   ["View", [
     ["Ball and stick", () => setStyle("ballstick")],
@@ -476,8 +496,8 @@ const MENUS = () => [
     [`${S.labels ? "Hide" : "Show"} atom labels`, () => { S.labels = !S.labels; renderToolbarState(); draw(); }],
     [`${S.showCell ? "Hide" : "Show"} unit cell`, () => { S.showCell = !S.showCell; renderToolbarState(); draw(); }],
     [`${S.ghosts ? "Hide" : "Show"} atoms bonded across the cell edge`, () => { S.ghosts = !S.ghosts; draw(); }],
-    [`${S.light ? "Dark" : "Light"} background`, () => { S.light = !S.light; setBackground(); }],
-    ["Fit to window", () => { V.zoomTo(); V.render(); }, "F"],
+    [`${S.light ? "Black" : "White"} background`, () => { S.light = !S.light; setBackground(); }],
+    ["Fit to window", () => { fitView(); }, "F"],
     ["-"],
     ["Look down a", () => lookDown(0)], ["Look down b", () => lookDown(1)], ["Look down c", () => lookDown(2)],
   ]],
@@ -490,6 +510,7 @@ const MENUS = () => [
   ]],
   ["Results", [
     ["Open output file…", () => { showTab("results"); $("#result-in").click(); }],
+    ...(typeof openDoctor === "function" ? [["Error doctor (why did my run fail?)…", () => openDoctor()]] : []),
     ["Free-energy diagram", () => showTab("results")],
   ]],
   ["Tools", [
@@ -497,8 +518,16 @@ const MENUS = () => [
     ["-"],
     ["How to cite the tools…", () => citeAllDialog()],
   ]],
+  ["Server", [
+    ["Open the Server window", () => showServer(true)],
+    ["Connect to a server…", () => { showServer(true); serverDialog(); }],
+    ["Submit this job to the cluster…", () => submitJob()],
+    ["-"],
+    ["Known hosts…", () => knownHostsDialog()],
+  ]],
   ["Help", [
-    ["User guide (with pictures)", openUserGuide],
+    ["User guide", openUserGuide],
+    ["Video tutorials", videosDialog],
     ["Getting started", helpDialog],
     ["Mouse and keyboard", keysDialog],
     ["About Reticore Studio", aboutDialog],
@@ -557,7 +586,7 @@ function lookDown(k) {
   else { const th = Math.atan2(s, c) / 2; q = [...ax.map((x) => (x / s) * Math.sin(th)), Math.cos(th)]; }
   const view = V.getView();
   V.setView([view[0], view[1], view[2], view[3], q[0], q[1], q[2], q[3]]);
-  V.zoomTo(); V.render();
+  fitView();
 }
 
 // ------------------------------------------------------------------ dialogs
@@ -700,13 +729,13 @@ const PT = "H,1,1 He,1,18 Li,2,1 Be,2,2 B,2,13 C,2,14 N,2,15 O,2,16 F,2,17 Ne,2,
 // atomic numbers: fix up the f-block ordering
 (() => { const order = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U".split(" "); PT.forEach((e) => (e.z = order.indexOf(e.el) + 1)); })();
 function ptColor(e) {
-  if (["H", "C", "N", "O", "P", "S", "Se"].includes(e.el)) return "#2b5d55";
-  if (["F", "Cl", "Br", "I", "At"].includes(e.el)) return "#2d4f6b";
-  if (e.col === 18) return "#3c3a5e";
-  if (e.col <= 2 && e.el !== "H") return "#5e3a3a";
-  if (e.row >= 9) return "#4d4a2c";
-  if (e.col >= 3 && e.col <= 12) return "#5a4630";
-  return "#3a4552";
+  if (["H", "C", "N", "O", "P", "S", "Se"].includes(e.el)) return "#c8f0c0";
+  if (["F", "Cl", "Br", "I", "At"].includes(e.el)) return "#c6e2ff";
+  if (e.col === 18) return "#e2d4f7";
+  if (e.col <= 2 && e.el !== "H") return "#ffd2c8";
+  if (e.row >= 9) return "#f4f0b8";
+  if (e.col >= 3 && e.col <= 12) return "#ffe7b8";
+  return "#dcdcdc";
 }
 function periodicTable(onPick, title = "Choose an element") {
   const grid = h("div", { class: "ptable" });
@@ -715,7 +744,7 @@ function periodicTable(onPick, title = "Choose an element") {
     const b = h("button", { class: e.el === S.element ? "cur" : "", style: `grid-row:${e.row};grid-column:${e.col};background:${ptColor(e)}`, title: e.el, onclick: () => { close(); onPick(e.el); } }, h("small", {}, e.z), h("b", {}, e.el));
     grid.append(b);
   }
-  const legend = h("div", { class: "pt-legend" }, ...[["#2b5d55", "nonmetals"], ["#2d4f6b", "halogens"], ["#5a4630", "transition metals"], ["#5e3a3a", "alkali / alkaline earth"], ["#3a4552", "main-group metals, metalloids"], ["#4d4a2c", "lanthanides, actinides"]].map(([c, t]) => h("span", {}, h("span", { class: "dot", style: `background:${c}` }), t)));
+  const legend = h("div", { class: "pt-legend" }, ...[["#c8f0c0", "nonmetals"], ["#c6e2ff", "halogens"], ["#ffe7b8", "transition metals"], ["#ffd2c8", "alkali / alkaline earth"], ["#dcdcdc", "main-group metals, metalloids"], ["#f4f0b8", "lanthanides, actinides"]].map(([c, t]) => h("span", {}, h("span", { class: "dot", style: `background:${c}` }), t)));
   close = modal(title, h("div", {}, grid, legend), [["Cancel", null]]);
 }
 
@@ -726,14 +755,60 @@ async function openUserGuide() {
   window.open(USER_GUIDE_URL, "_blank", "noopener");
 }
 
+// Video tutorials on YouTube. Fill in each url once the video is public;
+// entries without one are listed as coming soon.
+const VIDEO_PLAYLIST_URL = "";
+const VIDEO_TUTORIALS = [
+  ["Getting started", [
+    ["Reticore Studio in five minutes", ""],
+  ]],
+  ["Input files, explained", [
+    ["VASP: INCAR, POSCAR, KPOINTS", ""],
+    ["Quantum ESPRESSO", ""],
+    ["CP2K", ""],
+    ["ORCA", ""],
+    ["Gaussian", ""],
+    ["GAMESS", ""],
+  ]],
+  ["Tools inside the Studio", [
+    ["reticore", ""],
+    ["FrameGap", ""],
+    ["FrameFlaw", ""],
+    ["MXHetero", ""],
+    ["OpenFrameCat", ""],
+  ]],
+  ["Molecules", [
+    ["Conformer search, chirality and ECD/VCD", ""],
+  ]],
+];
+
+function videosDialog() {
+  const body = h("div", { class: "help", style: "max-width:520px" },
+    h("p", {}, "Short videos that walk through the Studio on real examples. They open in your browser."));
+  for (const [group, list] of VIDEO_TUTORIALS) {
+    body.append(h("h4", {}, group));
+    const ul = h("ul", { class: "video-list" });
+    for (const [title, url] of list) {
+      ul.append(h("li", {}, url
+        ? h("a", { href: "#", onclick: (e) => { e.preventDefault(); openExternal(url); } }, `▶ ${title}`)
+        : h("span", { class: "muted" }, `${title} (coming soon)`)));
+    }
+    body.append(ul);
+  }
+  const buttons = [["Close", null]];
+  if (VIDEO_PLAYLIST_URL) buttons.unshift(["Open the YouTube playlist", () => openExternal(VIDEO_PLAYLIST_URL), true]);
+  modal("Video tutorials", body, buttons);
+}
+
 function helpDialog() {
   modal("Getting started", h("div", { class: "help", style: "max-width:560px" },
-    h("p", {}, "Reticore Studio works entirely with the mouse: menus at the top, tools in the toolbar, and four panels on the right."),
+    h("p", {}, "The usual order of work is below. Each step has its own tab on the right."),
     h("h4", {}, "1. Get a structure"), h("p", {}, "File > Open reads CIF, XYZ, POSCAR, PDB, Gaussian and Quantum ESPRESSO files. File > Examples has a porphine and a bipyridine framework. To draw a molecule, choose an element and use the Add atom tool."),
     h("h4", {}, "2. Edit it"), h("p", {}, "Select atoms by clicking (Shift adds more). Build menu: change elements, add hydrogens, set a bond length, make a supercell, set the cell or put a molecule in a box. Every step can be undone."),
     h("h4", {}, "3. Find sites"), h("p", {}, "The Sites panel finds N4 pockets, N2 chelates and open metal sites. Click a marker, place a metal, then add an adsorbate."),
-    h("h4", {}, "4. Set up a calculation"), h("p", {}, "The Calculation panel writes complete inputs for VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS. Preview the files, then save the job folder as a zip."),
-    h("h4", {}, "5. Look at results"), h("p", {}, "Open an output file to see the energy, convergence and, for TD-DFT runs, the UV-Vis spectrum. The free-energy panel draws reaction diagrams and the limiting potential.")),
+    h("h4", {}, "4. Set up a calculation"), h("p", {}, "The Calculation panel writes complete inputs for VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS. Preview the files, then save the job folder as a zip. Tick Add submit script to include a SLURM, PBS or SGE script for your cluster; save the cluster as a profile to fill it in once."),
+    h("h4", {}, "5. Look at results"), h("p", {}, "Open an output file to see the energy, convergence and, for TD-DFT runs, the UV-Vis spectrum. The free-energy panel draws reaction diagrams and the limiting potential."),
+    h("h4", {}, "6. Work on your cluster"), h("p", {}, "The Server button at the top right connects to your cluster over SSH: move files between this computer and the cluster, open terminals, submit the current job with Submit to server, and watch your queue. Passwords are only ever kept in the system keychain.")),
     [["Open the full user guide", openUserGuide, true], ["Close", null]]);
 }
 function keysDialog() {
@@ -743,7 +818,7 @@ function keysDialog() {
 function aboutDialog() {
   modal("About Reticore Studio", h("div", { style: "max-width:460px" },
     h("p", {}, `Reticore Studio ${S.info.version}, using reticore ${S.info.reticore}.`),
-    h("p", { class: "muted" }, "A point-and-click workbench for building framework and molecular models, finding metal sites, writing calculation inputs and reading results."),
+    h("p", { class: "muted" }, "Building framework and molecular models, finding metal sites, writing calculation inputs and reading results."),
     h("p", { class: "muted small" }, "3D graphics by 3Dmol.js (BSD-3-Clause). Chemistry by reticore and ASE."),
     h("p", { class: "muted small" }, "The Tools tab embeds FrameGap, FrameFlaw, MXHetero and OpenFrameCat. Each has its own DOI: use Tools > How to cite the tools.")));
 }
@@ -755,7 +830,7 @@ async function findSites() {
   const r = await api("/api/sites", { structure: structure(), kinds });
   S.sites = r.sites; S.siteSel = r.sites.length ? 0 : null;
   renderSites(); draw();
-  toast(r.sites.length ? `Found ${r.sites.length} distinct site(s)` : "No sites found", r.sites.length ? "" : "warn");
+  toast(r.sites.length ? `${r.sites.length} site${r.sites.length > 1 ? "s" : ""} found` : "No sites found", r.sites.length ? "" : "warn");
 }
 function clearSites() { S.sites = []; S.siteSel = null; renderSites(); draw(); }
 function selectSite(k) { S.siteSel = k; renderSites(); draw(); }
@@ -813,9 +888,9 @@ function renderProgramGrid() {
   g.innerHTML = "";
   const periodic = S.model && S.model.pbc.some(Boolean);
   for (const [k, p] of Object.entries(S.info.programs)) {
-    const fits = !S.model || p.periodic === periodic || !p.periodic;
-    g.append(h("div", { class: `prog ${S.program === k ? "sel" : ""} ${fits ? "" : "disabled"}`, title: fits ? "" : "Needs a periodic cell: use Build > Put molecule in a box", onclick: () => { S.program = k; S.files = null; renderCalcForm(); } },
-      h("b", {}, p.label), h("span", {}, p.periodic ? "periodic, plane waves" : "molecules and clusters")));
+    const fits = !S.model || p.any || p.periodic === periodic || !p.periodic;
+    g.append(h("div", { class: `prog ${S.program === k ? "sel" : ""} ${fits ? "" : "disabled"}`, title: fits ? "" : "Needs a periodic cell: use Build > Put molecule in a box", onclick: () => { S.program = k; S.files = null; renderFiles(); renderCalcForm(); } },
+      h("b", {}, p.label), h("span", {}, p.subtitle || (p.periodic ? "periodic, plane waves" : "molecules and clusters"))));
   }
 }
 
@@ -825,6 +900,15 @@ function renderCalcForm() {
   const f = $("#calc-form");
   f.innerHTML = "";
   const p = S.info.programs[S.program];
+  const head = $("#calc-settings-h");
+  if (head) { head.dataset.help = `calculation.${S.program}`; applyHelp(head.parentElement); }
+  if (p.kind === "schema") {
+    renderSchemaForm(p, f);
+    const notes = $("#calc-notes");
+    notes.innerHTML = "";
+    schemaNotes(p, notes);
+    return;
+  }
   const bind = (key, input, conv = (x) => x) => {
     if (input.type === "checkbox") { input.checked = !!calcState[key]; input.addEventListener("change", () => (calcState[key] = input.checked)); }
     else { input.value = calcState[key] ?? ""; input.addEventListener("input", () => (calcState[key] = conv(input.value))); }
@@ -844,6 +928,7 @@ function renderCalcForm() {
       f.append(field("Run type", bind("run_type", rt)), field("Cutoff (Ry)", bind("cutoff", h("input", { type: "number", step: 50 }))));
     }
     if (S.program === "qe") f.append(field("Relax geometry", bind("relax", h("input", { type: "checkbox" }))));
+    if (S.program === "vasp") renderPotcarPanel(f);
   } else {
     const d = CALC_DEFAULTS[S.program];
     if (!calcState.method || !calcState._prog || calcState._prog !== S.program) { calcState.method = d.method; calcState.basis = d.basis; calcState._prog = S.program; }
@@ -871,17 +956,22 @@ function renderCalcForm() {
   }
   if (S.model && p.periodic && !S.model.pbc.some(Boolean)) notes.append(h("div", { class: "msg warn" }, `${p.label} needs a periodic cell. Use Build > Put molecule in a box first.`));
   if (S.model && !p.periodic && S.model.pbc.some(Boolean)) notes.append(h("div", { class: "msg warn" }, "This is a periodic structure; molecular codes will treat it as an isolated cluster. Cut a cluster first for real use."));
+  renderClusterForm();
 }
 
 function calcOptions() {
+  if (S.info.programs[S.program]?.kind === "schema") return schemaOptions();
   const o = { ...calcState };
   delete o._prog;
+  if (S.program === "vasp" && o.potcar) o.potcar_choice = { ...PC.choice };
+  else delete o.potcar;
   // The method and basis fields belong to the molecular codes. CP2K has no basis
   // field, so never send it a molecular basis set such as def2-SVP.
   if (S.info.programs[S.program]?.periodic) { delete o.basis; delete o.method; }
   if (o.metal_index !== "" && o.metal_index != null) o.metal_index = +o.metal_index - 1; else o.metal_index = null;
   o.kpts = o.kpts ? String(o.kpts).trim().split(/[\s,x]+/).map(Number) : null;
   if (o.kpts && o.kpts.length !== 3) o.kpts = null;
+  if (cluster.enabled && S.info.cluster_programs?.[S.program]) o.cluster = clusterProfile();
   return o;
 }
 
@@ -908,34 +998,166 @@ async function saveInputs() {
   await saveFile(r.filename, r.content_b64);
 }
 
+// ------------------------------------------------------------------ cluster job script
+// Cluster settings are saved as named profiles on this computer (the server
+// keeps them in the user's settings folder), so each cluster is filled in once.
+const cluster = { enabled: false, saved: { last: null, profiles: [] }, p: null };
+
+async function loadClusters() {
+  try { cluster.saved = await api("/api/clusters", undefined, { quiet: true }); } catch { return; }
+  const last = cluster.saved.profiles.find((x) => x.name === cluster.saved.last);
+  if (last) { cluster.p = structuredClone(last); cluster.enabled = true; }
+  renderClusterForm();
+}
+
+function clusterProfile() {
+  const p = cluster.p;
+  return { ...p, nodes: +p.nodes || 1, cores: +p.cores || 1, mem_gb: +p.mem_gb || 1 };
+}
+
+function renderClusterForm() {
+  const f = $("#cluster-form");
+  if (!f || !S.info) return;
+  if (!cluster.p) cluster.p = structuredClone(S.info.cluster_defaults);
+  const p = cluster.p;
+  p.executables ||= {}; p.program_modules ||= {};
+  const prog = S.program, spec = S.info.cluster_programs?.[prog];
+  f.innerHTML = "";
+  $("#cluster-notes").innerHTML = "";
+  const on = h("input", { type: "checkbox" });
+  on.checked = cluster.enabled;
+  on.addEventListener("change", () => { cluster.enabled = on.checked; renderClusterForm(); });
+  f.append(field("Add submit script", on));
+  if (!spec) { f.append(h("p", { class: "muted small" }, "No cluster script for this program yet.")); return; }
+  if (!cluster.enabled) return;
+
+  const bind = (obj, key, input) => {
+    input.value = obj[key] ?? "";
+    input.addEventListener("input", () => { obj[key] = input.value; renderClusterSummary(); });
+    return input;
+  };
+  const pick = h("select", {}, h("option", { value: "" }, "New profile…"),
+    ...cluster.saved.profiles.map((x) => h("option", { value: x.name }, x.name)));
+  pick.value = cluster.saved.profiles.some((x) => x.name === p.name) ? p.name : "";
+  pick.addEventListener("change", () => {
+    const sel = cluster.saved.profiles.find((x) => x.name === pick.value);
+    cluster.p = structuredClone(sel || { ...S.info.cluster_defaults, name: "" });
+    renderClusterForm();
+  });
+  const sched = h("select", {}, ...Object.entries(S.info.schedulers).map(([k, label]) => h("option", { value: k }, label)));
+  const mpi = h("select", {}, ...[["auto", "auto (srun on SLURM, else mpirun)"], ["srun", "srun"], ["mpirun", "mpirun"]].map(([k, l]) => h("option", { value: k }, l)));
+  const ta = (obj, key, ph) => bind(obj, key, h("textarea", { rows: 2, placeholder: ph, spellcheck: "false" }));
+  const top = (label, input) => { const r = field(label, input); r.classList.add("top"); return r; };
+  sched.addEventListener("change", () => renderClusterForm());
+  f.append(
+    field("Profile", pick),
+    field("Profile name", bind(p, "name", h("input", { placeholder: "e.g. Hawk" }))),
+    field("Scheduler", bind(p, "scheduler", sched)),
+    field(p.scheduler === "slurm" ? "Partition" : "Queue", bind(p, "partition", h("input", { placeholder: "default" }))),
+    field("Account / project", bind(p, "account", h("input", { placeholder: "none" }))),
+    field("Nodes", bind(p, "nodes", h("input", { type: "number", min: 1 }))),
+    field("Cores per node", bind(p, "cores", h("input", { type: "number", min: 1 }))),
+    field("Memory per node (GB)", bind(p, "mem_gb", h("input", { type: "number", min: 1, step: "any" }))),
+    field("Wall time", bind(p, "walltime", h("input", { placeholder: "HH:MM:SS or D-HH:MM:SS" }))),
+  );
+  if (spec.layout === "mpi") f.append(field("MPI launcher", bind(p, "mpi", mpi)));
+  if (p.scheduler === "sge") f.append(field("Parallel env.", bind(p, "pe", h("input", { placeholder: "smp" }))));
+  if (prog === "gamess") f.append(field("GAMESS version", bind(p, "gamess_version", h("input", { placeholder: "00" }))));
+  f.append(
+    field(`${spec.label} executable`, bind(p.executables, prog, h("input", { placeholder: spec.exe }))),
+    top(`Modules for ${spec.label}`, ta(p.program_modules, prog, `module load ${prog}`)),
+    top("Modules for every job", ta(p, "modules", "module purge")),
+    top("Other setup lines", ta(p, "setup", "ulimit -s unlimited")),
+    top("Extra scheduler lines", ta(p, "directives", p.scheduler === "slurm" ? "#SBATCH --qos=normal" : p.scheduler === "sge" ? "#$ -l h=node01" : "#PBS -l place=scatter")),
+    field("E-mail when done", bind(p, "email", h("input", { placeholder: "none" }))),
+    h("div", { class: "btn-row" },
+      h("button", { class: "btn", onclick: saveClusterProfile }, "Save profile"),
+      h("button", { class: "btn primary", onclick: () => submitJob(), title: "Upload the job folder to a connected server and submit it" }, "Submit to server…"),
+      cluster.saved.profiles.some((x) => x.name === p.name) ? h("button", { class: "btn", onclick: deleteClusterProfile }, "Delete profile") : null),
+  );
+  renderClusterSummary();
+}
+
+function renderClusterSummary() {
+  const n = $("#cluster-notes");
+  if (!n || !cluster.enabled || !cluster.p) return;
+  const spec = S.info.cluster_programs?.[S.program];
+  if (!spec) return;
+  const p = clusterProfile();
+  const nodes = spec.layout === "mpi" ? p.nodes : 1;
+  const perCore = Math.floor((p.mem_gb * 1024) / p.cores);
+  const lines = [`The job asks for ${nodes} node(s) × ${p.cores} cores and ${p.mem_gb} GB per node; the script is saved in the job folder.`];
+  if (spec.layout !== "mpi" && p.nodes > 1) lines.push(`${spec.label} runs on one node, so only 1 node is requested.`);
+  if (S.program === "orca") lines.push(`The input gets %pal nprocs ${p.cores} and %maxcore ${Math.max(100, Math.floor(perCore * 0.75))} MB (75 % of the memory per core).`);
+  if (S.program === "gaussian") lines.push(`The input gets %nprocshared=${p.cores} and %mem=${Math.max(100, Math.floor(p.mem_gb * 1024 * 0.85))}MB (85 % of the request).`);
+  if (S.program === "gamess") lines.push(`The input gets MWORDS=${Math.max(1, Math.floor(perCore * 0.75 / 8))} per process.`);
+  if (["orca", "gaussian"].includes(S.program)) lines.push("The CPU cores field above is replaced by the cores asked for here.");
+  n.innerHTML = "";
+  lines.forEach((t) => n.append(h("div", { class: "msg" }, t)));
+}
+
+async function saveClusterProfile() {
+  if (!cluster.p.name?.trim()) { toast("Give the profile a name first", "warn"); return; }
+  cluster.saved = await api("/api/clusters", { profile: clusterProfile() });
+  toast(`Saved cluster profile ${cluster.p.name}`);
+  renderClusterForm();
+}
+
+async function deleteClusterProfile() {
+  cluster.saved = await api(`/api/clusters/${encodeURIComponent(cluster.p.name)}`, null, { method: "DELETE" });
+  cluster.p = structuredClone(S.info.cluster_defaults);
+  renderClusterForm();
+}
+
 // ------------------------------------------------------------------ results
+const resultFiles = new WeakMap();  // parsed result -> the file it came from (publication figures)
 $("#result-in").addEventListener("change", async (e) => {
-  const f = e.target.files[0];
+  const files = [...e.target.files];
   e.target.value = "";
-  if (!f) return;
-  const fd = new FormData(); fd.append("file", f);
-  S.result = await api("/api/result", fd);
+  if (!files.length) return;
+  const out = [];
+  let lastFile = null;
+  for (const f of files) {
+    const fd = new FormData(); fd.append("file", f);
+    try { const r = await api("/api/result", fd); resultFiles.set(r, f); out.push(r); lastFile = f; } catch (err) { /* toast already shown */ }
+  }
+  if (!out.length) return;
+  S.results = out;
+  S.result = out[out.length - 1];
+  S.resultFile = lastFile;
   renderResult();
 });
 
 function renderResult() {
-  const box = $("#result-view"), r = S.result;
+  const box = $("#result-view");
   box.innerHTML = "";
-  if (!r) return;
+  for (const r of S.results || (S.result ? [S.result] : [])) renderOneResult(box, r);
+}
+function renderOneResult(box, r) {
+  const stem = (r.filename || "result").replace(/\.[^.]+$/, "");
   const sec = h("div", { class: "section" });
-  sec.append(h("h3", {}, r.filename, h("span", { class: `badge ${r.converged ? "ok" : "bad"}` }, r.converged ? "converged" : "not converged")));
+  const conv = r.kind === "bands" || r.kind === "dos" ? null : r.converged;
+  sec.append(h("h3", {}, r.filename, conv == null ? h("span", { class: "badge ok" }, r.kind) : h("span", { class: `badge ${conv ? "ok" : "bad"}` }, conv ? "converged" : "not converged")));
   const kv = h("div", { class: "kv" });
-  const rows = [["Program", r.program || r.code], ["Energy", r.energy != null ? `${fmt(r.energy, 6)} eV` : "–"]];
-  if (r.energy != null) rows.push(["", `${fmt(r.energy / 27.211386, 8)} Eh`]);
+  const rows = [["Program", r.program || r.code]];
+  if (r.energy != null || !["bands", "dos"].includes(r.kind)) rows.push(["Energy", r.energy != null ? `${fmt(r.energy, 6)} eV` : "–"]);
+  if (r.energy != null && r.energy_hartree == null) rows.push(["", `${fmt(r.energy / 27.211386, 8)} Eh`]);
   if (r.max_force != null) rows.push(["Max force", `${fmt(r.max_force, 4)} eV/Å`]);
   if (r.magnetization != null) rows.push(["Magnetisation", `${fmt(r.magnetization, 3)} μB`]);
   if (r.n_ionic_steps != null) rows.push(["Ionic steps", r.n_ionic_steps]);
   if (r.formula) rows.push(["Formula", r.formula]);
+  rows.push(...extraRows(r));
   for (const [k, v] of rows) kv.append(h("div", {}, k), h("div", {}, String(v)));
   sec.append(kv);
   for (const m of r.messages || []) sec.append(h("div", { class: "msg warn" }, m));
-  if (r.structure) sec.append(h("div", { class: "btn-row" }, h("button", { class: "btn", onclick: () => { setModel(r.structure); draw(true); } }, "Show final geometry in 3D")));
+  const row = h("div", { class: "btn-row" });
+  if (r.structure) row.append(h("button", { class: "btn", onclick: () => { setModel(r.structure); draw(true); } }, "Show final geometry in 3D"));
+  row.append(h("button", { class: "btn", onclick: () => { if (resultFiles.has(r)) S.resultFile = resultFiles.get(r); figFromResultFile().catch(() => {}); }, title: "Spectra and convergence from this file, styled for a journal" }, "Publication figure…"));
+  sec.append(row);
   box.append(sec);
+  for (const c of r.charts || []) box.append(chartSection(c, stem));
+  for (const t of r.tables || []) box.append(tableSection(t, stem));
+  if (!r.spectrum && r.excitations?.length) box.append(excitationTable(r.excitations));
 
   if (r.spectrum && r.excitations?.length) {
     const sp = h("div", { class: "section" }, h("h3", {}, "UV-Vis spectrum (TD-DFT)"));
@@ -981,10 +1203,10 @@ function spectrumChart(spec, exc) {
   s.append(svg("text", { x: 12, y: (T + H - B) / 2, transform: `rotate(-90 12 ${(T + H - B) / 2})`, "text-anchor": "middle" }, "absorbance (arb.)"));
   for (const e of exc) {
     if (e.wavelength_nm < x0 || e.wavelength_nm > x1 || !e.f_osc) continue;
-    s.append(svg("line", { x1: X(e.wavelength_nm), x2: X(e.wavelength_nm), y1: H - B, y2: H - B - (e.f_osc / fmax) * (H - T - B) * 0.9, stroke: "#e9a23b", "stroke-width": 1.5 }));
+    s.append(svg("line", { x1: X(e.wavelength_nm), x2: X(e.wavelength_nm), y1: H - B, y2: H - B - (e.f_osc / fmax) * (H - T - B) * 0.9, stroke: "#d62728", "stroke-width": 1.2 }));
   }
   const d = xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join("");
-  s.append(svg("path", { d, fill: "none", stroke: "#33b8a5", "stroke-width": 2 }));
+  s.append(svg("path", { d, fill: "none", stroke: "#1f4e9c", "stroke-width": 1.5 }));
   return s;
 }
 
@@ -1012,13 +1234,15 @@ async function drawFed() {
   const energies = {}, gas = {};
   for (const i of $$("#fed-energies input")) { if (i.value === "") { toast(`Enter the energy for ${i.dataset.key}`, "warn"); return; } energies[i.dataset.key] = +i.value; }
   for (const i of $$("#fed-gas input")) gas[i.dataset.gas] = +i.value;
-  const r = await api("/api/fed", { pathway: $("#fed-path").value, energies, gas, U: +$("#fed-U").value, pH: +$("#fed-pH").value });
+  const req = { pathway: $("#fed-path").value, energies, gas, U: +$("#fed-U").value, pH: +$("#fed-pH").value };
+  const r = await api("/api/fed", req);
   const out = $("#fed-out");
   out.innerHTML = "";
   out.append(fedChart(r.diagram));
   const kv = h("div", { class: "kv", style: "margin-top:6px" }, h("div", {}, "Limiting potential"), h("div", {}, `${fmt(r.U_L, 3)} V`), h("div", {}, "Limiting step"), h("div", {}, r.potential_determining_step));
   if (r.max_chemical_step != null) kv.append(h("div", {}, "Largest chemical step"), h("div", {}, `${fmt(r.max_chemical_step, 3)} eV`));
   out.append(kv);
+  out.append(h("div", { class: "btn-row" }, h("button", { class: "btn", onclick: () => figFromFed(req).catch(() => {}) }, "Publication figure…")));
 }
 function fedChart(diag) {
   const W = 340, H = 210, L = 40, R = 10, T = 14, B = 34;
@@ -1031,9 +1255,9 @@ function fedChart(diag) {
   s.append(svg("text", { x: 11, y: (T + H - B) / 2, transform: `rotate(-90 11 ${(T + H - B) / 2})`, "text-anchor": "middle" }, "ΔG (eV)"));
   diag.forEach(([label, v], i) => {
     const xa = L + i * slot + (slot - w) / 2, xb = xa + w;
-    if (i) { const pv = diag[i - 1][1], px = L + (i - 1) * slot + (slot - w) / 2 + w; s.append(svg("line", { x1: px, x2: xa, y1: Y(pv), y2: Y(v), stroke: "#8b9aab", "stroke-dasharray": "3 3" })); }
-    s.append(svg("line", { x1: xa, x2: xb, y1: Y(v), y2: Y(v), stroke: "#33b8a5", "stroke-width": 3 }));
-    s.append(svg("text", { x: (xa + xb) / 2, y: Y(v) - 5, "text-anchor": "middle", style: "fill:#dfe6ee" }, v.toFixed(2)));
+    if (i) { const pv = diag[i - 1][1], px = L + (i - 1) * slot + (slot - w) / 2 + w; s.append(svg("line", { x1: px, x2: xa, y1: Y(pv), y2: Y(v), stroke: "#808080", "stroke-dasharray": "3 3" })); }
+    s.append(svg("line", { x1: xa, x2: xb, y1: Y(v), y2: Y(v), stroke: "#000000", "stroke-width": 2.5 }));
+    s.append(svg("text", { x: (xa + xb) / 2, y: Y(v) - 5, "text-anchor": "middle", style: "fill:#1a1a1a" }, v.toFixed(2)));
     s.append(svg("text", { x: (xa + xb) / 2, y: H - B + 14, "text-anchor": "middle" }, label));
   });
   return s;
@@ -1060,6 +1284,10 @@ $$("#tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.da
 
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input, select, textarea")) return;
+  if (document.getElementById("app").classList.contains("server")) {  // keys belong to the Server window
+    if (e.key === "Escape") $("#modal-back").classList.remove("open");
+    return;
+  }
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redoAct() : undo(); }
   else if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); redoAct(); }
@@ -1068,7 +1296,7 @@ document.addEventListener("keydown", (e) => {
   else if (mod && e.key.toLowerCase() === "a") { e.preventDefault(); if (S.model) { S.model.symbols.forEach((_, i) => S.sel.add(i)); draw(); renderSelection(); renderAtomTable(); } }
   else if (e.key === "Delete" || e.key === "Backspace") { if (S.sel.size) deleteSelected(); }
   else if (e.key === "Escape") { $("#modal-back").classList.remove("open"); closeMenus(); clearSelection(); setMode("select"); }
-  else if (e.key === "f" || e.key === "F") { V.zoomTo(); V.render(); }
+  else if (e.key === "f" || e.key === "F") { fitView(); }
   else if ("12345".includes(e.key) && !mod) setMode(["select", "measure", "add", "paint", "erase"][+e.key - 1]);
 });
 
@@ -1082,7 +1310,9 @@ async function start() {
   buildMenus();
   $("#ads-name").append(...S.info.adsorbates.map((a) => h("option", { value: a }, a)));
   renderFedForm();
+  loadHelp();
   render();
+  loadClusters();
   setMode("select");
   api("/api/ready", {}, { quiet: true }).catch(() => {});
   startTools();

@@ -1,0 +1,1 @@
+VASP: NiO slab, electronic steps hit NELM = 60 every ionic step

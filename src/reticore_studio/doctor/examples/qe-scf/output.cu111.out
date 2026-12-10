@@ -1,0 +1,724 @@
+     Program PWSCF v.7.2 starts on  9Dec2026 at 10: 2:12
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+
+     Parallel version (MPI), running on    32 processors
+
+     bravais-lattice index     =            0
+     number of atoms/cell      =           24
+     number of electrons       =       264.00
+     Kohn-Sham states=          158
+     kinetic-energy cutoff     =      45.0000  Ry
+     charge density cutoff     =     360.0000  Ry
+     convergence threshold     =      1.0E-08
+     mixing beta               =       0.7000
+     number of iterations used =            8  plain     mixing
+
+     Self-consistent Calculation
+     iteration #  1     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.0719313 Ry
+     estimated scf accuracy    <       0.0371112 Ry
+
+     iteration #  2     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.1438623 Ry
+     estimated scf accuracy    <       0.0742212 Ry
+
+     iteration #  3     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.2157933 Ry
+     estimated scf accuracy    <       0.1113312 Ry
+
+     iteration #  4     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.2877243 Ry
+     estimated scf accuracy    <       0.1484412 Ry
+
+     iteration #  5     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.3596553 Ry
+     estimated scf accuracy    <       0.1855512 Ry
+
+     iteration #  6     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.4315863 Ry
+     estimated scf accuracy    <       0.2226612 Ry
+
+     iteration #  7     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.5035173 Ry
+     estimated scf accuracy    <       0.2597012 Ry
+
+     iteration #  8     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.5754483 Ry
+     estimated scf accuracy    <       0.2968112 Ry
+
+     iteration #  9     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.6473793 Ry
+     estimated scf accuracy    <       0.3330212 Ry
+
+     iteration # 10     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.7193003 Ry
+     estimated scf accuracy    <       0.3701312 Ry
+
+     iteration # 11     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.7912313 Ry
+     estimated scf accuracy    <       0.4072412 Ry
+
+     iteration # 12     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.8631623 Ry
+     estimated scf accuracy    <       0.4443512 Ry
+
+     iteration # 13     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.9350933 Ry
+     estimated scf accuracy    <       0.4814612 Ry
+
+     iteration # 14     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.0070243 Ry
+     estimated scf accuracy    <       0.5185012 Ry
+
+     iteration # 15     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.0789553 Ry
+     estimated scf accuracy    <       0.5556112 Ry
+
+     iteration # 16     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.1508863 Ry
+     estimated scf accuracy    <       0.5927212 Ry
+
+     iteration # 17     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.2228173 Ry
+     estimated scf accuracy    <       0.6298312 Ry
+
+     iteration # 18     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.2947483 Ry
+     estimated scf accuracy    <       0.6660412 Ry
+
+     iteration # 19     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.3666793 Ry
+     estimated scf accuracy    <       0.7031512 Ry
+
+     iteration # 20     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.4386003 Ry
+     estimated scf accuracy    <       0.7402612 Ry
+
+     iteration # 21     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.5105313 Ry
+     estimated scf accuracy    <       0.7773012 Ry
+
+     iteration # 22     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.5824623 Ry
+     estimated scf accuracy    <       0.8144112 Ry
+
+     iteration # 23     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.6543933 Ry
+     estimated scf accuracy    <       0.8515212 Ry
+
+     iteration # 24     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.7263243 Ry
+     estimated scf accuracy    <       0.8886312 Ry
+
+     iteration # 25     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.7982553 Ry
+     estimated scf accuracy    <       0.9257412 Ry
+
+     iteration # 26     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.8701863 Ry
+     estimated scf accuracy    <       0.9628512 Ry
+
+     iteration # 27     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.9421173 Ry
+     estimated scf accuracy    <       0.0000612 Ry
+
+     iteration # 28     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.0140483 Ry
+     estimated scf accuracy    <       0.0371012 Ry
+
+     iteration # 29     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.0859793 Ry
+     estimated scf accuracy    <       0.0742112 Ry
+
+     iteration # 30     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.1579003 Ry
+     estimated scf accuracy    <       0.1113212 Ry
+
+     iteration # 31     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.2298313 Ry
+     estimated scf accuracy    <       0.1484312 Ry
+
+     iteration # 32     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.3017623 Ry
+     estimated scf accuracy    <       0.1855412 Ry
+
+     iteration # 33     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.3736933 Ry
+     estimated scf accuracy    <       0.2226512 Ry
+
+     iteration # 34     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.4456243 Ry
+     estimated scf accuracy    <       0.2597612 Ry
+
+     iteration # 35     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.5175553 Ry
+     estimated scf accuracy    <       0.2968012 Ry
+
+     iteration # 36     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.5894863 Ry
+     estimated scf accuracy    <       0.3330112 Ry
+
+     iteration # 37     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.6614173 Ry
+     estimated scf accuracy    <       0.3701212 Ry
+
+     iteration # 38     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.7333483 Ry
+     estimated scf accuracy    <       0.4072312 Ry
+
+     iteration # 39     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.8052793 Ry
+     estimated scf accuracy    <       0.4443412 Ry
+
+     iteration # 40     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.8772003 Ry
+     estimated scf accuracy    <       0.4814512 Ry
+
+     iteration # 41     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.9491313 Ry
+     estimated scf accuracy    <       0.5185612 Ry
+
+     iteration # 42     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.0210623 Ry
+     estimated scf accuracy    <       0.5556012 Ry
+
+     iteration # 43     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.0929933 Ry
+     estimated scf accuracy    <       0.5927112 Ry
+
+     iteration # 44     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.1649243 Ry
+     estimated scf accuracy    <       0.6298212 Ry
+
+     iteration # 45     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.2368553 Ry
+     estimated scf accuracy    <       0.6660312 Ry
+
+     iteration # 46     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.3087863 Ry
+     estimated scf accuracy    <       0.7031412 Ry
+
+     iteration # 47     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.3807173 Ry
+     estimated scf accuracy    <       0.7402512 Ry
+
+     iteration # 48     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.4526483 Ry
+     estimated scf accuracy    <       0.7773612 Ry
+
+     iteration # 49     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.5245793 Ry
+     estimated scf accuracy    <       0.8144012 Ry
+
+     iteration # 50     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.5965003 Ry
+     estimated scf accuracy    <       0.8515112 Ry
+
+     iteration # 51     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.6684313 Ry
+     estimated scf accuracy    <       0.8886212 Ry
+
+     iteration # 52     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.7403623 Ry
+     estimated scf accuracy    <       0.9257312 Ry
+
+     iteration # 53     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.8122933 Ry
+     estimated scf accuracy    <       0.9628412 Ry
+
+     iteration # 54     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.8842243 Ry
+     estimated scf accuracy    <       0.0000512 Ry
+
+     iteration # 55     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.9561553 Ry
+     estimated scf accuracy    <       0.0371612 Ry
+
+     iteration # 56     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.0280863 Ry
+     estimated scf accuracy    <       0.0742012 Ry
+
+     iteration # 57     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.1000173 Ry
+     estimated scf accuracy    <       0.1113112 Ry
+
+     iteration # 58     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.1719483 Ry
+     estimated scf accuracy    <       0.1484212 Ry
+
+     iteration # 59     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.2438793 Ry
+     estimated scf accuracy    <       0.1855312 Ry
+
+     iteration # 60     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.3158003 Ry
+     estimated scf accuracy    <       0.2226412 Ry
+
+     iteration # 61     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.3877313 Ry
+     estimated scf accuracy    <       0.2597512 Ry
+
+     iteration # 62     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.4596623 Ry
+     estimated scf accuracy    <       0.2968612 Ry
+
+     iteration # 63     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.5315933 Ry
+     estimated scf accuracy    <       0.3330012 Ry
+
+     iteration # 64     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.6035243 Ry
+     estimated scf accuracy    <       0.3701112 Ry
+
+     iteration # 65     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.6754553 Ry
+     estimated scf accuracy    <       0.4072212 Ry
+
+     iteration # 66     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.7473863 Ry
+     estimated scf accuracy    <       0.4443312 Ry
+
+     iteration # 67     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.8193173 Ry
+     estimated scf accuracy    <       0.4814412 Ry
+
+     iteration # 68     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.8912483 Ry
+     estimated scf accuracy    <       0.5185512 Ry
+
+     iteration # 69     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.9631793 Ry
+     estimated scf accuracy    <       0.5556612 Ry
+
+     iteration # 70     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.0351003 Ry
+     estimated scf accuracy    <       0.5927012 Ry
+
+     iteration # 71     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.1070313 Ry
+     estimated scf accuracy    <       0.6298112 Ry
+
+     iteration # 72     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.1789623 Ry
+     estimated scf accuracy    <       0.6660212 Ry
+
+     iteration # 73     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.2508933 Ry
+     estimated scf accuracy    <       0.7031312 Ry
+
+     iteration # 74     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.3228243 Ry
+     estimated scf accuracy    <       0.7402412 Ry
+
+     iteration # 75     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.3947553 Ry
+     estimated scf accuracy    <       0.7773512 Ry
+
+     iteration # 76     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.4666863 Ry
+     estimated scf accuracy    <       0.8144612 Ry
+
+     iteration # 77     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.5386173 Ry
+     estimated scf accuracy    <       0.8515012 Ry
+
+     iteration # 78     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.6105483 Ry
+     estimated scf accuracy    <       0.8886112 Ry
+
+     iteration # 79     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.6824793 Ry
+     estimated scf accuracy    <       0.9257212 Ry
+
+     iteration # 80     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.7544003 Ry
+     estimated scf accuracy    <       0.9628312 Ry
+
+     iteration # 81     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.8263313 Ry
+     estimated scf accuracy    <       0.0000412 Ry
+
+     iteration # 82     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.8982623 Ry
+     estimated scf accuracy    <       0.0371512 Ry
+
+     iteration # 83     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.9701933 Ry
+     estimated scf accuracy    <       0.0742612 Ry
+
+     iteration # 84     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.0421243 Ry
+     estimated scf accuracy    <       0.1113012 Ry
+
+     iteration # 85     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.1140553 Ry
+     estimated scf accuracy    <       0.1484112 Ry
+
+     iteration # 86     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.1859863 Ry
+     estimated scf accuracy    <       0.1855212 Ry
+
+     iteration # 87     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.2579173 Ry
+     estimated scf accuracy    <       0.2226312 Ry
+
+     iteration # 88     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.3298483 Ry
+     estimated scf accuracy    <       0.2597412 Ry
+
+     iteration # 89     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.4017793 Ry
+     estimated scf accuracy    <       0.2968512 Ry
+
+     iteration # 90     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.4737003 Ry
+     estimated scf accuracy    <       0.3330612 Ry
+
+     iteration # 91     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.5456313 Ry
+     estimated scf accuracy    <       0.3701012 Ry
+
+     iteration # 92     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.2
+
+     total energy              =   -1863.6175623 Ry
+     estimated scf accuracy    <       0.4072112 Ry
+
+     iteration # 93     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.3
+
+     total energy              =   -1863.6894933 Ry
+     estimated scf accuracy    <       0.4443212 Ry
+
+     iteration # 94     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.4
+
+     total energy              =   -1863.7614243 Ry
+     estimated scf accuracy    <       0.4814312 Ry
+
+     iteration # 95     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.5
+
+     total energy              =   -1863.8333553 Ry
+     estimated scf accuracy    <       0.5185412 Ry
+
+     iteration # 96     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.6
+
+     total energy              =   -1863.9052863 Ry
+     estimated scf accuracy    <       0.5556512 Ry
+
+     iteration # 97     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.7
+
+     total energy              =   -1863.9772173 Ry
+     estimated scf accuracy    <       0.5927612 Ry
+
+     iteration # 98     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.8
+
+     total energy              =   -1863.0491483 Ry
+     estimated scf accuracy    <       0.6298012 Ry
+
+     iteration # 99     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.0
+
+     total energy              =   -1863.1210793 Ry
+     estimated scf accuracy    <       0.6660112 Ry
+
+     iteration #100     ecut=    45.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-09,  avg # of iterations =  3.1
+
+     total energy              =   -1863.1930003 Ry
+     estimated scf accuracy    <       0.7031212 Ry
+
+     End of self-consistent calculation
+
+     convergence NOT achieved after 100 iterations: stopping
+
+     Writing output data file ./out/cu111.save/

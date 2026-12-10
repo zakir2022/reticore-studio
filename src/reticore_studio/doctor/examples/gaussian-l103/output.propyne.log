@@ -1,0 +1,44 @@
+ Entering Gaussian System, Link 0=g16
+ Input=job.gjf
+ Output=job.log
+ Initial command:
+ /opt/g16/l1.exe "/scratch/Gau-21877.inp" -scrdir="/scratch/"
+ Entering Link 1 = /opt/g16/l1.exe PID=     21878.
+
+ Copyright (c) 1988-2019, Gaussian, Inc.  All Rights Reserved.
+
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.01  3-Jul-2019
+                 9-Dec-2026
+ ******************************************
+ %chk=propyne.chk
+ ----------------------
+ #p B3LYP/6-31G(d) Opt
+ ----------------------
+ 1/18=20,19=15,38=1/1,3;
+ 2/9=110,12=2,17=6,18=5,40=1/2;
+ -------
+ propyne
+ -------
+ Symbolic Z-matrix:
+ Charge = 0 Multiplicity = 1
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0        0.000000    0.000000    0.000000
+      2          6           0        1.210000    0.000000    0.000000
+      3          1           0       -1.060000    0.020000    0.000000
+      4          6           0        2.670000    0.000000    0.000000
+      5          1           0        3.050000    1.020000    0.000000
+      6          1           0        3.050000   -0.510000    0.880000
+      7          1           0        3.050000   -0.510000   -0.880000
+ ---------------------------------------------------------------------
+ Berny optimization.
+ Step number   4 out of a maximum of   38
+ Bend failed for angle     2 -     1 -     3
+ Tors failed for dihedral     4 -     2 -     1 -     3
+ FormBX had a problem.
+ Error termination via Lnk1e in /opt/g16/l103.exe at Wed Dec  9 11:20:04 2026.
+ Job cpu time:       0 days  0 hours  2 minutes 11.0 seconds.

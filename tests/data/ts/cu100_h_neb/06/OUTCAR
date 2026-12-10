@@ -1,0 +1,12 @@
+ vasp.6.4.2 18Apr23 (build Dec 01 2026) complex
+ POTCAR:    PAW_PBE Cu 22Jun2005
+ POTCAR:    PAW_PBE H 15Jun2001
+  free  energy   TOTEN  =       -45.86143400 eV
+
+  energy  without entropy=      -45.86023400  energy(sigma->0) =      -45.86023400
+  free  energy   TOTEN  =       -45.86543400 eV
+
+  energy  without entropy=      -45.86423400  energy(sigma->0) =      -45.86423400
+  free  energy   TOTEN  =       -45.86943400 eV
+
+  energy  without entropy=      -45.86823400  energy(sigma->0) =      -45.86823400

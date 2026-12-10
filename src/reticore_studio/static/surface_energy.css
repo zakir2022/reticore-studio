@@ -1,0 +1,23 @@
+/* Surface energy tab (surface_energy.js) */
+#tabs button[data-tab="surfen"] { line-height: 1.15; }
+#tab-surfen .se-hkl { display: grid; grid-template-columns: 34px 34px 34px repeat(3, auto); gap: 3px; align-items: center; }
+#tab-surfen .se-hkl input { padding: 5px 4px; text-align: center; }
+#tab-surfen .se-hkl .btn { padding: 3px 5px; }
+#tab-surfen .se-rep { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+#tab-surfen .se-term-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 3px 0; }
+#tab-surfen .se-stack-wrap { margin-top: 6px; }
+#tab-surfen .se-jobs td { white-space: nowrap; }
+#tab-surfen .se-jobs input.se-e { width: 92px; padding: 2px 4px; font-size: 12px; }
+#tab-surfen .se-jobs tr.se-bulk-row td { color: var(--accent-2); }
+#tab-surfen .se-scroll { max-height: 300px; }
+#tab-surfen .se-chart { margin-top: 10px; }
+#tab-surfen .se-chart-title { font-size: 12px; margin: 10px 0 2px; color: var(--text); }
+#tab-surfen .se-band-label { font-size: 9px; }
+#tab-surfen .se-facet { display: grid; grid-template-columns: 14px 1fr 1fr auto auto; gap: 6px; align-items: center; margin: 4px 0; }
+#tab-surfen .se-wulff-svg { cursor: grab; touch-action: none; background: #ffffff; border-radius: 6px; }
+#tab-surfen .se-wulff-label { fill: #0c1016 !important; font-size: 10px; font-weight: 600; }
+#tab-surfen .se-theory p { margin: 6px 0; line-height: 1.45; }
+#tab-surfen h3 select { font-size: 11px; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; text-transform: none; }
+#tab-surfen .se-nocase { text-transform: none; }
+#tab-surfen .se-jobs tr.se-static-row td { color: var(--muted); }
+#tab-surfen .se-note { margin-top: 6px; }

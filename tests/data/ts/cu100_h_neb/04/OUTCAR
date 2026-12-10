@@ -1,0 +1,21 @@
+ vasp.6.4.2 18Apr23 (build Dec 01 2026) complex
+ POTCAR:    PAW_PBE Cu 22Jun2005
+ POTCAR:    PAW_PBE H 15Jun2001
+  free  energy   TOTEN  =       -45.74843400 eV
+
+  energy  without entropy=      -45.74723400  energy(sigma->0) =      -45.74723400
+  NEB: projections on to tangent (spring, REAL) :   0.000100  0.160831
+  NEB: distance to prev, next image, angle between :     0.425443    0.425443  179.9
+  FORCES: max atom, RMS     0.070000    0.010000
+  free  energy   TOTEN  =       -45.75243400 eV
+
+  energy  without entropy=      -45.75123400  energy(sigma->0) =      -45.75123400
+  NEB: projections on to tangent (spring, REAL) :   0.000100  0.160831
+  NEB: distance to prev, next image, angle between :     0.425443    0.425443  179.9
+  FORCES: max atom, RMS     0.050000    0.010000
+  free  energy   TOTEN  =       -45.75643400 eV
+
+  energy  without entropy=      -45.75523400  energy(sigma->0) =      -45.75523400
+  NEB: projections on to tangent (spring, REAL) :   0.000100  0.160831
+  NEB: distance to prev, next image, angle between :     0.425443    0.425443  179.9
+  FORCES: max atom, RMS     0.030000    0.010000

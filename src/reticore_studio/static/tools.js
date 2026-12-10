@@ -100,7 +100,7 @@ function renderTool() {
     h("div", {}, h("b", {}, t.name), t.version ? h("span", { class: "badge ok", style: "margin-left:6px" }, `v${t.version}`) : h("span", { class: "badge bad", style: "margin-left:6px" }, "not installed"),
       h("div", { class: "small muted" }, t.blurb),
       h("div", { class: "small" }, "DOI ", h("a", { href: "#", onclick: (e) => { e.preventDefault(); openExternal(t.cite.url); } }, t.doi))),
-    h("button", { class: "btn small cite-btn", onclick: () => citeDialog(t.key) }, "Cite")));
+    h("div", { class: "tool-actions" }, helpBtn(`tools.${t.key}`), h("button", { class: "btn small cite-btn", onclick: () => citeDialog(t.key) }, "Cite"))));
   if (!t.available) { box.append(h("p", { class: "muted" }, `${t.name} is not installed in this copy of Reticore Studio.`)); return; }
   ({ framegap: panelFrameGap, frameflaw: panelFrameFlaw, mxhetero: panelMXHetero, openframecat: panelOpenFrameCat })[t.key](box);
 }
@@ -164,8 +164,8 @@ function edgeChart(vbm, cbm, couples) {
   s.append(svg("text", { x: 11, y: H / 2, transform: `rotate(-90 11 ${H / 2})`, "text-anchor": "middle" }, "E vs vacuum (eV)"));
   s.append(svg("rect", { x: L + 8, y: T_, width: 60, height: Y(cbm) - T_, fill: "rgba(79,163,255,.25)" }));
   s.append(svg("rect", { x: L + 8, y: Y(vbm), width: 60, height: H - B - Y(vbm), fill: "rgba(233,162,59,.25)" }));
-  s.append(svg("text", { x: L + 38, y: Y(cbm) - 4, "text-anchor": "middle", style: "fill:#dfe6ee" }, `CBM ${cbm.toFixed(2)}`));
-  s.append(svg("text", { x: L + 38, y: Y(vbm) + 12, "text-anchor": "middle", style: "fill:#dfe6ee" }, `VBM ${vbm.toFixed(2)}`));
+  s.append(svg("text", { x: L + 38, y: Y(cbm) - 4, "text-anchor": "middle", style: "fill:#1a1a1a" }, `CBM ${cbm.toFixed(2)}`));
+  s.append(svg("text", { x: L + 38, y: Y(vbm) + 12, "text-anchor": "middle", style: "fill:#1a1a1a" }, `VBM ${vbm.toFixed(2)}`));
   const shown = couples.filter((c) => ["H+/H2", "O2/H2O", "CO2/CO", "CO2/HCOOH", "CO2/CH3OH", "CO2/CH4"].includes(c.couple));
   let lastY = -1e9;
   shown.sort((a, b) => b.level - a.level).forEach((c) => {
@@ -485,7 +485,8 @@ function ofcRender() {
   if (xs.length && ys.length) {
     out.append(h("h4", { style: "margin:12px 0 4px" }, "Volcano / scaling plot"),
       field("x", sel("ofc-x", xs.map((c) => [c, nice(c)]), xs.includes("dG_H") ? "dG_H" : xs[0])),
-      field("y", sel("ofc-y", ys.map((c) => [c, nice(c)]), ys[0])), h("div", { id: "ofc-plot" }));
+      field("y", sel("ofc-y", ys.map((c) => [c, nice(c)]), ys[0])), h("div", { id: "ofc-plot" }),
+      h("div", { class: "btn-row" }, h("button", { class: "btn", onclick: () => figFromOfc(T.ofcRows, val("ofc-x"), val("ofc-y")) }, "Publication figure…")));
     $("#ofc-x").onchange = $("#ofc-y").onchange = ofcPlot;
     ofcPlot();
   }
@@ -509,7 +510,7 @@ function ofcPlot() {
   for (const p of pts) {
     const c = svg("circle", { cx: X(p[xk]), cy: Y(p[yk]), r: 4.5, fill: METAL_COLORS[p.metal] || "#33b8a5", stroke: "#0c1016" });
     c.append(svg("title", {}, `${p.framework} ${p.site} ${p.metal}: x ${p[xk].toFixed(2)}, y ${p[yk].toFixed(2)}`));
-    s.append(c, svg("text", { x: X(p[xk]) + 6, y: Y(p[yk]) + 3, style: "fill:#dfe6ee" }, p.metal));
+    s.append(c, svg("text", { x: X(p[xk]) + 6, y: Y(p[yk]) + 3, style: "fill:#1a1a1a" }, p.metal));
   }
   box.append(s);
 }

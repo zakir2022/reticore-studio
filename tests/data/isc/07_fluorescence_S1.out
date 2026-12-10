@@ -1,0 +1,47 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                       Program Version 6.1.0 -  RELEASE  -
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = 07_fluorescence_S1.inp
+|  1> # formaldehyde: radiative rate k_F S1 -> S0 (ground-state geometry, as ESD(FLUOR) wants)
+|  2> ! B3LYP/G def2-SVP D3BJ TightSCF ESD(FLUOR)
+|  3> %pal nprocs 8 end
+|  4> %maxcore 3000
+|  5> %TDDFT
+|  6>   NROOTS     10
+|  7>   IROOT      1
+|  8>   TDA        FALSE
+|  9> END
+| 10> %ESD
+| 11>   GSHESSIAN  "S0.hess"
+| 12>   ESHESSIAN  "S1.hess"
+| 13>   DOHT       TRUE
+| 14>   TEMP       298.15
+| 15>   DELE       29846
+| 16> END
+| 17> * XYZFILE 0 1 S0.xyz
+                         ****END OF INPUT****
+================================================================================
+
+          ***Everything is set, now computing the correlation function***
+
+Homogeneous linewidth is:			50.00 cm-1
+Inhomogeneous linewidth is:			250.00 cm-1
+Number of points:				32768
+Temperature used:				298.15 K
+Adiabatic energy difference:			29845.54 cm-1
+Calculating correlation function:		...done
+Last element of the correlation function:	0.000000,-0.000000
+
+The calculated fluorescence rate constant is	2.840000e+05 s-1
+with 98.40% from FC and 1.60% from HT
+
+                      ****ORCA ESD FINISHED WITHOUT ERROR****
+
+                             ****ORCA TERMINATED NORMALLY****

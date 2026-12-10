@@ -1,0 +1,16 @@
+SYSTEM = Fe2O3 slab
+GGA = PE
+ENCUT = 520 ; PREC = Accurate
+EDIFF = 1E-6
+EDIFFG = -0.02
+IBRION = 2 ; NSW = 200 ; ISIF = 2
+ISMEAR = 1 ; SIGMA = 0.1   # Methfessel-Paxton
+ISPIN = 2
+IVDW = 11
+LDAU = .TRUE.
+LDAUTYPE = 2
+LDAUL = 2 -1
+LDAUU = 4.0 0.0
+LDAUJ = 0.0 0.0
+LSOL = .TRUE.
+EB_K = 78.4
