@@ -203,3 +203,17 @@ def test_add_hydrogens_hybridisation(client, xyz, expected):
     assert m["formula"] == expected
     v = m["validation"]
     assert v["min_distance"] > 0.9
+
+
+def test_vasp5_outcar_counts_ionic_steps(client):
+    from reticore_studio.app import vasp_ionic_steps
+
+    v5 = "  FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)\n  free  energy   TOTEN  =      -10.0 eV\n"
+    v6 = "  FREE ENERGIE OF ION-ELECTRON SYSTEM (eV)\n"
+    assert vasp_ionic_steps(v5 * 3) == 3
+    assert vasp_ionic_steps(v6 * 2) == 2
+    outcar = (" vasp.5.4.4.18Apr17-6-g9f103f2a35\n" + v5 * 3 +
+              "  energy  without entropy=      -10.0  energy(sigma->0) =      -10.0\n").encode()
+    r = client.post("/api/result", files={"file": ("OUTCAR", outcar)})
+    assert r.status_code == 200, r.text
+    assert r.json()["n_ionic_steps"] == 3

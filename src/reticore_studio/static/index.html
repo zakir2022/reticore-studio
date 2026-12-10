@@ -53,6 +53,7 @@
         <button data-tab="sites">Sites</button>
         <button data-tab="calc">Calculation</button>
         <button data-tab="results">Results</button>
+        <button data-tab="tools">Tools</button>
       </div>
 
       <!-- Structure -->
@@ -149,6 +150,11 @@
           <div id="fed-out"></div>
         </div>
       </section>
+      <!-- Tools: FrameGap, FrameFlaw, MXHetero, OpenFrameCat -->
+      <section class="tab" id="tab-tools">
+        <div id="tool-chips"></div>
+        <div id="tool-panel"><p class="muted small">Loading the tools…</p></div>
+      </section>
     </aside>
   </div>
 
@@ -165,5 +171,6 @@
 <input type="file" id="file-in" hidden accept=".cif,.xyz,.extxyz,.vasp,.poscar,.pdb,.gjf,.com,.pwi,.in,.mol,.sdf,POSCAR,CONTCAR">
 <input type="file" id="result-in" hidden>
 <script src="/static/studio.js"></script>
+<script src="/static/tools.js"></script>
 </body>
 </html>

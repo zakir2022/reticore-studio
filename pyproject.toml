@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "reticore-studio"
 dynamic = ["version"]
-description = "Point-and-click workbench for the reticore tool suite: build and view structures, find metal sites, write calculation inputs and read results."
+description = "Point-and-click workbench for the reticore tool suite: build and view structures, find metal sites, write calculation inputs, read results, and run FrameGap, FrameFlaw, MXHetero and OpenFrameCat."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Zakir Ullah" }]
@@ -15,6 +15,11 @@ dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.29",
   "python-multipart>=0.0.9",
+  # the Tools tab: each is also installable and citable on its own
+  "framegap>=0.1.0",
+  "frameflaw>=0.1.0",
+  "mxhetero>=0.1.0",
+  "openframecat>=0.1.0",
 ]
 
 [project.optional-dependencies]

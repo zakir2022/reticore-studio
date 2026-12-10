@@ -120,4 +120,58 @@ def test_bridge_opens_only_project_pages(monkeypatch):
     assert bridge.open_url("https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md")
     assert not bridge.open_url("file:///etc/passwd")
     assert not bridge.open_url("https://example.com/")
-    assert opened == ["https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md"]
+    assert bridge.open_url("https://doi.org/10.5281/zenodo.24993805")
+    assert not bridge.open_url("https://doi.org/10.1000/elsewhere")
+    assert opened == ["https://github.com/zakir2022/reticore-studio/blob/main/docs/user-guide.md",
+                      "https://doi.org/10.5281/zenodo.24993805"]
+
+
+def test_no_display_means_browser(monkeypatch):
+    import logging
+
+    from reticore_studio import launcher
+
+    monkeypatch.setattr(launcher.sys, "platform", "linux")
+    monkeypatch.delenv("DISPLAY", raising=False)
+    monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
+    assert launcher.gui_available(logging.getLogger("t")) is False
+
+
+def test_broken_toolkit_falls_back_to_browser(monkeypatch):
+    """A toolkit that aborts in the probe, or a window that raises, opens the browser."""
+    import logging
+    import subprocess
+    import sys
+    import types
+
+    from reticore_studio import launcher
+
+    monkeypatch.setattr(launcher.sys, "platform", "linux")
+    monkeypatch.setenv("DISPLAY", ":99")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=-6, stderr=b"qt.qpa.plugin: Could not load"))
+    assert launcher.gui_available(logging.getLogger("t")) is False
+
+    # the window itself fails: pywebview's "You must have either QT or GTK" error
+    fake = types.ModuleType("webview")
+    fake.create_window = lambda *a, **k: types.SimpleNamespace()
+    def start(*a, **k):
+        raise RuntimeError("You must have either QT or GTK with Python extensions installed")
+    fake.start = start
+    monkeypatch.setitem(sys.modules, "webview", fake)
+    monkeypatch.setattr(launcher, "gui_available", lambda log: True)
+    opened = []
+    monkeypatch.setattr(launcher.webbrowser, "open", opened.append)
+    served = []
+
+    class FakeServer:
+        should_exit = False
+
+    monkeypatch.setattr(launcher, "_serve", lambda app, port: served.append(port) or FakeServer())
+
+    def stop(_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(launcher.time, "sleep", stop)
+    launcher.main([])
+    assert opened and opened[0].startswith("http://127.0.0.1:")
+    assert served

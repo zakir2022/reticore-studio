@@ -50,7 +50,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #element-chip { font-weight: 700; font-size: 15px; width: 34px; height: 30px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }
 .tb-select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 5px 6px; }
 
-#main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+#main { display: grid; grid-template-columns: 1fr 400px; min-height: 0; }
 #viewer-wrap { position: relative; min-width: 0; }
 #viewer { position: absolute; inset: 0; }
 #hint { position: absolute; left: 12px; bottom: 10px; padding: 6px 10px; background: rgba(12,16,22,.78); border: 1px solid var(--line); border-radius: 5px; color: var(--muted); pointer-events: none; max-width: 70%; }
@@ -160,3 +160,20 @@ pre.code { margin: 0; background: #0b0f14; border: 1px solid var(--line); border
 .help td:first-child { color: var(--accent); white-space: nowrap; }
 .no3d { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); max-width: 420px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
 .no3d b { color: var(--accent-2); display: block; margin-bottom: 4px; }
+
+/* ---------------------------------------------------------------- tools tab */
+#tool-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.tool-chip { border: 1px solid var(--line); border-radius: 5px; padding: 7px 8px; cursor: pointer; background: #0f141b; text-align: left; color: var(--text); }
+.tool-chip b { display: block; }
+.tool-chip span { color: var(--muted); font-size: 11px; }
+.tool-chip.active { border-color: var(--accent); background: rgba(51,184,165,.1); }
+.tool-chip.off { opacity: .45; }
+.tool-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); margin-bottom: 6px; }
+.tool-head a { color: var(--accent); }
+.cite-btn { border-color: var(--accent-2); color: var(--accent-2); flex: none; }
+.cite-box { background: #0b0f14; border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; margin: 8px 0; font-size: 12.5px; line-height: 1.45; user-select: text; }
+.dim-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--accent); color: #06231f; font-weight: 700; }
+.chk-row { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: 12px; }
+.chk-row label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.scroll.wide { overflow-x: auto; }
+.scroll.wide td, .scroll.wide th { white-space: nowrap; }

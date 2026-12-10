@@ -15,6 +15,7 @@ import os
 import secrets
 import logging
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -34,6 +35,8 @@ def _free_port() -> int:
 
 
 USER_GUIDE_PREFIX = "https://github.com/zakir2022/"
+#: Links the window may open in the browser: the user guide and the tools' DOI pages.
+ALLOWED_LINKS = (USER_GUIDE_PREFIX, "https://doi.org/10.5281/zenodo.")
 
 
 class DesktopBridge:
@@ -62,12 +65,12 @@ class DesktopBridge:
         return str(path)
 
     def open_url(self, url: str) -> bool:
-        """Open a help page in the system web browser.
+        """Open a help page or a tool's DOI page in the system web browser.
 
-        Only pages of the project on GitHub are opened, so the page cannot
-        be used to launch arbitrary programs or addresses.
+        Only the project's pages on GitHub and DOI landing pages are opened,
+        so the page cannot be used to launch arbitrary programs or addresses.
         """
-        if not str(url).startswith(USER_GUIDE_PREFIX):
+        if not str(url).startswith(ALLOWED_LINKS):
             return False
         return bool(webbrowser.open(url))
 
@@ -173,6 +176,24 @@ def _watchdog(window, page_ready: threading.Event, url: str, log: logging.Logger
     webbrowser.open(url)
 
 
+#: Self-test script: one real call into each bundled tool, results in window.__toolRuns.
+TOOL_RUNS = """
+window.__toolRuns = {};
+(async () => {
+  const s = structure(), q = { quiet: true };
+  const run = async (k, fn) => { try { await fn(); window.__toolRuns[k] = true; } catch (e) { window.__toolRuns[k] = String(e.message); } };
+  await run("framegap", () => api("/api/framegap/pathway", { structure: s }, q));
+  await run("frameflaw", async () => {
+    const m = await api("/api/frameflaw/model", { linkage: "imine" }, q);
+    await api("/api/frameflaw/defects", { structure: { name: m.name, symbols: m.symbols, positions: m.positions, cell: m.cell, pbc: m.pbc } }, q);
+  });
+  await run("mxhetero", () => api("/api/mxhetero/matches", { mxene: "Ti3C2", termination: "O", top: "cof366" }, q));
+  await run("openframecat", () => api("/api/openframecat/plan", { structure: s, metals: ["Co"], reactions: ["HER"] }, q));
+})();
+'started'
+"""
+
+
 def _selftest(window, out: Path, log: logging.Logger) -> None:
     """Drive the window like a user and write what happened to ``out``.
 
@@ -204,12 +225,21 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
         step("atoms", "S.model ? S.model.natoms : null")
         step("menu", "document.querySelectorAll('#menubar .menu').length")
         step("webgl", "!S.no3d")
+        step("tools", "T.list.filter((t) => t.available).length")
+        step("tool-runs-start", TOOL_RUNS, wait=30)
+        step("tool-runs", "JSON.stringify(window.__toolRuns)")
         steps = {r["step"]: r for r in result["steps"]}
+        try:
+            runs = json.loads(steps["tool-runs"].get("value") or "{}")
+        except ValueError:
+            runs = {}
+        result["tools_ok"] = steps["tools"].get("value") == 4 and len(runs) == 4 and all(v is True for v in runs.values())
         result["ok"] = bool(
             steps["info"].get("value")
             and steps["bridge"].get("value")
             and (steps["atoms"].get("value") or 0) > 0
             and (steps["menu"].get("value") or 0) > 0
+            and result["tools_ok"]
         )
     except Exception as exc:
         result["ok"] = False
@@ -221,13 +251,101 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
         window.destroy()
 
 
+def _probe_gui() -> int:
+    """Exit code 0 when a window toolkit can start here (run in a child process)."""
+    try:
+        from PyQt6.QtWidgets import QApplication
+        from PyQt6 import QtWebEngineWidgets  # noqa: F401
+
+        QApplication(["reticore-studio-probe"])
+        return 0
+    except ImportError:
+        pass
+    try:
+        import gi
+
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk
+
+        return 0 if Gtk.init_check()[0] else 1
+    except Exception:
+        return 1
+
+
+def gui_available(log: logging.Logger) -> bool:
+    """Whether the app window can open. Only Linux needs a check.
+
+    On Linux the window needs a display and a working Qt or GTK. A broken
+    toolkit can abort the whole process instead of raising, so the check runs
+    in a child process and only its exit code counts.
+    """
+    if not sys.platform.startswith("linux"):
+        return True
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        log.warning("no display found")
+        return False
+    if getattr(sys, "frozen", False):
+        cmd = [sys.executable, "--probe-gui"]
+    else:
+        cmd = [sys.executable, "-m", "reticore_studio", "--probe-gui"]
+    try:
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.PIPE, timeout=30)
+    except Exception as exc:
+        log.warning("window toolkit check failed to run: %s", exc)
+        return False
+    if r.returncode != 0:
+        log.warning("window toolkit check failed (exit %s): %s", r.returncode,
+                    r.stderr.decode(errors="replace")[-600:])
+    return r.returncode == 0
+
+
+def _run_window(webview, token: str, port: int, url: str, state: dict, log: logging.Logger) -> None:
+    """Show the app in its own window until it is closed.
+
+    The window opens at once with a "Starting" page, the server starts in the
+    background, then the app is loaded into the window.
+    """
+    bridge = DesktopBridge()
+    window = webview.create_window(
+        "Reticore Studio", html=SPLASH, js_api=bridge, width=1440, height=900,
+        min_size=(1024, 640),
+    )
+    bridge._window = window
+    page_ready = threading.Event()
+
+    def boot():
+        try:
+            state["server"] = _serve(create_app(token=token, on_ready=page_ready.set), port)
+            log.info("server listening on 127.0.0.1:%d", port)
+            log.info("web view: %s, pywebview %s", getattr(webview, "renderer", "?"), getattr(webview, "__version__", "?"))
+            window.load_url(url)
+            threading.Thread(
+                target=_watchdog, args=(window, page_ready, url, log), daemon=True
+            ).start()
+            if os.environ.get("RETICORE_STUDIO_SELFTEST"):
+                _selftest(window, Path(os.environ["RETICORE_STUDIO_SELFTEST"]), log)
+        except Exception as exc:
+            log.exception("start-up failed")
+            msg = str(exc).replace("<", "&lt;")
+            window.load_html(SPLASH.replace("Starting&hellip;", f"Could not start: {msg}"))
+
+    webview.start(boot)
+    if "server" in state:
+        state["server"].should_exit = True
+    log.info("window closed")
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="reticore-studio", description="Reticore Studio")
     ap.add_argument("--browser", action="store_true", help="open in the web browser instead")
     ap.add_argument("--port", type=int, default=0)
     ap.add_argument("--debug", action="store_true", help="verbose log")
     ap.add_argument("--version", action="version", version=__version__)
+    ap.add_argument("--probe-gui", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
+    if args.probe_gui:
+        sys.exit(_probe_gui())
     ensure_streams()
     logging.basicConfig(
         level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
@@ -253,44 +371,27 @@ def main(argv: list[str] | None = None) -> None:
 
     webview = None
     if not args.browser:
-        try:
-            import webview
-        except ImportError:
-            log.warning("pywebview is not available; using the web browser")
+        if not gui_available(log):
+            log.warning("no usable window toolkit; using the web browser")
+        else:
+            try:
+                import webview
+            except Exception as exc:  # ImportError, or a toolkit that fails to load
+                log.warning("pywebview is not available (%s); using the web browser", exc)
 
     if webview is not None:
-        # Show the window at once with a "Starting" page, start the server
-        # in the background, then load the app into the window.
-        bridge = DesktopBridge()
-        window = webview.create_window(
-            "Reticore Studio", html=SPLASH, js_api=bridge, width=1440, height=900,
-            min_size=(1024, 640),
-        )
-        bridge._window = window
-        state = {}
-        page_ready = threading.Event()
-
-        def boot():
-            try:
-                state["server"] = _serve(create_app(token=token, on_ready=page_ready.set), port)
-                log.info("server listening on 127.0.0.1:%d", port)
-                log.info("web view: %s, pywebview %s", getattr(webview, "renderer", "?"), getattr(webview, "__version__", "?"))
-                window.load_url(url)
-                threading.Thread(
-                    target=_watchdog, args=(window, page_ready, url, log), daemon=True
-                ).start()
-                if os.environ.get("RETICORE_STUDIO_SELFTEST"):
-                    _selftest(window, Path(os.environ["RETICORE_STUDIO_SELFTEST"]), log)
-            except Exception as exc:
-                log.exception("start-up failed")
-                msg = str(exc).replace("<", "&lt;")
-                window.load_html(SPLASH.replace("Starting&hellip;", f"Could not start: {msg}"))
-
-        webview.start(boot)
-        if "server" in state:
-            state["server"].should_exit = True
-        log.info("window closed")
-        return
+        state: dict = {}
+        try:
+            _run_window(webview, token, port, url, state, log)
+            return
+        except Exception:
+            # pywebview raises when no window toolkit (Qt or GTK) can start;
+            # the README promises the web browser then, so fall through to it.
+            log.exception("the app window could not open; using the web browser")
+            if "server" in state:
+                state["server"].should_exit = True
+                port = _free_port()
+                url = f"http://127.0.0.1:{port}/#token={token}"
 
     server = _serve(create_app(token=token), port)
     webbrowser.open(url)

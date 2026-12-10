@@ -7,9 +7,10 @@ abstract: >-
   periodic structures in 3D, finding metal anchoring sites, placing metals and
   adsorbates, writing VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian and GAMESS inputs,
   and reading results (energies, UV-Vis spectra, free-energy diagrams), all with the
-  mouse. It is built on the reticore library.
-version: 0.1.0
-date-released: "2026-12-08"
+  mouse. Its Tools tab runs FrameGap, FrameFlaw, MXHetero and OpenFrameCat. It is
+  built on the reticore library.
+version: 0.2.0
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/zakir2022/reticore-studio"
 keywords:
@@ -28,6 +29,34 @@ references:
   - type: software
     title: "reticore: shared core library for reticular-framework catalysis tools"
     repository-code: "https://github.com/zakir2022/reticore"
+    authors:
+      - family-names: Ullah
+        given-names: Zakir
+  - type: software
+    title: "FrameGap: finding conducting and semiconducting framework materials"
+    doi: "10.5281/zenodo.24993805"
+    repository-code: "https://github.com/zakir2022/framegap"
+    authors:
+      - family-names: Ullah
+        given-names: Zakir
+  - type: software
+    title: "FrameFlaw: chemically valid defects and edge sites in covalent organic frameworks"
+    doi: "10.5281/zenodo.24993920"
+    repository-code: "https://github.com/zakir2022/frameflaw"
+    authors:
+      - family-names: Ullah
+        given-names: Zakir
+  - type: software
+    title: "MXHetero: framework-on-MXene heterostructures for DFT"
+    doi: "10.5281/zenodo.24994158"
+    repository-code: "https://github.com/zakir2022/mxhetero"
+    authors:
+      - family-names: Ullah
+        given-names: Zakir
+  - type: software
+    title: "OpenFrameCat: an open dataset of metal sites in framework catalysts"
+    doi: "10.5281/zenodo.24994484"
+    repository-code: "https://github.com/zakir2022/openframecat"
     authors:
       - family-names: Ullah
         given-names: Zakir

@@ -492,6 +492,11 @@ const MENUS = () => [
     ["Open output file…", () => { showTab("results"); $("#result-in").click(); }],
     ["Free-energy diagram", () => showTab("results")],
   ]],
+  ["Tools", [
+    ...(typeof T !== "undefined" ? T.list : []).map((t) => [`${t.name}: ${t.panel}`, () => showTool(t.key), null, !t.available]),
+    ["-"],
+    ["How to cite the tools…", () => citeAllDialog()],
+  ]],
   ["Help", [
     ["User guide (with pictures)", openUserGuide],
     ["Getting started", helpDialog],
@@ -739,7 +744,8 @@ function aboutDialog() {
   modal("About Reticore Studio", h("div", { style: "max-width:460px" },
     h("p", {}, `Reticore Studio ${S.info.version}, using reticore ${S.info.reticore}.`),
     h("p", { class: "muted" }, "A point-and-click workbench for building framework and molecular models, finding metal sites, writing calculation inputs and reading results."),
-    h("p", { class: "muted small" }, "3D graphics by 3Dmol.js (BSD-3-Clause). Chemistry by reticore and ASE.")));
+    h("p", { class: "muted small" }, "3D graphics by 3Dmol.js (BSD-3-Clause). Chemistry by reticore and ASE."),
+    h("p", { class: "muted small" }, "The Tools tab embeds FrameGap, FrameFlaw, MXHetero and OpenFrameCat. Each has its own DOI: use Tools > How to cite the tools.")));
 }
 
 // ------------------------------------------------------------------ sites
@@ -870,6 +876,9 @@ function renderCalcForm() {
 function calcOptions() {
   const o = { ...calcState };
   delete o._prog;
+  // The method and basis fields belong to the molecular codes. CP2K has no basis
+  // field, so never send it a molecular basis set such as def2-SVP.
+  if (S.info.programs[S.program]?.periodic) { delete o.basis; delete o.method; }
   if (o.metal_index !== "" && o.metal_index != null) o.metal_index = +o.metal_index - 1; else o.metal_index = null;
   o.kpts = o.kpts ? String(o.kpts).trim().split(/[\s,x]+/).map(Number) : null;
   if (o.kpts && o.kpts.length !== 3) o.kpts = null;
@@ -1076,5 +1085,6 @@ async function start() {
   render();
   setMode("select");
   api("/api/ready", {}, { quiet: true }).catch(() => {});
+  startTools();
 }
-start();
+window.addEventListener("DOMContentLoaded", start);

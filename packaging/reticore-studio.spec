@@ -3,16 +3,26 @@
 import sys
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules, copy_metadata
 
 HERE = Path(SPECPATH)
 sys.path.insert(0, str(HERE))
 from version_info import version_resource  # noqa: E402
 
 VERSION_RES = version_resource() if sys.platform == "win32" else None
+# The four companion tools ship inside the app (Tools tab), each with its data files.
+TOOLS = ["framegap", "frameflaw", "mxhetero", "openframecat"]
 datas = collect_data_files("reticore_studio") + collect_data_files("reticore") + collect_data_files("ase")
+datas += collect_data_files("spglib")
+for _t in TOOLS:
+    # package metadata too: the Tools tab reads each tool's installed version from it
+    datas += collect_data_files(_t) + copy_metadata(_t)
+datas += copy_metadata("reticore")
+binaries = collect_dynamic_libs("spglib")
 hidden = (
-    collect_submodules("reticore")
+    [m for _t in TOOLS for m in collect_submodules(_t)]
+    + collect_submodules("spglib")
+    + collect_submodules("reticore")
     + collect_submodules("ase.io")
     + collect_submodules("uvicorn")
     + ["multipart", "python_multipart", "webview"]
@@ -21,6 +31,7 @@ hidden = (
 a = Analysis(
     [str(HERE / "studio_entry.py")],
     datas=datas,
+    binaries=binaries,
     hiddenimports=hidden,
     excludes=["tkinter", "matplotlib.tests", "numpy.tests", "scipy.tests", "pytest"],
 )

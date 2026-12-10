@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import io
+import re
 import tempfile
 import warnings
 import zipfile
@@ -32,7 +33,7 @@ from reticore.sites import Site, find_sites, unique_sites
 from reticore.metalate import place_metal
 from reticore.spin import unpaired_electron_options
 
-from . import __version__, model
+from . import __version__, model, tools
 from .model import FORMATS, from_dict, view_model
 
 STATIC = Path(__file__).parent / "static"
@@ -134,6 +135,7 @@ def create_app(token: str | None = None, on_ready=None) -> FastAPI:
         return FileResponse(STATIC / "index.html")
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    app.include_router(tools.make_router())
 
     # ------------------------------------------------------------ info
 
@@ -396,6 +398,18 @@ def create_app(token: str | None = None, on_ready=None) -> FastAPI:
     return app
 
 
+_IONIC_STEP = re.compile(r"FREE\s+ENERGIE\s+OF\s+(?:THE\s+)?ION-ELECTRON\s+SYSTEM", re.I)
+
+
+def vasp_ionic_steps(outcar_text: str) -> int:
+    """Ionic steps in an OUTCAR, for VASP 5 and VASP 6 wording alike.
+
+    VASP 5 prints "FREE ENERGIE OF THE ION-ELECTRON SYSTEM", which reticore
+    0.4.0 does not count (it looks for the line without "THE").
+    """
+    return len(_IONIC_STEP.findall(outcar_text))
+
+
 def _parse_result(p: Path, fname: str, text: str) -> dict:
     """Pick the right reticore parser for an uploaded output file."""
     low = fname.lower()
@@ -434,6 +448,9 @@ def _parse_result(p: Path, fname: str, text: str) -> dict:
         if target != p:
             p.rename(target)
         res = calc_parsers.read_vasp(target.parent)
+        steps = vasp_ionic_steps(target.read_text(errors="replace"))
+        if steps > (res.n_ionic_steps or 0):
+            res.n_ionic_steps = steps
     else:
         res = calc_parsers.read_result(p)
     out = {"kind": "periodic", **res.to_dict()}
