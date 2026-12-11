@@ -83,7 +83,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #main { display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
 #viewer-wrap { position: relative; min-width: 0; border-right: 1px solid var(--line-dark); background: #fff; }
 #viewer { position: absolute; inset: 0; }
-#measure-box { position: absolute; left: 8px; top: 6px; padding: 2px 0; display: none; font-size: 12px; }
+#measure-box { position: absolute; left: 8px; right: auto; top: 6px; padding: 3px 8px; display: none; font-size: 12px; color: var(--text); background: rgba(255, 255, 255, .92); border: 1px solid var(--line-dark); border-radius: 0; }
 #measure-box b { color: #000; font-size: 14px; font-weight: 600; }
 #empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 #empty p { pointer-events: auto; color: #7a7a7a; margin: 0; text-align: center; line-height: 1.7; }

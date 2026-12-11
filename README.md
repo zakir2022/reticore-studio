@@ -22,6 +22,11 @@ The [user guide](docs/user-guide.md) goes through one full example with
 screenshots. The Notebook tab keeps a record of every calculation in a
 project folder ([notebook guide](docs/notebook.md)).
 
+26 video tutorials on YouTube cover every tab, the input files of all nine
+programs, reticore and the four tools. They are listed under Help > Video
+tutorials, and the "?" button next to each section title opens the matching
+video.
+
 The clip below is the basic workflow from start to finish: open the porphine
 example, find the N4 pocket, place Co, add OH and look at the ORCA input.
 

@@ -284,9 +284,13 @@ def _selftest(window, out: Path, log: logging.Logger) -> None:
         result["ok"] = False
         result["error"] = repr(exc)
     finally:
-        faulthandler.cancel_dump_traceback_later()
+        # Write the result first: cancelling the stack-dump timer waits for its
+        # thread, and a dump caught in the middle of an import (the first-run
+        # matplotlib font cache on macOS) can block it, which killed the
+        # v0.3.0 macOS self-test with no result written.
         out.write_text(json.dumps(result, indent=2, default=str))
         log.info("selftest finished: ok=%s", result.get("ok"))
+        threading.Thread(target=faulthandler.cancel_dump_traceback_later, daemon=True).start()
         window.destroy()
 
 

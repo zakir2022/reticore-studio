@@ -9,8 +9,8 @@ abstract: >-
   and reading results (energies, UV-Vis spectra, free-energy diagrams). Its Tools
   tab runs FrameGap, FrameFlaw, MXHetero and OpenFrameCat. It is built on the
   reticore library.
-version: 0.3.0
-date-released: "2026-12-10"
+version: 0.3.1
+date-released: "2026-12-11"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/zakir2022/reticore-studio"
 keywords:

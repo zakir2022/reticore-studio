@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1 (2026-12-11)
+
+### Help
+
+* Help > Video tutorials lists all 26 YouTube tutorials in three groups: the complete guide (12 episodes and building a COF or MOF from scratch), the input-file guides for VASP, Quantum ESPRESSO, CP2K, ORCA, Gaussian, GAMESS, SIESTA, Jaguar and QuantumATK plus Build POTCAR, and the FrameGap, FrameFlaw, MXHetero, OpenFrameCat and reticore tool videos.
+* The "?" button next to a section title opens the matching video. On the Calculation tab it opens the guide for the selected program; on the Tools tab it opens the selected tool's video.
+
+### Fixes
+
+* macOS: the installer self-test no longer hangs on the first run. The result is written before the stack-dump timer is stopped, and the timer is stopped on a background thread, so a dump caught during the first-run matplotlib font cache can no longer block it.
+* Light interface: the distance box in measure mode is a white box with a grey border, so the distance is readable again instead of black text on a dark bar.
+
 ## 0.3.0 (2026-12-10)
 
 ### Licence

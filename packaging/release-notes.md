@@ -1,3 +1,8 @@
+What's new in 0.3.1: Help > Video tutorials now links all 26 YouTube
+tutorials, and the "?" button next to each section title opens the matching
+video. The macOS self-test no longer hangs on the first run, and the distance
+box in measure mode is readable in the light interface.
+
 Installers for Windows (`-Windows-Setup.exe`), macOS (`.dmg`) and Linux
 (`.tar.gz`) are attached below. Python, reticore and the four Tools-tab
 packages (FrameGap, FrameFlaw, MXHetero, OpenFrameCat) are included.

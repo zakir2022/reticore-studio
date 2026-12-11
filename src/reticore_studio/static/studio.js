@@ -755,30 +755,41 @@ async function openUserGuide() {
   window.open(USER_GUIDE_URL, "_blank", "noopener");
 }
 
-// Video tutorials on YouTube. Fill in each url once the video is public;
-// entries without one are listed as coming soon.
+// Video tutorials on YouTube. Entries without a url are listed as coming soon;
+// set VIDEO_PLAYLIST_URL to show an "Open the YouTube playlist" button.
 const VIDEO_PLAYLIST_URL = "";
 const VIDEO_TUTORIALS = [
-  ["Getting started", [
-    ["Reticore Studio in five minutes", ""],
+  ["Complete guide", [
+    ["1. Install and a tour of every tab", "https://youtu.be/gO2ar2VIV_Q"],
+    ["2. Build and find structures", "https://youtu.be/LSLHR7-xcQo"],
+    ["Build a COF and a MOF from scratch", "https://youtu.be/xKMWvRvaObM"],
+    ["4. Read and report results", "https://youtu.be/InXBrJff6aE"],
+    ["5. Conformers, chirality and ECD/VCD", "https://youtu.be/LoSIYuzMl-U"],
+    ["6. Orbitals, ESP maps and charges", "https://youtu.be/G6Pwz1IXJQs"],
+    ["7. ISC and RISC rates", "https://youtu.be/kzT22r3LEWU"],
+    ["8. Vibrations and transition states", "https://youtu.be/sS_0YfymMEQ"],
+    ["9. QTAIM and NCI", "https://youtu.be/eLEiDi0RpYA"],
+    ["11. Work function and surface energy", "https://youtu.be/iDBgQppn8ZE"],
+    ["12. MD, Notebook and Server", "https://youtu.be/08ZMRN6gEIM"],
   ]],
   ["Input files, explained", [
-    ["VASP: INCAR, POSCAR, KPOINTS", ""],
-    ["Quantum ESPRESSO", ""],
-    ["CP2K", ""],
-    ["ORCA", ""],
-    ["Gaussian", ""],
-    ["GAMESS", ""],
+    ["VASP: INCAR, POSCAR, KPOINTS", "https://youtu.be/dNtp8ZdgZM8"],
+    ["Build POTCAR (VASP)", "https://youtu.be/ScCCZHHKATk"],
+    ["Quantum ESPRESSO", "https://youtu.be/3El0cdbpBVo"],
+    ["CP2K", "https://youtu.be/sbDibx8OfTk"],
+    ["ORCA", "https://youtu.be/o-rlFPT-VC4"],
+    ["Gaussian", "https://youtu.be/TmxyH_7_Gp4"],
+    ["GAMESS", "https://youtu.be/OPx35Xcv0TQ"],
+    ["Siesta", "https://youtu.be/3Ys7B1W123Q"],
+    ["Jaguar", "https://youtu.be/YtecO_ADImE"],
+    ["QuantumATK", "https://youtu.be/pjdD521fYlc"],
   ]],
   ["Tools inside the Studio", [
-    ["reticore", ""],
-    ["FrameGap", ""],
-    ["FrameFlaw", ""],
-    ["MXHetero", ""],
-    ["OpenFrameCat", ""],
-  ]],
-  ["Molecules", [
-    ["Conformer search, chirality and ECD/VCD", ""],
+    ["reticore", "https://youtu.be/BZKhvPfeJBE"],
+    ["FrameGap", "https://youtu.be/TtaKchvbVaE"],
+    ["FrameFlaw", "https://youtu.be/vE52__ehYCc"],
+    ["MXHetero", "https://youtu.be/t3-L2M5R-HA"],
+    ["OpenFrameCat", "https://youtu.be/_oH4mF-ZyhQ"],
   ]],
 ];
 
