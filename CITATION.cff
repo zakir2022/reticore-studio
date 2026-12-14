@@ -12,6 +12,14 @@ abstract: >-
 version: 0.3.1
 date-released: "2026-12-11"
 license: AGPL-3.0-or-later
+doi: "10.5281/zenodo.24967542"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24967542"
+    description: "All versions (always resolves to the latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25076978"
+    description: "Version 0.3.1"
 repository-code: "https://github.com/zakir2022/reticore-studio"
 keywords:
   - computational chemistry

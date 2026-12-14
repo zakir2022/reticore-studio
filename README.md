@@ -2,7 +2,7 @@
 
 # Reticore Studio
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24967543.svg)](https://doi.org/10.5281/zenodo.24967543)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24967542.svg)](https://doi.org/10.5281/zenodo.24967542)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/zakir2022/reticore-studio)](https://github.com/zakir2022/reticore-studio/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zakir2022/reticore-studio/total)](https://github.com/zakir2022/reticore-studio/releases)
@@ -250,7 +250,14 @@ link is empty. A program or tool key falls back to its section's link.
 
 If you use Reticore Studio in published work, please cite it (see `CITATION.cff`,
 or GitHub's "Cite this repository" button) together with
-[reticore](https://github.com/zakir2022/reticore). If you used one of the
+[reticore](https://github.com/zakir2022/reticore):
+
+> Ullah, Z. Reticore Studio: a point-and-click workbench for the reticore tool
+> suite. Zenodo. https://doi.org/10.5281/zenodo.24967542
+
+This DOI covers all versions and always resolves to the latest one. Each release
+also has its own DOI, listed on the Zenodo page; version 0.3.1 is
+[10.5281/zenodo.25076978](https://doi.org/10.5281/zenodo.25076978). If you used one of the
 tools in the Tools tab, please also cite that tool by its own DOI (listed in
 [Tools](#tools) and under the Cite button in the app).
 
